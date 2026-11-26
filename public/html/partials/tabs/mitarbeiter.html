@@ -1,0 +1,81 @@
+<section id="tab-mitarbeiter" class="tab-content">
+    <h2><?= t_html('ui_employees.tab_title') ?></h2>
+    <div class="action-bar">
+        <button id="add-mitarbeiter" class="btn-primary" data-rollen="admin planner"><?= t_html('ui_employees.dialog_add') ?></button>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+        <input type="text" id="mitarbeiter-search" aria-label="<?= t_html('ui_employees.search_label') ?>" placeholder="<?= t_html('ui_employees.search_placeholder') ?>" autocomplete="off">
+
+        <select id="filter-bereich" aria-label="<?= t_html('ui_employees.filter_area_label') ?>">
+            <option value="all"><?= t_html('ui_employees.filter_all_areas') ?></option>
+            <option value="none"><?= t_html('ui_employees.filter_no_area') ?></option>
+            <!-- The areas are added by JS -->
+        </select>
+
+        <select id="filter-ma-lead" aria-label="<?= t_html('ui_employees.filter_lead_label') ?>" data-nur-voll>
+            <option value="all"><?= t_html('ui_employees.filter_all_lead') ?></option>
+            <option value="lead"><?= t_html('ui_employees.filter_only_lead') ?></option>
+            <option value="mitarbeiter"><?= t_html('ui_employees.filter_only_employees') ?></option>
+        </select>
+
+        <select id="filter-account-rolle" aria-label="<?= t_html('ui_employees.filter_role_label') ?>">
+            <option value="all"><?= t_html('ui_employees.filter_all_roles') ?></option>
+            <option value="admin"><?= t_html('ui_employees.role_admin_short') ?></option>
+            <option value="planner"><?= t_html('ui_employees.role_planner') ?></option>
+            <option value="leave_manager"><?= t_html('ui_employees.role_leave_manager') ?></option>
+            <option value="area_manager"><?= t_html('ui_employees.role_area_manager') ?></option>
+            <option value="employee"><?= t_html('ui_employees.role_employee') ?></option>
+            <option value="none"><?= t_html('ui_employees.filter_no_account') ?></option>
+        </select>
+
+        <select id="filter-stunden" aria-label="<?= t_html('ui_employees.filter_hours_label') ?>">
+            <option value="all"><?= t_html('ui_employees.filter_all_hours') ?></option>
+            <option value="vollzeit"><?= t_html('ui_employees.filter_full_time') ?></option>
+            <option value="teilzeit"><?= t_html('ui_employees.filter_part_time') ?></option>
+        </select>
+
+        <label class="filter-checkbox">
+            <input type="checkbox" id="show-inactive-toggle">
+            <span><?= t_html('ui_employees.show_inactive') ?></span>
+        </label>
+
+        <button id="reset-filter" class="btn-secondary"><?= t_html('ui_employees.filter_reset') ?></button>
+    </div>
+
+    <!-- Filter Count -->
+    <div class="employee-filter-summary">
+        <span class="filter-count" id="mitarbeiter-filter-count"><?= str_replace(['{shown}', '{total}'], '<strong>0</strong>', t_html('ui_employees.filter_count')) ?></span>
+    </div>
+
+    <div class="table-container">
+        <table id="mitarbeiter-table">
+            <thead>
+                <tr>
+                    <th><?= t_html('ui_employees.col_name') ?></th>
+                    <th><?= t_html('ui_employees.col_hours') ?></th>
+                    <th><?= t_html('ui_employees.col_email') ?></th>
+                    <th><?= t_html('ui_employees.col_areas') ?></th>
+                    <th><?= t_html('ui_employees.col_work_days') ?></th>
+                    <th><?= t_html('ui_employees.col_username') ?></th>
+                    <th><?= t_html('ui_employees.col_role') ?></th>
+                    <th><?= t_html('ui_employees.col_login') ?></th>
+                    <th><?= t_html('ui_employees.col_status') ?></th>
+                    <th><?= t_html('ui_employees.col_actions') ?></th>
+                </tr>
+            </thead>
+            <tbody id="mitarbeiter-list">
+                <!-- Filled by JS -->
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
+
+
+
+
+
+

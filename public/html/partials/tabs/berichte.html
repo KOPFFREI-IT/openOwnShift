@@ -1,0 +1,127 @@
+<section id="tab-berichte" class="tab-content">
+    <div id="berichte-header" class="berichte-sticky-header">
+        <h2 id="berichte-titel"><?= t_html('ui_reports.title_month') ?></h2>
+        <div class="berichte-navigation">
+            <button id="toggle-jahresuebersicht" class="btn-secondary" title="<?= t_html('ui_reports.year_button_title') ?>"><?= t_html('ui_reports.year_button') ?></button>
+            
+            <!-- Month navigation -->
+            <div id="monat-navigation" class="berichte-period-nav">
+                <button id="prev-month" class="btn-secondary" aria-label="<?= t_html('ui_reports.previous_month') ?>">◀</button>
+                <select id="monat-select" aria-label="<?= t_html('ui_reports.month_select_label') ?>" class="berichte-period-select">
+                    <option value="1"><?= t_html('ui_reports.month_1') ?></option>
+                    <option value="2"><?= t_html('ui_reports.month_2') ?></option>
+                    <option value="3"><?= t_html('ui_reports.month_3') ?></option>
+                    <option value="4"><?= t_html('ui_reports.month_4') ?></option>
+                    <option value="5"><?= t_html('ui_reports.month_5') ?></option>
+                    <option value="6"><?= t_html('ui_reports.month_6') ?></option>
+                    <option value="7"><?= t_html('ui_reports.month_7') ?></option>
+                    <option value="8"><?= t_html('ui_reports.month_8') ?></option>
+                    <option value="9"><?= t_html('ui_reports.month_9') ?></option>
+                    <option value="10"><?= t_html('ui_reports.month_10') ?></option>
+                    <option value="11"><?= t_html('ui_reports.month_11') ?></option>
+                    <option value="12"><?= t_html('ui_reports.month_12') ?></option>
+                </select>
+                <select id="monat-jahr-select" aria-label="<?= t_html('ui_reports.year_select_label') ?>" class="berichte-period-select">
+                    <!-- Filled by JS -->
+                </select>
+                <button id="next-month" class="btn-secondary" aria-label="<?= t_html('ui_reports.next_month') ?>">▶</button>
+                <button id="goto-current-month" class="btn-secondary"><?= t_html('ui_reports.current_month') ?></button>
+            </div>
+            
+            <!-- Year navigation (hidden by default) -->
+            <div id="jahr-navigation" class="berichte-period-nav" hidden>
+                <button id="prev-jahr" class="btn-secondary" aria-label="<?= t_html('ui_reports.previous_year') ?>">◀</button>
+                <select id="jahr-select" aria-label="<?= t_html('ui_reports.year_select_label') ?>" class="berichte-period-select">
+                    <!-- Filled by JS -->
+                </select>
+                <button id="next-jahr" class="btn-secondary" aria-label="<?= t_html('ui_reports.next_year') ?>">▶</button>
+                <button id="goto-current-jahr" class="btn-secondary"><?= t_html('ui_reports.current_year') ?></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="statistik-grid">
+        <div class="stat-card large">
+            <h3><?= t_html('ui_reports.month_figures') ?></h3>
+            <div class="stat-row">
+                <span><?= t_html('ui_reports.stat_actual_hours') ?></span>
+                <strong id="stat-gesamt-stunden-ist">--</strong>
+            </div>
+            <div class="stat-row">
+                <span><?= t_html('ui_reports.stat_target_hours') ?></span>
+                <strong id="stat-gesamt-stunden-soll">--</strong>
+            </div>
+            <div class="stat-row">
+                <span><?= t_html('ui_reports.stat_utilization') ?></span>
+                <strong id="stat-gesamt-auslastung">--</strong>
+            </div>
+            <div class="stat-row">
+                <span><?= t_html('ui_reports.stat_staffing') ?></span>
+                <strong id="stat-schicht-besetzung">--</strong>
+            </div>
+            <div class="stat-row">
+                <span><?= t_html('ui_reports.stat_shifts') ?></span>
+                <strong id="stat-schichten">--</strong>
+            </div>
+            <div class="stat-row">
+                <span><?= t_html('ui_reports.stat_absence_days') ?></span>
+                <strong id="stat-abwesenheiten">--</strong>
+            </div>
+            <div class="abwesenheit-breakdown" id="stat-abwesenheiten-je-typ"></div>
+        </div>
+
+        <div class="mitarbeiter-listen">
+            <div class="stat-card">
+                <h3><?= t_html('ui_reports.most_utilized') ?></h3>
+                <div id="top-mitarbeiter-liste">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <h3><?= t_html('ui_reports.least_utilized') ?></h3>
+                <div id="bottom-mitarbeiter-liste">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee details -->
+    <h3 class="collapsable-header berichte-section-header collapsed" data-target="mitarbeiter-detail-section" role="button" tabindex="0" aria-expanded="false" aria-controls="mitarbeiter-detail-section">
+        <span class="collapse-icon">▼</span> <?= t_html('ui_reports.employees_detail') ?>
+    </h3>
+    <div id="mitarbeiter-detail-section" class="collapsable-section collapsed">
+        <div class="table-container">
+            <table id="mitarbeiter-detail-table" class="sortable-table">
+            <thead>
+                <tr>
+                    <th class="sortable" tabindex="0" data-tastatur data-sort="name"><?= t_html('ui_reports.col_name') ?></th>
+                    <th class="sortable" tabindex="0" data-tastatur data-sort="schichten"><?= t_html('ui_reports.col_shifts') ?></th>
+                    <th class="sortable" tabindex="0" data-tastatur data-sort="vertrag"><?= t_html('ui_reports.col_contract') ?></th>
+                    <th class="sortable" tabindex="0" data-tastatur data-sort="abwesend"><?= t_html('ui_reports.col_absence') ?></th>
+                    <th class="sortable" tabindex="0" data-tastatur data-sort="verfuegbar"><?= t_html('ui_reports.col_target') ?></th>
+                    <th class="sortable" tabindex="0" data-tastatur data-sort="geplant"><?= t_html('ui_reports.col_actual') ?></th>
+                    <th class="sortable" tabindex="0" data-tastatur data-sort="auslastung"><?= t_html('ui_reports.col_utilization') ?></th>
+                </tr>
+            </thead>
+            <tbody id="mitarbeiter-detail-tbody">
+                <!-- Filled by JS -->
+            </tbody>
+        </table>
+        </div>
+    </div>
+
+    <!-- Area utilization -->
+    <h3 class="collapsable-header berichte-section-header collapsed" data-target="bereiche-auslastung-section" role="button" tabindex="0" aria-expanded="false" aria-controls="bereiche-auslastung-section">
+        <span class="collapse-icon">▼</span> <?= t_html('ui_reports.legend_area') ?>
+    </h3>
+    <div id="bereiche-auslastung-section" class="collapsable-section collapsed">
+        <div id="bereiche-auslastung" class="bereiche-auslastung-container">
+            <!-- Bar charts, filled by JS -->
+        </div>
+    </div>
+</section>
+
+

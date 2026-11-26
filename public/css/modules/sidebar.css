@@ -1,0 +1,632 @@
+/* === Hours sidebar === */
+
+/*
+ * Layout:
+ * - The sidebar is fixed on the right, completely off screen when collapsed
+ * - Only a small toggle tab is visible when collapsed
+ * - Body/container shrink when open
+ */
+
+.hours-sidebar {
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100vh;
+    width: 320px;
+    background: var(--bg-color);
+    border-left: 2px solid var(--border-color);
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Collapsed: sidebar off screen, only the toggle visible */
+.hours-sidebar.collapsed {
+    transform: translateX(100%);
+}
+
+/* Open: sidebar visible */
+.hours-sidebar.open {
+    transform: translateX(0);
+}
+
+/* The content shrinks to make room for the sidebar */
+body .container {
+    transition: max-width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+body.sidebar-open .container {
+    max-width: calc(95% - 320px);
+    margin-left: 12px;
+    margin-right: auto;
+}
+
+/* All content inside the container has to adapt */
+body.sidebar-open .container > *,
+body.sidebar-open .container header,
+body.sidebar-open .container main,
+body.sidebar-open .container footer,
+body.sidebar-open #tab-smartshifts {
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* Planner specific */
+body.sidebar-open .smartshifts-container {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+body.sidebar-open .smartshifts-kw-navigation,
+body.sidebar-open .smartshifts-actions {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+body.sidebar-open .smartshifts-day-navigation {
+    max-width: 100%;
+    overflow: visible; /* do not clip the holiday badges */
+}
+
+/* Toggle button: small tab at the edge */
+.hours-sidebar-toggle {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 60px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: -2px 0 6px rgba(0, 0, 0, 0.15);
+    font-size: 14px;
+    user-select: none;
+    z-index: 1001;
+}
+
+/* The toggle hides while the sidebar is open */
+.hours-sidebar.open .hours-sidebar-toggle {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hours-sidebar-toggle:hover {
+    background: var(--primary-hover);
+    width: 28px;
+}
+
+.hours-sidebar.collapsed .hours-sidebar-toggle #sidebar-toggle-icon::before {
+    content: '◀';
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hours-sidebar.open .hours-sidebar-toggle #sidebar-toggle-icon::before {
+    content: '▶';
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Close button inside the sidebar */
+.hours-sidebar .sidebar-close-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    background: #f1f5f9;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    color: #475569;
+    z-index: 10;
+}
+
+.hours-sidebar .sidebar-close-btn:hover {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+/* Sidebar Header (general) */
+.hours-sidebar .sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-color);
+    padding: 16px 20px 12px 20px;
+    padding-right: 40px; /* room for the close button */
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 0;
+}
+
+.hours-sidebar .sidebar-header h3 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.hours-sidebar .sidebar-header .kw-info {
+    margin-left: auto;
+    margin-right: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Employee Item */
+.hours-sidebar-item {
+    padding: 6px 8px;
+    background: white;
+    border-radius: 4px;
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.hours-sidebar-item:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transform: translateX(-2px);
+}
+
+/* Color Coding - Traffic Light System */
+.hours-sidebar-item.utilization-low {
+    border-left-color: #22c55e; /* Green <90% */
+    background: #f0fdf4;
+}
+
+.hours-sidebar-item.utilization-normal {
+    border-left-color: #eab308; /* Yellow 90-100% */
+    background: #fefce8;
+}
+
+.hours-sidebar-item.utilization-over {
+    border-left-color: #f97316; /* Orange 100-110% */
+    background: #fff7ed;
+}
+
+.hours-sidebar-item.utilization-critical {
+    border-left-color: #ef4444; /* Red >110% */
+    background: #fef2f2;
+}
+
+.hours-sidebar-item.utilization-absent {
+    border-left-color: #94a3b8; /* Gray: absent */
+    background: #f1f5f9;
+    opacity: 0.7;
+}
+
+/* Header row: name, shifts, conflicts */
+.hours-sidebar-item-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+    flex-wrap: wrap;
+}
+
+.hours-sidebar-item-name {
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--text-color);
+    flex-shrink: 0;
+}
+
+.hours-sidebar-item-shifts {
+    font-size: 10px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.hours-sidebar-item-conflicts {
+    font-size: 12px;
+    display: flex;
+    gap: 2px;
+}
+
+/* Footer row: hours, utilization */
+.hours-sidebar-item-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+}
+
+.hours-sidebar-item-hours {
+    font-weight: 600;
+    font-size: 11px;
+}
+
+.hours-sidebar-item-utilization {
+    font-weight: 600;
+    font-size: 10px;
+}
+
+/* Color coding for hours */
+.hours-sidebar-item.utilization-low .hours-sidebar-item-hours,
+.hours-sidebar-item.utilization-low .hours-sidebar-item-utilization {
+    color: #15803d;
+}
+
+.hours-sidebar-item.utilization-normal .hours-sidebar-item-hours,
+.hours-sidebar-item.utilization-normal .hours-sidebar-item-utilization {
+    color: #a16207;
+}
+
+.hours-sidebar-item.utilization-over .hours-sidebar-item-hours,
+.hours-sidebar-item.utilization-over .hours-sidebar-item-utilization {
+    color: #c2410c;
+}
+
+.hours-sidebar-item.utilization-critical .hours-sidebar-item-hours,
+.hours-sidebar-item.utilization-critical .hours-sidebar-item-utilization {
+    color: var(--error-text, #b91c1c);
+}
+
+.hours-sidebar-item.utilization-absent .hours-sidebar-item-hours,
+.hours-sidebar-item.utilization-absent .hours-sidebar-item-utilization {
+    color: #64748b;
+}
+
+/* Empty State */
+.hours-sidebar-empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+    .hours-sidebar {
+        width: 280px;
+    }
+
+    body.sidebar-open .container {
+        max-width: calc(95% - 280px);
+    }
+}
+
+@media (max-width: 768px) {
+    /* Mobile: overlay instead of push (not enough room) */
+    body.sidebar-open .container {
+        max-width: 100% !important;
+        margin: 0 auto !important;
+    }
+
+    .hours-sidebar {
+        width: 100%;
+        height: 40vh;
+        top: auto;
+        bottom: 0;
+        transform: translateY(100%);
+        border-left: none;
+        border-top: 2px solid var(--border-color);
+        z-index: 1500;
+    }
+
+    .hours-sidebar.open {
+        transform: translateY(0);
+    }
+
+    .hours-sidebar.collapsed {
+        transform: translateY(100%);
+    }
+
+    /* Mobile toggle button: bottom center */
+    .hours-sidebar-toggle {
+        position: fixed;
+        left: 50%;
+        right: auto;
+        top: auto;
+        bottom: 0;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 32px;
+        border-radius: 8px 8px 0 0;
+    }
+
+    .hours-sidebar-toggle #sidebar-toggle-icon::before {
+        content: '▲' !important;
+    }
+}
+
+/* Employee Details List */
+.employee-details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* === Monthly hours in the sidebar === */
+
+/* Monthly line in a card */
+.hours-sidebar-item-monthly {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.hours-sidebar-item-monthly.loading {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Monthly utilization classes */
+.hours-sidebar-item-monthly.monthly-ok .hours-sidebar-item-hours,
+.hours-sidebar-item-monthly.monthly-ok .hours-sidebar-item-utilization {
+    color: #15803d; /* Green: 95-105% */
+}
+
+.hours-sidebar-item-monthly.monthly-low .hours-sidebar-item-hours,
+.hours-sidebar-item-monthly.monthly-low .hours-sidebar-item-utilization {
+    color: #b45309; /* Yellow/orange: 85-95% */
+}
+
+.hours-sidebar-item-monthly.monthly-high .hours-sidebar-item-hours,
+.hours-sidebar-item-monthly.monthly-high .hours-sidebar-item-utilization {
+    color: #b45309; /* Yellow/orange: 105-115% */
+}
+
+.hours-sidebar-item-monthly.monthly-critical-low .hours-sidebar-item-hours,
+.hours-sidebar-item-monthly.monthly-critical-low .hours-sidebar-item-utilization {
+    color: var(--error-text, #b91c1c); /* Red: <85% */
+    font-weight: 700;
+}
+
+.hours-sidebar-item-monthly.monthly-critical-high .hours-sidebar-item-hours,
+.hours-sidebar-item-monthly.monthly-critical-high .hours-sidebar-item-utilization {
+    color: var(--error-text, #b91c1c); /* Red: >115% */
+    font-weight: 700;
+}
+
+/* Filtered monthly line */
+.hours-sidebar-item-monthly.filtered {
+    border-top-style: dotted;
+}
+
+/* Filter hint in the sidebar header */
+.sidebar-filter-hint {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 1px solid #f59e0b;
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin: 0 16px 12px 16px;
+    font-size: 11px;
+    color: #92400e;
+    cursor: help;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Inactive filter hint (tip) */
+.sidebar-filter-hint.sidebar-filter-hint-inactive {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border: 1px solid #cbd5e1;
+    color: #64748b;
+    white-space: normal;
+    overflow: visible;
+}
+
+/* Drag handle to change the width */
+.sidebar-drag-handle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    cursor: col-resize;
+    background: transparent;
+    z-index: 100;
+}
+
+.sidebar-drag-handle:hover,
+.hours-sidebar.resizing .sidebar-drag-handle {
+    background: var(--primary-color);
+    opacity: 0.5;
+}
+
+body.sidebar-resizing {
+    cursor: col-resize;
+    user-select: none;
+}
+
+/* === Employee details (click on a sidebar card) === */
+
+/* Hour cards of the week and the month */
+.details-card {
+    padding: 12px;
+    background: #f9fafb;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.details-card.is-month {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border-color: #bae6fd;
+}
+
+.details-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.details-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.details-card.is-month .details-card-title { color: #0369a1; }
+
+/* The color comes as data-style-color (utilization) */
+.details-card-figure {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.details-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.details-row.is-diff {
+    margin-bottom: 0;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border-color);
+    margin-top: 6px;
+}
+
+.details-card.is-month .details-row.is-diff { border-top-color: #bae6fd; }
+
+.details-label { color: var(--text-muted); }
+.details-card.is-month .details-label { color: #64748b; }
+
+.details-value { font-weight: 500; }
+.details-value.is-strong { font-weight: 600; }
+
+.details-calculation {
+    margin-top: 8px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 4px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+/* Note instead of a list (loading, no shifts, error) */
+.details-note {
+    padding: 12px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    background: #f9fafb;
+    border-radius: 6px;
+}
+
+.details-note.is-plain {
+    background: none;
+    border-radius: 0;
+}
+
+.details-note.is-error { color: var(--error-text, #b91c1c); }
+
+.details-heading {
+    margin: 16px 0 8px 0;
+    font-size: 14px;
+}
+
+.details-heading.is-month {
+    margin-top: 20px;
+    color: var(--text-muted);
+}
+
+.details-heading-warning {
+    color: var(--error-text, #b91c1c);
+    margin-left: 8px;
+}
+
+/* Shifts */
+.employee-detail-item.has-conflict {
+    border-left: 3px solid #ef4444;
+    background: #fef2f2;
+}
+
+.employee-detail-item.is-other-month {
+    opacity: 0.8;
+    border-left: 3px solid #94a3b8;
+}
+
+.details-month-list { opacity: 0.85; }
+
+.details-shift-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 4px;
+}
+
+.details-time {
+    margin-left: 8px;
+    color: var(--text-muted);
+}
+
+.details-warning {
+    margin-left: 6px;
+    color: var(--error-text, #b91c1c);
+}
+
+.details-role {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.details-role.is-lead {
+    color: var(--info-text, #1d4ed8);
+    background: #3b82f615;
+}
+
+.details-role.is-team {
+    color: #6b7280;
+    background: #6b728015;
+}
+
+.details-remove {
+    background: #fee;
+    color: #c00;
+    border: 1px solid #fcc;
+    border-radius: 4px;
+    padding: 2px 8px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.details-shift-meta {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.details-hours {
+    margin-left: 8px;
+    font-weight: 500;
+}
+
+.details-conflicts {
+    margin-top: 6px;
+    padding: 6px 8px;
+    background: #fef2f2;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.details-conflict {
+    color: var(--error-text, #b91c1c);
+    margin-bottom: 2px;
+}

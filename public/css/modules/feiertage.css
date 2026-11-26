@@ -1,0 +1,403 @@
+
+
+/* Holiday badge (small, for the header) */
+.feiertag-badge-small {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    color: white;
+    font-size: 0.75em;
+    font-weight: 600;
+    border-radius: 8px;
+    margin-left: 6px;
+    white-space: nowrap;
+}
+
+.feiertag-badge-small.feiertag-halb {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+/* Day header with holiday */
+.day-header.feiertag {
+    background: linear-gradient(to bottom, rgba(220, 38, 38, 0.1), transparent);
+    border-top: 3px solid #dc2626;
+}
+
+/* Day header with company holidays */
+.day-header.betriebsferien,
+.smartshifts-day-header.betriebsferien {
+    background: linear-gradient(to bottom, rgba(249, 115, 22, 0.1), transparent);
+    border-top: 3px solid #f97316;
+}
+
+.betriebsferien-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: white;
+    font-size: 0.7em;
+    font-weight: 600;
+    border-radius: 8px;
+    margin-left: 6px;
+    white-space: nowrap;
+}
+
+/* Shift cell on holiday */
+.shift-cell.feiertag {
+    background: linear-gradient(to right,
+        rgba(220, 38, 38, 0.08),
+        rgba(185, 28, 28, 0.05)
+    );
+    border-left: 3px solid #dc2626;
+}
+
+.shift-cell.feiertag:hover {
+    background: linear-gradient(to right,
+        rgba(220, 38, 38, 0.12),
+        rgba(185, 28, 28, 0.08)
+    );
+}
+
+/* Public holiday management table */
+.feiertage-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.feiertage-table th,
+.feiertage-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.feiertage-table th {
+    background: var(--bg-secondary);
+    font-weight: 600;
+}
+
+.feiertage-table tr:hover {
+    background: var(--bg-hover);
+}
+
+/* Day item in the navigation with a holiday */
+.day-item.feiertag {
+    position: relative;
+    border-top: 3px solid #dc2626 !important;
+    background: linear-gradient(to bottom, rgba(220, 38, 38, 0.15), rgba(220, 38, 38, 0.05)) !important;
+    color: #1f2937 !important; /* black text */
+}
+
+.day-item.feiertag.active {
+    border-top: 3px solid #dc2626 !important;
+    background: linear-gradient(to bottom, rgba(220, 38, 38, 0.25), rgba(59, 130, 246, 0.9)) !important;
+    color: white !important; /* white text on the active button */
+}
+
+/* Holiday badge (always visible) */
+.day-item.feiertag::after {
+    content: attr(data-feiertag);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #dc2626;
+    color: white;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    margin-bottom: 4px;
+}
+
+/* ===================================================================
+   Quick-create dialog: weekday labels with date
+   =================================================================== */
+
+/* Weekday label container (two lines) */
+.quick-wochentag-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 12px;
+    min-width: 54px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+}
+
+.quick-wochentag-label:hover {
+    background: var(--bg-secondary);
+    border-color: var(--primary-color);
+}
+
+.quick-wochentag-label:has(input:checked) {
+    background: rgba(37, 99, 235, 0.1);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.quick-wochentag-label input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Day item in the navigation with company holidays */
+.day-item.betriebsferien {
+    position: relative;
+    border-top: 3px solid #f97316 !important;
+    background: linear-gradient(to bottom, rgba(249, 115, 22, 0.15), rgba(249, 115, 22, 0.05)) !important;
+    color: #1f2937 !important;
+}
+
+.day-item.betriebsferien.active {
+    border-top: 3px solid #f97316 !important;
+    background: linear-gradient(to bottom, rgba(249, 115, 22, 0.25), rgba(59, 130, 246, 0.9)) !important;
+    color: white !important;
+}
+
+.day-item.betriebsferien::after {
+    content: attr(data-feiertag);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: white;
+    font-size: 0.65em;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 6px 6px 0 0;
+    white-space: nowrap;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .feiertag-badge-small {
+        font-size: 0.65em;
+        padding: 2px 4px;
+    }
+
+    .quick-wochentag-label {
+        min-width: 46px;
+        padding: 6px 8px;
+    }
+}
+
+
+/* Hint about missing regional holidays */
+.feiertage-pruefung {
+    background: #fef3c7;
+    border-left: 3px solid #f59e0b;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+/* ===================================================================
+   Settings: public holidays (sub-tab and dialogs)
+   =================================================================== */
+
+.feiertage-seite { max-width: 1000px; }
+
+.feiertage-optionen {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 25px;
+}
+
+.feiertage-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.feiertage-option input {
+    width: 18px;
+    height: 18px;
+}
+
+.feiertage-option-hinweis {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin: 6px 0 0 28px;
+}
+
+.form-group.feiertage-halber-tag {
+    max-width: 300px;
+    padding-left: 28px;
+    margin-bottom: 15px;
+}
+
+.form-group.feiertage-halber-tag label {
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-group.feiertage-halber-tag input { width: 120px; }
+
+.feiertage-halber-tag-hinweis { margin-left: 0; }
+
+.form-group.feiertage-bundesland {
+    margin-bottom: 0;
+    max-width: 300px;
+    padding-left: 28px;
+}
+
+.form-group.feiertage-bundesland label {
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-group.feiertage-bundesland select { width: 100%; }
+
+.feiertage-bundesland-hinweis {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.feiertage-filter {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.feiertage-filter .form-group { margin-bottom: 0; }
+
+.feiertage-filter .form-group label {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.feiertage-filter .feiertage-filter-jahr { width: 120px; }
+.feiertage-filter .feiertage-filter-land { width: 180px; }
+.feiertage-filter .feiertage-reset { margin-top: 18px; }
+
+.feiertage-tabelle-rahmen {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.feiertage-liste {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.feiertage-liste thead tr { background: var(--bg-secondary); }
+
+.feiertage-liste th,
+.feiertage-liste td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.feiertage-liste th { font-weight: 600; }
+
+.feiertage-liste td.feiertage-leer {
+    padding: 40px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.feiertage-liste td.feiertage-leer.feiertage-fehler { color: var(--danger-color); }
+
+.feiertage-zusatz {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-left: 5px;
+}
+
+.feiertage-bearbeiten { margin-right: 5px; }
+
+/* Public holiday and import dialogs */
+.feiertag-dialog-kopf {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-content h3.feiertag-dialog-titel { margin: 0; }
+
+.feiertag-import-quelle {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.feiertag-import-quelle a { color: var(--accent-color); }
+
+.feiertag-import-klein { opacity: 0.8; }
+
+.feiertag-import-auswahl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.feiertag-import-auswahl .form-group { margin-bottom: 0; }
+
+.feiertag-import-liste {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-secondary);
+}
+
+.feiertag-import-eintrag {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.feiertag-import-vorhanden {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-left: 10px;
+}
+
+/* Note of the API on a holiday that applies only in part */
+.holiday-import-note {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.feiertag-import-status {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-muted);
+}

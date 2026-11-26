@@ -1,0 +1,46 @@
+<!-- Global loading indicator -->
+<div id="global-loading-indicator" class="loading-overlay" role="status" aria-live="polite" hidden>
+    <div class="loading-box">
+        <div class="loading-spinner"></div>
+        <span class="loading-text"><?= t_html('ui_app.loading') ?></span>
+    </div>
+</div>
+
+<div class="container">
+    <header>
+        <!-- Single-line compact header -->
+        <nav class="kopf-nav">
+            <div id="header-branding" class="kopf-branding">
+                <div id="header-logo" class="kopf-logo" hidden>
+                    <img id="header-logo-img" src="" alt="<?= t_html('common.logo_alt') ?>">
+                </div>
+                <h1 id="header-app-name" class="kopf-titel">OwnShift</h1>
+            </div>
+            
+            <button class="nav-btn" data-tab="smartshifts" data-rollen="admin planner area_manager"><?= t_html('ui_app.nav_planning') ?></button>
+            <button class="nav-btn" data-nur-voll data-tab="berichte" id="nav-berichte" data-rollen="admin planner area_manager"><?= t_html('ui_app.nav_reports') ?></button>
+            
+            <div class="kopf-trenner"></div>
+            
+            <button class="nav-btn" data-tab="mitarbeiter" data-rollen="admin planner area_manager"><?= t_html('ui_app.nav_employees') ?></button>
+            <button class="nav-btn" data-tab="bereiche" data-rollen="admin planner"><?= t_html('ui_app.nav_areas') ?></button>
+            <button class="nav-btn" data-nur-voll data-tab="abwesenheiten" data-rollen="admin planner area_manager"><?= t_html('ui_app.nav_absences') ?></button>
+            <button class="nav-btn kopf-badge-anker" data-nur-voll data-tab="urlaub-admin" data-rollen="admin planner leave_manager area_manager">
+                <?= t_html('ui_app.nav_leave') ?>
+                <span id="header-urlaub-badge" class="kopf-badge" hidden>0</span>
+            </button>
+            <button class="nav-btn" data-tab="vorlagen" data-rollen="admin planner"><?= t_html('ui_app.nav_templates') ?></button>
+            <button class="nav-btn" data-nur-voll data-tab="regeln" data-rollen="admin planner"><?= t_html('ui_app.nav_rules') ?></button>
+            <button class="nav-btn" data-nur-voll data-tab="kommunikation" data-rollen="admin planner"><?= t_html('ui_app.nav_communication') ?></button>
+            <button class="nav-btn nav-btn-icon" data-tab="email" data-rollen="admin" title="<?= t_html('ui_app.nav_system') ?>">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </button>
+            
+            <div class="u-grow"></div>
+            
+            <div id="user-menu" class="u-flex u-items-center u-gap-8"></div>
+        </nav>
+    </header>

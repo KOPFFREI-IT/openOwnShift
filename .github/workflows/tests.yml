@@ -1,0 +1,57 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Minimum supported version and the newest one
+        php: ['8.3', '8.5']
+    name: php (${{ matrix.php }})
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, openssl, mbstring
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - run: php vendor/bin/phpstan analyse --no-progress --memory-limit=256M
+      - run: php vendor/bin/phpunit
+
+  # Browser tests only once, with the newest PHP
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_sqlite, openssl, mbstring
+          coverage: none
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      # The same checks as run-tests.sh
+      - run: npx eslint public 99-tests/E2E --max-warnings 0
+      - run: npx knip
+      - run: node 99-tests/js-importe.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: 99-tests/E2E/report
+          retention-days: 7

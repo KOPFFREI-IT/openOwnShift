@@ -1,0 +1,36 @@
+# ===================================
+# OwnShift - Upload Directory Protection
+# ===================================
+# Defense in depth: uploaded files must NEVER run as a script.
+# Even if an upload path is bypassed, uploaded code stays inert.
+
+# Disable PHP execution (mod_php)
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+# Remove handlers and script execution altogether
+<IfModule mod_mime.c>
+    RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .phps .cgi .pl .py
+    RemoveType .php .phtml .php3 .php4 .php5 .php7 .phps
+</IfModule>
+
+# Deny access to potentially executable files
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|phps|cgi|pl|py|sh)$">
+    Require all denied
+</FilesMatch>
+
+# Files opened directly (e.g. an SVG logo) must not run a script in the
+# application's origin: public/.htaccess sends them a sandbox policy
+# (Content-Security-Policy "sandbox; …"). It cannot be set here, because the
+# <If> block of public/.htaccess is applied later and would replace it.
+# Embedded as <img>, the logo stays usable as before.
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>

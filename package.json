@@ -1,0 +1,22 @@
+{
+  "name": "ownshift",
+  "private": true,
+  "description": "Shift planning for ordinary shared webhosting with PHP and SQLite. Node is needed only for the tests and checks.",
+  "scripts": {
+    "test": "playwright test",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:ui": "playwright test --ui",
+    "deadcode": "knip",
+    "deadcode:fix": "knip --fix",
+    "lint": "eslint public 99-tests/E2E --max-warnings 0 && node 99-tests/js-importe.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.64.0",
+    "eslint": "^10.1.0",
+    "knip": "^6.41.0"
+  },
+  "license": "AGPL-3.0-only"
+}

@@ -1,0 +1,26 @@
+<?php
+/** Texts for absences entered by planning, absence types and special leave reasons (AbsencesController, AbsenceTypesController) */
+return [
+    'fields_required' => 'start_date, end_date, employee_id und type_id sind erforderlich',
+    'check_fields_required' => 'Von-Datum, Bis-Datum und Mitarbeiter-ID sind erforderlich',
+    'end_before_start' => 'Bis-Datum muss nach Von-Datum liegen',
+    'note_too_long' => 'Die Notiz ist zu lang (höchstens 1000 Zeichen)',
+    'type_unknown' => 'Unbekannter Abwesenheitstyp',
+    'not_found' => 'Abwesenheit nicht gefunden',
+    'id_required' => 'Abwesenheits-ID erforderlich',
+    'created_event' => 'Abwesenheit eingetragen',
+    'updated_event' => 'Abwesenheit geändert',
+    'shifts_planned' => 'Der Mitarbeiter hat bereits geplante Schichten in diesem Zeitraum.',
+    'vacation_cannot_disable' => 'Urlaub kann nicht deaktiviert werden',
+    'type_name_taken' => 'Ein Typ mit diesem Namen existiert bereits',
+    'type_not_found' => 'Abwesenheitstyp nicht gefunden',
+    'type_name_invalid' => 'Name ist erforderlich (höchstens 60 Zeichen)',
+    'type_name_no_letter' => 'Der Name muss mindestens einen Buchstaben (a–z, ä, ö, ü) oder eine Ziffer enthalten',
+    'type_protected' => 'Dieser Abwesenheitstyp kann nicht gelöscht werden',
+    'type_in_use_absences' => 'Dieser Typ kann nicht gelöscht werden, da {count} Abwesenheit(en) damit existieren',
+    'type_in_use_allowances' => 'Dieser Typ kann nicht gelöscht werden, da {count} Kontingent(e) von Mitarbeitern dafür existieren',
+    'reason_label_invalid' => 'Bezeichnung ist erforderlich (höchstens 100 Zeichen)',
+    'reason_days_invalid' => 'Tage müssen größer als 0 sein (höchstens 366, in halben Tagen)',
+    'reason_not_found' => 'Sonderurlaub-Grund nicht gefunden',
+    'reason_in_use' => 'Dieser Grund kann nicht gelöscht werden, da {count} Antrag/Anträge damit existieren',
+];

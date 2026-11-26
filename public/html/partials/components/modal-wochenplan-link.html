@@ -1,0 +1,35 @@
+<!-- Dialog: team link -->
+<div id="modal-wochenplan-link" class="modal" role="dialog" aria-labelledby="wpl-titel">
+    <div class="modal-content modal-w-520">
+        <div class="modal-header">
+            <h3 id="wpl-titel"><?= t_html('ui_templates.team_link_title') ?></h3>
+            <button type="button" class="modal-close" data-action="schliessen" title="<?= t_html('ui_templates.close') ?>" aria-label="<?= t_html('ui_templates.close') ?>">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p class="u-muted u-m-0">
+                <?= t_html('ui_templates.team_link_intro') ?>
+            </p>
+            <div id="wpl-aus" hidden>
+                <p><?= t_html('ui_templates.team_link_off') ?></p>
+                <button type="button" id="wpl-erzeugen" class="btn-primary"><?= t_html('ui_templates.team_link_create') ?></button>
+            </div>
+            <div id="wpl-an" hidden>
+                <p id="wpl-verborgen" hidden><?= t_html('ui_templates.team_link_hidden') ?></p>
+                <div id="wpl-neu-erzeugt" hidden>
+                    <p><strong><?= t_html('ui_templates.team_link_once') ?></strong></p>
+                    <div class="u-flex u-gap-8 u-mb-12">
+                        <input type="text" id="wpl-adresse" readonly class="wpl-adresse" aria-label="<?= t_html('ui_templates.team_link_address') ?>">
+                        <button type="button" id="wpl-kopieren" class="btn-primary"><?= t_html('ui_templates.team_link_copy') ?></button>
+                    </div>
+                    <div id="wpl-qr"></div>
+                </div>
+                <div class="u-flex u-gap-8 u-wrap">
+                    <a id="wpl-oeffnen" class="btn-secondary" target="_blank" rel="noopener" hidden><?= t_html('ui_templates.team_link_open') ?></a>
+                    <button type="button" id="wpl-neu" class="btn-secondary"><?= t_html('ui_templates.team_link_renew') ?></button>
+                    <button type="button" id="wpl-abschalten" class="btn-secondary"><?= t_html('ui_templates.team_link_disable') ?></button>
+                </div>
+            </div>
+            <div id="wpl-status" role="status" class="u-mt-12 u-text-13 u-muted"></div>
+        </div>
+    </div>
+</div>

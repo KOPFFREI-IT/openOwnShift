@@ -1,0 +1,51 @@
+<div id="modal-calendar-export" class="modal">
+    <div class="modal-content">
+        <button class="modal-close" id="close-calendar-export" aria-label="<?= t_html('ui_app.close') ?>">&times;</button>
+        <h3><?= t_html('ui_templates.ics_title') ?></h3>
+        <p class="u-muted u-text-14 u-mb-20">
+            <?= t_html('ui_templates.ics_intro') ?>
+        </p>
+
+        <div class="form-group">
+            <label><?= t_html('ui_templates.ics_week_label') ?></label>
+            <div class="u-flex u-items-center u-gap-10">
+                <strong id="calendar-export-week" class="ics-week"><?= t_html('ui_templates.ics_week_empty') ?></strong>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="calendar-export-mitarbeiter"><?= t_html('ui_templates.ics_employee_label') ?></label>
+            <select id="calendar-export-mitarbeiter" class="ics-select">
+                <option value="all"><?= t_html('ui_templates.ics_all_employees') ?></option>
+            </select>
+        </div>
+
+        <div class="modal-actions ics-actions">
+            <div class="u-flex u-gap-10">
+                <button type="button" class="btn-secondary" id="cancel-calendar-export"><?= t_html('ui_templates.cancel') ?></button>
+                <button type="button" class="btn-primary" id="download-calendar-export">
+                    <span id="calendar-export-btn-text"><?= t_html('ui_templates.ics_download') ?></span>
+                </button>
+            </div>
+            <div class="ics-email">
+                <button type="button" class="btn-primary u-w-full" id="email-calendar-export">
+                    <?= t_html('ui_templates.ics_send_email') ?>
+                </button>
+            </div>
+        </div>
+
+        <div id="email-send-status" role="status" class="status-box ics-status" hidden></div>
+
+        <div class="ics-note">
+            <strong><?= t_html('ui_templates.note_label') ?></strong> <?= t_html('ui_templates.ics_note') ?>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+

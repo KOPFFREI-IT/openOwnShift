@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" href="favicon.php">
+    <title data-i18n="ui_week_view.title">Dienstplan</title>
+    <link rel="stylesheet" href="css/pages/woche.css">
+    <link rel="stylesheet" href="css/components/utilities.css">
+</head>
+<body>
+    <header class="woche-kopf">
+        <h1 id="woche-betrieb" data-i18n="ui_week_view.title">Dienstplan</h1>
+        <nav class="woche-nav" aria-label="Woche wählen" data-i18n-aria-label="ui_week_view.choose_week">
+            <button type="button" id="woche-zurueck" aria-label="Vorherige Woche" data-i18n-aria-label="ui_week_view.previous_week">&larr;</button>
+            <span id="woche-titel" aria-live="polite"></span>
+            <button type="button" id="woche-vor" aria-label="Nächste Woche" data-i18n-aria-label="ui_week_view.next_week">&rarr;</button>
+        </nav>
+    </header>
+    <main id="woche-inhalt" class="woche-inhalt">
+        <p class="woche-hinweis" data-i18n="ui_week_view.loading">Lädt …</p>
+    </main>
+    <script type="module" src="js/woche.js"></script>
+</body>
+</html>

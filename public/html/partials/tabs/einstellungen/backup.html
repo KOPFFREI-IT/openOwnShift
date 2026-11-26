@@ -1,0 +1,75 @@
+<!-- Sub-tab: backup -->
+<div id="settings-subtab-backup" class="settings-subtab-content" hidden>
+    <div class="settings-page">
+        <h3 class="settings-title"><?= t_html('ui_settings.backup_title') ?></h3>
+        <p class="settings-intro">
+            <?= t_html('ui_settings.backup_intro') ?>
+        </p>
+
+        <!-- Backup download -->
+        <div class="settings-card u-mb-20">
+            <h4 class="settings-card-title">
+                <?= t_html('ui_settings.backup_download_title') ?>
+            </h4>
+
+            <p class="settings-text">
+                <?= t_html('ui_settings.backup_download_text') ?>
+            </p>
+
+            <div class="u-flex u-gap-10 u-items-center u-wrap">
+                <button type="button" id="btn-download-backup" class="btn-primary settings-btn-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <?= t_html('ui_settings.backup_download') ?>
+                </button>
+                <span id="backup-status" role="status" class="inline-status"></span>
+            </div>
+
+            <p class="settings-note u-mt-15">
+                <strong><?= t_html('ui_settings.backup_tip_title') ?></strong> <?= t_html('ui_settings.backup_tip') ?>
+            </p>
+        </div>
+
+        <!-- Backup info -->
+        <div class="settings-card u-mb-20">
+            <h4 class="settings-card-title">
+                <?= t_html('ui_settings.backup_notes_title') ?>
+            </h4>
+
+            <ul class="settings-list">
+                <li><?= t_html('ui_settings.backup_note_sqlite') ?></li>
+                <li><?= strtr(t_html('ui_settings.backup_note_keys'), ['{key_2fa}' => '<code>.2fa-key</code>', '{key_smtp}' => '<code>.smtp-key</code>']) ?></li>
+                <li><?= t_html('ui_settings.backup_note_places') ?></li>
+                <li><?= t_html('ui_settings.backup_note_weekly') ?></li>
+            </ul>
+        </div>
+
+        <!-- Restore -->
+        <div class="settings-card settings-card-warning">
+            <h4 class="settings-card-title">
+                <?= t_html('ui_settings.backup_restore_title') ?>
+            </h4>
+
+            <p class="settings-text">
+                <?= t_html('ui_settings.backup_restore_intro') ?>
+            </p>
+
+            <ol class="settings-list">
+                <li><?= t_html('ui_settings.backup_restore_step_nobody') ?></li>
+                <li><?= t_html('ui_settings.backup_restore_step_connect') ?></li>
+                <li><?= strtr(t_html('ui_settings.backup_restore_step_folder'), ['{folder}' => '<code>data</code>']) ?></li>
+                <li><?= strtr(t_html('ui_settings.backup_restore_step_rename'), ['{db}' => '<code>dienstplan.db</code>', '{db_old}' => '<code>dienstplan_alt.db</code>', '{wal}' => '<code>dienstplan.db-wal</code>', '{shm}' => '<code>dienstplan.db-shm</code>']) ?></li>
+                <li><?= strtr(t_html('ui_settings.backup_restore_step_upload'), ['{db}' => '<code>dienstplan.db</code>']) ?></li>
+                <li><?= strtr(t_html('ui_settings.backup_restore_step_keys'), ['{key_2fa}' => '<code>.2fa-key</code>', '{key_smtp}' => '<code>.smtp-key</code>']) ?></li>
+                <li><?= t_html('ui_settings.backup_restore_step_done') ?></li>
+            </ol>
+
+            <p class="settings-note u-mt-15">
+                <strong><?= t_html('ui_settings.backup_warning_title') ?></strong> <?= t_html('ui_settings.backup_warning') ?>
+            </p>
+        </div>
+    </div>
+</div>

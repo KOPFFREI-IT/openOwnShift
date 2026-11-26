@@ -1,0 +1,75 @@
+<section id="tab-regeln" class="tab-content">
+    <h2><?= t_html('ui_rules.tab_title') ?></h2>
+    <div class="action-bar">
+        <button id="add-regel" class="btn-primary"><?= t_html('ui_rules.add') ?></button>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+        <select id="filter-regel-mitarbeiter" aria-label="<?= t_html('ui_rules.filter_employee_label') ?>">
+            <option value="all"><?= t_html('ui_rules.filter_all_employees') ?></option>
+            <!-- Filled by JS -->
+        </select>
+
+        <select id="filter-regel-typ" aria-label="<?= t_html('ui_rules.filter_type_label') ?>">
+            <option value="all"><?= t_html('ui_rules.filter_all_types') ?></option>
+            <option value="weekday"><?= t_html('ui_rules.type_weekday') ?></option>
+            <option value="time_window"><?= t_html('ui_rules.type_time_window') ?></option>
+        </select>
+
+        <select id="filter-regel-haerte" aria-label="<?= t_html('ui_rules.filter_strictness_label') ?>">
+            <option value="all"><?= t_html('ui_rules.filter_all_strictness') ?></option>
+            <option value="hard"><?= t_html('ui_rules.strictness_hard') ?></option>
+            <option value="soft"><?= t_html('ui_rules.strictness_soft') ?></option>
+        </select>
+
+        <select id="filter-regel-status" aria-label="<?= t_html('ui_rules.filter_status_label') ?>">
+            <option value="all"><?= t_html('ui_rules.filter_all_status') ?></option>
+            <option value="active"><?= t_html('ui_rules.status_active') ?></option>
+            <option value="inactive"><?= t_html('ui_rules.status_inactive') ?></option>
+        </select>
+
+        <input type="text" id="filter-regel-search" aria-label="<?= t_html('ui_rules.search_label') ?>" placeholder="<?= t_html('ui_rules.search_placeholder') ?>">
+
+        <label class="u-flex u-items-center u-gap-6 u-pointer">
+            <input type="checkbox" id="filter-regel-gueltig">
+            <span class="u-text-14"><?= t_html('ui_rules.filter_only_valid') ?></span>
+        </label>
+
+        <button id="reset-regel-filter" class="btn-secondary"><?= t_html('ui_rules.filter_reset') ?></button>
+
+        <span class="filter-count">
+            <span id="regel-filter-count-text"><?= t_html('ui_rules.filter_count', ['shown' => 0, 'total' => 0]) ?></span>
+        </span>
+    </div>
+
+    <div class="table-container">
+        <table id="regeln-table">
+            <thead>
+                <tr>
+                    <th><?= t_html('ui_rules.col_employee') ?></th>
+                    <th><?= t_html('ui_rules.col_type') ?></th>
+                    <th><?= t_html('ui_rules.col_weekdays') ?></th>
+                    <th><?= t_html('ui_rules.col_time') ?></th>
+                    <th><?= t_html('ui_rules.col_rule') ?></th>
+                    <th><?= t_html('ui_rules.col_availability') ?></th>
+                    <th><?= t_html('ui_rules.col_description') ?></th>
+                    <th><?= t_html('ui_rules.col_validity') ?></th>
+                    <th><?= t_html('ui_rules.col_status') ?></th>
+                    <th><?= t_html('ui_rules.col_actions') ?></th>
+                </tr>
+            </thead>
+            <tbody id="regeln-list">
+                <!-- Filled by JS -->
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
+
+
+
+
+
+

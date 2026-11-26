@@ -1,0 +1,5 @@
+# Test fixtures (fictitious passwords and a well-known RFC 6238 test secret), not real secrets
+99-tests/Integration/EingabetypenMitarbeiterTest.php:generic-api-key:84
+99-tests/Integration/EingabetypenMitarbeiterTest.php:generic-api-key:85
+99-tests/Integration/EingabetypenMitarbeiterTest.php:generic-api-key:86
+99-tests/Integration/TwoFactorServiceTest.php:generic-api-key:41

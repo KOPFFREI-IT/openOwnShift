@@ -1,0 +1,59 @@
+# SQLite databases (also snapshots with other endings)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+# Database copies with a suffix, e.g. dienstplan.db.before-fix
+*.db.*
+
+# Database Backups
+backups/
+
+# Local archive (not versioned)
+04-archiv/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs and runtime files
+*.log
+*.pid
+data/migration_*_log.txt
+
+# Deployment packages (built locally)
+dist/
+05-dist/
+
+# Composer dependencies (composer install)
+vendor/
+
+# Uploads
+public/uploads/*
+!public/uploads/.htaccess
+
+# Authentication
+.htpasswd
+.smtp-key
+.2fa-key
+
+# Node.js
+node_modules/
+
+# Test Cache
+.phpunit.cache/
+test-results/
+playwright-report/
+99-tests/E2E/report/
+99-tests/E2E/.auth/
+
+# Copies of real databases for testing updates, never versioned
+_original/

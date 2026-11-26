@@ -1,0 +1,616 @@
+<!-- Leave admin tab -->
+<div class="tab-content" id="tab-urlaub-admin">
+    
+    <!-- Tab navigation -->
+    <div class="urlaub-tabs">
+        <button class="urlaub-tab-btn active" data-urlaub-tab="antraege">
+            <?= t_html('ui_leave.tab_requests') ?>
+            <span class="badge badge-warning urlaub-tab-badge" id="urlaub-badge" hidden>0</span>
+        </button>
+        <button class="urlaub-tab-btn" data-urlaub-tab="kontingente" data-rollen="admin planner leave_manager">
+            <?= t_html('ui_leave.tab_allowances') ?>
+        </button>
+        <button class="urlaub-tab-btn" data-urlaub-tab="sperren" data-rollen="admin planner leave_manager">
+            <?= t_html('ui_leave.tab_blackouts') ?>
+        </button>
+        <button class="urlaub-tab-btn" data-urlaub-tab="betriebsferien" data-rollen="admin planner">
+            <?= t_html('ui_leave.tab_company_holidays') ?>
+        </button>
+        <button class="urlaub-tab-btn" data-urlaub-tab="einstellungen" data-rollen="admin planner leave_manager">
+            <?= t_html('ui_leave.tab_settings') ?>
+        </button>
+    </div>
+    
+    <!-- Tab: leave requests -->
+    <div class="urlaub-tab-content" data-urlaub-content="antraege">
+        <section class="section">
+            <div class="section-header">
+                <h2><?= t_html('ui_leave.open_requests_title') ?></h2>
+            </div>
+            
+            <div id="offene-antraege-container">
+                <div class="loading"><?= t_html('ui_leave.loading') ?></div>
+            </div>
+        </section>
+        
+        <!-- Info hint -->
+        <div class="urlaub-info-box">
+            <strong><?= t_html('ui_leave.approved_info_label') ?></strong> <?= str_replace('{absences}', '<strong>' . t_html('ui_leave.approved_info_absences') . '</strong>', t_html('ui_leave.approved_info')) ?>
+        </div>
+        
+        <section class="section urlaub-section-next">
+            <div class="section-header urlaub-header-wrap">
+                <div>
+                    <h2><?= t_html('ui_leave.processed_title') ?></h2>
+                    <p class="urlaub-hint u-mt-4">
+                        <?= t_html('ui_leave.processed_hint') ?>
+                    </p>
+                </div>
+                
+                <!-- Filter -->
+                <div id="bearbeitete-filter" class="u-flex u-gap-8 u-items-center u-wrap">
+                    <select id="bearbeitete-filter-jahr" aria-label="<?= t_html('ui_leave.filter_year_label') ?>" class="form-select urlaub-filter-select">
+                        <option value=""><?= t_html('ui_leave.filter_all_years') ?></option>
+                    </select>
+                    <select id="bearbeitete-filter-monat" aria-label="<?= t_html('ui_leave.filter_month_label') ?>" class="form-select urlaub-filter-select urlaub-filter-month" disabled>
+                        <option value=""><?= t_html('ui_leave.filter_all_months') ?></option>
+                        <option value="1"><?= t_html('leave.month_january') ?></option>
+                        <option value="2"><?= t_html('leave.month_february') ?></option>
+                        <option value="3"><?= t_html('leave.month_march') ?></option>
+                        <option value="4"><?= t_html('leave.month_april') ?></option>
+                        <option value="5"><?= t_html('leave.month_may') ?></option>
+                        <option value="6"><?= t_html('leave.month_june') ?></option>
+                        <option value="7"><?= t_html('leave.month_july') ?></option>
+                        <option value="8"><?= t_html('leave.month_august') ?></option>
+                        <option value="9"><?= t_html('leave.month_september') ?></option>
+                        <option value="10"><?= t_html('leave.month_october') ?></option>
+                        <option value="11"><?= t_html('leave.month_november') ?></option>
+                        <option value="12"><?= t_html('leave.month_december') ?></option>
+                    </select>
+                    <select id="bearbeitete-filter-kw" aria-label="<?= t_html('ui_leave.filter_week_label') ?>" class="form-select urlaub-filter-select" disabled>
+                        <option value=""><?= t_html('ui_leave.filter_all_weeks') ?></option>
+                        <!-- Filled dynamically -->
+                    </select>
+                </div>
+            </div>
+            
+            <div id="bearbeitete-antraege-container">
+                <div class="loading"><?= t_html('ui_leave.loading') ?></div>
+            </div>
+            
+            <!-- Pagination -->
+            <div id="bearbeitete-pagination" class="urlaub-pagination" hidden>
+                <div id="bearbeitete-pagination-info" class="u-text-14 u-secondary">
+                    <!-- e.g. "Zeige 1-20 von 150" -->
+                </div>
+                <div class="u-flex u-gap-8 u-items-center">
+                    <button id="bearbeitete-prev" class="btn btn-secondary btn-small" disabled>
+                        <?= t_html('ui_leave.page_prev') ?>
+                    </button>
+                    <span id="bearbeitete-page-info" class="urlaub-page-info">
+                        <!-- e.g. "Seite 1 / 8" -->
+                    </span>
+                    <button id="bearbeitete-next" class="btn btn-secondary btn-small" disabled>
+                        <?= t_html('ui_leave.page_next') ?>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Tab: allowances -->
+    <div class="urlaub-tab-content" data-urlaub-content="kontingente" hidden>
+        <section class="section">
+            <div class="section-header">
+                <h2><?= t_html('ui_leave.allowances_title') ?></h2>
+                <div class="u-flex u-gap-12 u-items-center">
+                    <label for="kontingente-jahr" class="urlaub-year-label"><?= t_html('ui_leave.year_label') ?></label>
+                    <select id="kontingente-jahr" class="form-select urlaub-select-auto">
+                        <!-- Filled dynamically -->
+                    </select>
+                    <button class="btn btn-primary" id="btn-add-kontingent">
+                        <?= t_html('ui_leave.allowance_add') ?>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Form to add (hidden initially) -->
+            <div id="add-kontingent-form" class="urlaub-add-form" hidden>
+                <h4><?= t_html('ui_leave.allowance_new_title') ?></h4>
+                <div class="urlaub-add-row">
+                    <div class="form-group urlaub-add-employee">
+                        <label for="kontingent-mitarbeiter"><?= t_html('ui_leave.employee') ?></label>
+                        <select id="kontingent-mitarbeiter" class="form-select" required>
+                            <option value=""><?= t_html('ui_leave.please_choose') ?></option>
+                        </select>
+                    </div>
+                    <div class="form-group urlaub-add-year">
+                        <label for="kontingent-jahr-neu"><?= t_html('ui_leave.year') ?></label>
+                        <select id="kontingent-jahr-neu" class="form-select">
+                            <!-- Filled dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group urlaub-add-days">
+                        <label for="kontingent-tage"><?= t_html('ui_leave.leave_days') ?></label>
+                        <input type="number" id="kontingent-tage" class="form-input" value="30" min="0" max="50" step="0.5">
+                    </div>
+                    <div class="u-flex u-gap-8">
+                        <button type="button" class="btn btn-primary" id="btn-save-kontingent"><?= t_html('ui_leave.save') ?></button>
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-kontingent"><?= t_html('ui_leave.cancel') ?></button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Edit dialog -->
+            <div id="modal-edit-kontingent" class="modal">
+                <div class="modal-content modal-w-400">
+                    <h3 class="urlaub-dialog-title-tight"><?= t_html('ui_leave.allowance_edit_title') ?></h3>
+                    <p id="edit-kontingent-info" class="u-mb-16 u-secondary"></p>
+                    
+                    <input type="hidden" id="edit-kontingent-id">
+                    
+                    <div class="form-group">
+                        <label for="edit-kontingent-anspruch"><?= t_html('ui_leave.entitlement_label') ?></label>
+                        <input type="number" id="edit-kontingent-anspruch" class="form-input" min="0" max="50" step="0.5">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-kontingent-uebertrag"><?= t_html('ui_leave.carry_over_label') ?></label>
+                        <input type="number" id="edit-kontingent-uebertrag" class="form-input" min="-366" max="366" step="0.5">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="check-inline u-pointer">
+                            <input type="checkbox" id="edit-kontingent-manuell">
+                            <span><?= t_html('ui_leave.entitlement_manual_label') ?></span>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="kontingent-option">
+                            <input type="checkbox" id="edit-kontingent-uebertrag-manuell">
+                            <span><?= t_html('ui_leave.carry_over_manual_label') ?></span>
+                        </label>
+                    </div>
+                    
+                    <div class="modal-actions dialog-actions-compact">
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-edit-kontingent"><?= t_html('ui_leave.cancel') ?></button>
+                        <button type="button" class="btn btn-primary" id="btn-save-edit-kontingent"><?= t_html('ui_leave.save') ?></button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hint about expired remaining vacation (after the expiry deadline; expiry is computed automatically) -->
+            <div id="uebertrag-verfall-bereich" class="urlaub-verfall-box" hidden>
+                <div class="urlaub-box-row urlaub-box-row-top">
+                    <div class="u-grow">
+                        <h4 class="urlaub-box-title"><?= t_html('ui_leave.expired_title') ?></h4>
+                        <p class="urlaub-hint u-mb-8">
+                            <?= t_html('ui_leave.expired_hint') ?>
+                        </p>
+                        <p id="uebertrag-verfall-info" class="u-text-13 u-muted">
+                            <!-- Filled dynamically -->
+                        </p>
+                    </div>
+                    <div class="u-flex u-gap-8 u-wrap">
+                        <button class="btn btn-secondary" id="btn-show-verfallene-uebertraege">
+                            <?= t_html('ui_leave.show_details') ?>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="kontingente-container">
+                <div class="loading"><?= t_html('ui_leave.loading') ?></div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Tab: leave blackouts -->
+    <div class="urlaub-tab-content" data-urlaub-content="sperren" hidden>
+        <section class="section">
+            <div class="section-header">
+                <h2><?= t_html('ui_leave.tab_blackouts') ?></h2>
+                <button class="btn btn-primary" id="btn-neue-sperre">
+                    <?= t_html('ui_leave.blackout_new') ?>
+                </button>
+            </div>
+            
+            <p class="urlaub-hint u-mb-16">
+                <?= t_html('ui_leave.blackouts_hint') ?>
+            </p>
+            
+            <div id="sperren-container">
+                <div class="loading"><?= t_html('ui_leave.loading') ?></div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Tab: company holidays -->
+    <div class="urlaub-tab-content" data-urlaub-content="betriebsferien" hidden>
+        <section class="section">
+            <div class="section-header">
+                <h2><?= t_html('ui_leave.company_holidays_title') ?></h2>
+                <button class="btn btn-primary" id="btn-neue-betriebsferien">
+                    <?= t_html('ui_leave.company_holiday_new_button') ?>
+                </button>
+            </div>
+            
+            <p class="urlaub-hint u-mb-16">
+                <?= t_html('ui_leave.company_holidays_hint') ?>
+            </p>
+            
+            <div id="betriebsferien-container">
+                <div class="loading"><?= t_html('ui_leave.loading') ?></div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Tab: settings -->
+    <div class="urlaub-tab-content" data-urlaub-content="einstellungen" hidden>
+        <section class="section" data-rollen="admin">
+            <div class="section-header">
+                <h2><?= t_html('ui_leave.settings_title') ?></h2>
+            </div>
+            
+            <form id="urlaub-einstellungen-form">
+                
+                <!-- Auto-approval is implemented in the backend and OFF by default.
+                     Shown so admins can enable it deliberately when needed. -->
+                <div class="settings-group">
+                    <h3><?= t_html('ui_leave.settings_approval') ?></h3>
+                    <p class="urlaub-note u-mb-8">
+                        <strong><?= t_html('ui_leave.caution_label') ?></strong> <?= t_html('ui_leave.auto_approve_hint') ?>
+                    </p>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="auto_approve">
+                        <?= t_html('ui_leave.auto_approve') ?>
+                    </label>
+                    <label class="checkbox-label urlaub-check-indent">
+                        <input type="checkbox" name="auto_approve_only_without_shift">
+                        <?= t_html('ui_leave.auto_approve_without_shift') ?>
+                    </label>
+                    <label class="checkbox-label urlaub-check-indent">
+                        <input type="checkbox" name="auto_approve_only_with_allowance">
+                        <?= t_html('ui_leave.auto_approve_with_allowance') ?>
+                    </label>
+                    <div class="form-group u-mt-8">
+                        <label for="einstellung-selbstgenehmigung"><?= t_html('ui_leave.self_approval_label') ?></label>
+                        <select name="self_approval" id="einstellung-selbstgenehmigung" class="form-input" aria-describedby="einstellung-selbstgenehmigung-hinweis">
+                            <option value="admins"><?= t_html('ui_leave.self_approval_admins') ?></option>
+                            <option value="nobody"><?= t_html('ui_leave.self_approval_nobody') ?></option>
+                            <option value="all"><?= t_html('ui_leave.self_approval_all') ?></option>
+                        </select>
+                        <small id="einstellung-selbstgenehmigung-hinweis" class="u-muted u-text-12"><?= t_html('ui_leave.self_approval_hint') ?></small>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <h3><?= t_html('ui_leave.settings_carry_over') ?></h3>
+                    <div class="form-group">
+                        <label><?= t_html('ui_leave.carry_over_mode_label') ?></label>
+                        <select name="carry_over_mode" class="form-select">
+                            <option value="expire"><?= t_html('ui_leave.carry_over_mode_expire') ?></option>
+                            <option value="manual"><?= t_html('ui_leave.carry_over_mode_manual') ?></option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><?= t_html('ui_leave.carry_over_expiry_label') ?></label>
+                        <input type="number" name="carry_over_expiry_months" class="form-input" min="1" max="12" value="3">
+                        <p class="urlaub-note u-mt-8">
+                            <strong><?= t_html('ui_leave.note_label') ?></strong> <?= t_html('ui_leave.carry_over_expiry_hint') ?>
+                        </p>
+                        <p class="urlaub-note u-mt-8">
+                            <?= t_html('ui_leave.carry_over_change_hint') ?>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <h3><?= t_html('ui_leave.counted_days_title') ?></h3>
+                    <p class="urlaub-note u-secondary u-mb-12">
+                        <?= t_html('ui_leave.counted_days_question') ?><br>
+                        <?= str_replace(['{fixed_days}', '{intersection}'], ['<strong>' . t_html('ui_leave.counted_days_fixed') . '</strong>', '<strong>' . t_html('ui_leave.counted_days_intersection') . '</strong>'], t_html('ui_leave.counted_days_hint')) ?>
+                    </p>
+                    <div class="u-flex u-wrap u-gap-8">
+                        <label class="checkbox-label urlaub-weekday-label">
+                            <input type="checkbox" name="berechnungstag_montag" value="1">
+                            <?= t_html('weekdays.1') ?>
+                        </label>
+                        <label class="checkbox-label urlaub-weekday-label">
+                            <input type="checkbox" name="berechnungstag_dienstag" value="2">
+                            <?= t_html('weekdays.2') ?>
+                        </label>
+                        <label class="checkbox-label urlaub-weekday-label">
+                            <input type="checkbox" name="berechnungstag_mittwoch" value="3">
+                            <?= t_html('weekdays.3') ?>
+                        </label>
+                        <label class="checkbox-label urlaub-weekday-label">
+                            <input type="checkbox" name="berechnungstag_donnerstag" value="4">
+                            <?= t_html('weekdays.4') ?>
+                        </label>
+                        <label class="checkbox-label urlaub-weekday-label">
+                            <input type="checkbox" name="berechnungstag_freitag" value="5">
+                            <?= t_html('weekdays.5') ?>
+                        </label>
+                        <label class="checkbox-label urlaub-weekday-label">
+                            <input type="checkbox" name="berechnungstag_samstag" value="6">
+                            <?= t_html('weekdays.6') ?>
+                        </label>
+                        <label class="checkbox-label urlaub-weekday-label">
+                            <input type="checkbox" name="berechnungstag_sonntag" value="7">
+                            <?= t_html('weekdays.7') ?>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3><?= t_html('ui_leave.defaults_title') ?></h3>
+                    <div class="form-group">
+                        <label><?= t_html('ui_leave.default_annual_days_label') ?></label>
+                        <input type="number" name="default_annual_days" class="form-input" min="20" max="50" value="30">
+                    </div>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="part_time_pro_rata">
+                        <?= t_html('ui_leave.part_time_pro_rata') ?>
+                    </label>
+                    <small class="u-muted u-text-12">
+                        <?= t_html('ui_leave.part_time_pro_rata_hint') ?>
+                    </small>
+                </div>
+
+                <div class="settings-group">
+                    <h3><?= t_html('ui_leave.deadline_title') ?></h3>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="request_deadline_enabled" id="antrag-deadline-aktiv">
+                        <?= t_html('ui_leave.deadline_enabled') ?>
+                    </label>
+                    <div id="deadline-settings" class="form-group urlaub-deadline">
+                        <label><?= t_html('ui_leave.deadline_label') ?></label>
+                        <div class="u-flex u-gap-8 u-items-center">
+                            <input type="number" name="request_deadline_day" class="form-input urlaub-number-day" min="1" max="31" value="1">
+                            <span>.</span>
+                            <select name="request_deadline_month" class="form-select urlaub-select-auto">
+                                <option value="1"><?= t_html('leave.month_january') ?></option>
+                                <option value="2"><?= t_html('leave.month_february') ?></option>
+                                <option value="3"><?= t_html('leave.month_march') ?></option>
+                                <option value="4"><?= t_html('leave.month_april') ?></option>
+                                <option value="5"><?= t_html('leave.month_may') ?></option>
+                                <option value="6"><?= t_html('leave.month_june') ?></option>
+                                <option value="7"><?= t_html('leave.month_july') ?></option>
+                                <option value="8"><?= t_html('leave.month_august') ?></option>
+                                <option value="9"><?= t_html('leave.month_september') ?></option>
+                                <option value="10"><?= t_html('leave.month_october') ?></option>
+                                <option value="11" selected><?= t_html('leave.month_november') ?></option>
+                                <option value="12"><?= t_html('leave.month_december') ?></option>
+                            </select>
+                        </div>
+                        <p class="urlaub-note u-mt-8">
+                            <strong><?= t_html('ui_leave.example_label') ?></strong> <?= t_html('ui_leave.deadline_example') ?><br>
+                            <?= t_html('ui_leave.deadline_example_current_year') ?><br>
+                            <?= t_html('ui_leave.deadline_example_next_years') ?>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3><?= t_html('ui_leave.mail_title') ?></h3>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="mail_on_request">
+                        <span class="email-label-text"><?= t_html('ui_leave.mail_on_request_default') ?></span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="mail_on_approval">
+                        <span class="email-label-text"><?= t_html('ui_leave.mail_on_approval_default') ?></span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="mail_on_rejection">
+                        <span class="email-label-text"><?= t_html('ui_leave.mail_on_rejection_default') ?></span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="mail_on_cancellation">
+                        <span class="email-label-text"><?= t_html('ui_leave.mail_on_cancellation') ?></span>
+                    </label>
+                </div>
+
+                <div class="settings-group">
+                    <h3><?= t_html('ui_leave.portal_title') ?></h3>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="employees_see_team_calendar">
+                        <?= t_html('ui_leave.portal_team_calendar') ?>
+                    </label>
+                    <div class="form-group">
+                        <label for="einstellung-storno"><?= t_html('ui_leave.cancellation_label') ?></label>
+                        <select name="employee_cancellation" id="einstellung-storno" class="form-input">
+                            <option value="request"><?= t_html('ui_leave.cancellation_request') ?></option>
+                            <option value="none"><?= t_html('ui_leave.cancellation_none') ?></option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="einstellung-storno-frist"><?= t_html('ui_leave.cancellation_deadline_label') ?></label>
+                        <input type="number" name="cancellation_deadline_days" id="einstellung-storno-frist" class="form-input urlaub-number-short" min="0" max="365" value="0">
+                        <small class="u-muted u-text-12"><?= t_html('ui_leave.cancellation_deadline_hint') ?></small>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary"><?= t_html('ui_leave.save') ?></button>
+                </div>
+                
+            </form>
+        </section>
+        
+        <!-- Requestable absence types -->
+        <section class="section urlaub-section-next">
+            <div class="section-header">
+                <h2><?= t_html('ui_leave.absence_types_title') ?></h2>
+                <button class="btn btn-primary" id="btn-neuer-typ" data-rollen="admin planner">
+                    <?= t_html('ui_leave.absence_type_new') ?>
+                </button>
+            </div>
+            <p class="urlaub-hint u-mb-16">
+                <?= t_html('ui_leave.absence_types_hint') ?>
+            </p>
+            
+            <div id="abwesenheitstypen-list">
+                <div class="loading"><?= t_html('ui_leave.loading') ?></div>
+            </div>
+        </section>
+        
+        <!-- Special leave reasons -->
+        <section class="section urlaub-section-next">
+            <div class="section-header">
+                <h2><?= t_html('ui_leave.special_reasons_title') ?></h2>
+                <button class="btn btn-primary" id="btn-neuer-grund" data-rollen="admin planner">
+                    <?= t_html('ui_leave.special_reason_new') ?>
+                </button>
+            </div>
+            <p class="urlaub-hint u-mb-16">
+                <?= t_html('ui_leave.special_reasons_hint') ?>
+            </p>
+            
+            <div id="sonderurlaub-gruende-list">
+                <div class="loading"><?= t_html('ui_leave.loading') ?></div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Dialog: edit absence type -->
+    <div id="modal-edit-abwesenheitstyp" class="modal">
+        <div class="modal-content modal-w-400">
+            <h3 class="dialog-title" id="modal-typ-title"><?= t_html('ui_leave.absence_type_edit_title') ?></h3>
+            
+            <form id="form-abwesenheitstyp">
+                <input type="hidden" id="typ-id">
+                
+                <div class="form-group">
+                    <label for="typ-name"><?= t_html('ui_leave.name') ?></label>
+                    <input type="text" id="typ-name" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="typ-farbe"><?= t_html('ui_leave.color') ?></label>
+                    <input type="color" id="typ-farbe" class="form-input urlaub-color-input">
+                </div>
+                
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="typ-beantragbar">
+                        <?= t_html('ui_leave.type_requestable') ?>
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label for="typ-vorlaufzeit"><?= t_html('ui_leave.lead_time_label') ?></label>
+                    <input type="number" id="typ-vorlaufzeit" class="form-input urlaub-number-short" min="0" max="365" value="0">
+                    <p class="u-text-12 u-muted u-mt-4">
+                        <?= t_html('ui_leave.lead_time_hint') ?>
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="typ-genehmigung">
+                        <?= t_html('ui_leave.type_requires_approval') ?>
+                    </label>
+                    <p class="u-text-12 u-muted u-mt-4">
+                        <?= t_html('ui_leave.type_requires_approval_hint') ?>
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="typ-halbe-tage">
+                        <?= t_html('ui_leave.type_half_days') ?>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="typ-vertretung">
+                        <?= t_html('ui_leave.type_requires_substitute') ?>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="typ-kontingent">
+                        <?= t_html('ui_leave.type_own_allowance') ?>
+                    </label>
+                    <div id="typ-kontingent-tage-gruppe" class="urlaub-sub-field">
+                        <label for="typ-jahreskontingent"><?= t_html('ui_leave.type_days_per_year') ?></label>
+                        <input type="number" id="typ-jahreskontingent" class="form-input urlaub-number-short" min="0" max="366" step="0.5">
+                        <p class="u-text-12 u-muted u-mt-4">
+                            <?= t_html('ui_leave.type_allowance_vacation_hint') ?>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><?= t_html('ui_leave.type_max_concurrent') ?></label>
+                    <div class="u-flex u-gap-12 u-wrap">
+                        <label class="urlaub-label-plain"><?= t_html('ui_leave.type_max_per_area') ?>
+                            <input type="number" id="typ-max-bereich" class="form-input urlaub-number-xs" min="1">
+                        </label>
+                        <label class="urlaub-label-plain"><?= t_html('ui_leave.type_max_total') ?>
+                            <input type="number" id="typ-max-global" class="form-input urlaub-number-xs" min="1">
+                        </label>
+                    </div>
+                    <p class="u-text-12 u-muted u-mt-4">
+                        <?= t_html('ui_leave.type_max_hint') ?>
+                    </p>
+                </div>
+                
+                <div class="modal-actions dialog-actions-compact">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-typ"><?= t_html('ui_leave.cancel') ?></button>
+                    <button type="submit" class="btn btn-primary"><?= t_html('ui_leave.save') ?></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Dialog: edit special leave reason -->
+    <div id="modal-edit-sonderurlaub-grund" class="modal">
+        <div class="modal-content modal-w-450">
+            <h3 class="dialog-title" id="modal-grund-title"><?= t_html('ui_leave.special_reason_edit_title') ?></h3>
+            
+            <form id="form-sonderurlaub-grund">
+                <input type="hidden" id="grund-id">
+                
+                <div class="form-group">
+                    <label for="grund-bezeichnung"><?= t_html('ui_leave.label') ?></label>
+                    <input type="text" id="grund-bezeichnung" class="form-input" required placeholder="<?= t_html('ui_leave.special_reason_placeholder') ?>">
+                </div>
+                
+                <div class="form-group">
+                    <label for="grund-tage"><?= t_html('ui_leave.days_label') ?></label>
+                    <input type="number" id="grund-tage" class="form-input urlaub-number-short" min="0.5" step="0.5" value="1" required>
+                    <p class="u-text-12 u-muted u-mt-4">
+                        <?= t_html('ui_leave.special_reason_days_hint') ?>
+                    </p>
+                </div>
+                
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="grund-beantragbar" checked>
+                        <?= t_html('ui_leave.special_reason_requestable') ?>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="grund-nachweis">
+                        <?= t_html('ui_leave.special_reason_proof') ?>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="grund-aktiv" checked>
+                        <?= t_html('ui_leave.active') ?>
+                    </label>
+                </div>
+                
+                <div class="modal-actions dialog-actions-compact">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-grund"><?= t_html('ui_leave.cancel') ?></button>
+                    <button type="submit" class="btn btn-primary"><?= t_html('ui_leave.save') ?></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+</div>

@@ -1,0 +1,135 @@
+<!-- Sub-tab: public holidays -->
+<div id="settings-subtab-feiertage" class="settings-subtab-content" hidden>
+    <div class="feiertage-seite">
+        <h3 class="u-mb-8"><?= t_html('ui_holidays.heading') ?></h3>
+        <p class="u-muted u-mb-20">
+            <?= t_html('ui_holidays.intro') ?>
+        </p>
+
+        <!-- Global settings -->
+        <div class="feiertage-optionen">
+            <!-- Work on public holidays checkbox -->
+            <div class="u-mb-15">
+                <label class="feiertage-option">
+                    <input type="checkbox" id="config-feiertage-arbeit" checked>
+                    <span><?= t_html('ui_holidays.work_on_holidays') ?></span>
+                </label>
+                <p class="feiertage-option-hinweis">
+                    <?= t_html('ui_holidays.work_on_holidays_hint') ?>
+                </p>
+            </div>
+
+            <!-- Target hours reduction (applies whether or not there is work on public holidays) -->
+            <div id="feiertage-soll-settings" class="u-mb-15">
+                <label class="feiertage-option">
+                    <input type="checkbox" id="config-feiertage-soll-reduzieren">
+                    <span><?= t_html('ui_holidays.reduce_target') ?></span>
+                </label>
+                <p class="feiertage-option-hinweis">
+                    <?= t_html('ui_holidays.reduce_target_hint') ?><br>
+                    <?= t_html('ui_holidays.reduce_target_example') ?>
+                </p>
+            </div>
+
+            <div class="form-group feiertage-halber-tag">
+                <label for="config-halber-feiertag-ab"><?= t_html('ui_holidays.half_day_free_from') ?></label>
+                <input type="time" id="config-halber-feiertag-ab" value="12:00" required>
+                <p class="feiertage-option-hinweis feiertage-halber-tag-hinweis">
+                    <?= t_html('ui_holidays.half_day_free_from_hint') ?>
+                </p>
+            </div>
+
+            <div id="bundesland-settings" class="form-group feiertage-bundesland">
+                <label for="config-bundesland"><?= t_html('ui_holidays.our_state') ?></label>
+                <select id="config-bundesland">
+                    <option value=""><?= t_html('ui_holidays.please_choose') ?></option>
+                    <option value="BW"><?= t_html('ui_holidays.state_bw') ?></option>
+                    <option value="BY"><?= t_html('ui_holidays.state_by') ?></option>
+                    <option value="BE"><?= t_html('ui_holidays.state_be') ?></option>
+                    <option value="BB"><?= t_html('ui_holidays.state_bb') ?></option>
+                    <option value="HB"><?= t_html('ui_holidays.state_hb') ?></option>
+                    <option value="HH"><?= t_html('ui_holidays.state_hh') ?></option>
+                    <option value="HE"><?= t_html('ui_holidays.state_he') ?></option>
+                    <option value="MV"><?= t_html('ui_holidays.state_mv') ?></option>
+                    <option value="NI"><?= t_html('ui_holidays.state_ni') ?></option>
+                    <option value="NW"><?= t_html('ui_holidays.state_nw') ?></option>
+                    <option value="RP"><?= t_html('ui_holidays.state_rp') ?></option>
+                    <option value="SL"><?= t_html('ui_holidays.state_sl') ?></option>
+                    <option value="SN"><?= t_html('ui_holidays.state_sn') ?></option>
+                    <option value="ST"><?= t_html('ui_holidays.state_st') ?></option>
+                    <option value="SH"><?= t_html('ui_holidays.state_sh') ?></option>
+                    <option value="TH"><?= t_html('ui_holidays.state_th') ?></option>
+                </select>
+                <p class="feiertage-bundesland-hinweis">
+                    <?= t_html('ui_holidays.state_hint') ?>
+                </p>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="u-flex u-gap-10 u-mb-20 u-wrap">
+            <button type="button" id="btn-feiertag-add" class="btn-primary"><?= t_html('ui_holidays.add') ?></button>
+            <button type="button" id="btn-feiertage-import" class="btn-secondary"><?= t_html('ui_holidays.import') ?></button>
+        </div>
+
+        <!-- Filter -->
+        <div class="feiertage-filter">
+            <div class="form-group">
+                <label for="filter-feiertage-jahr"><?= t_html('ui_holidays.year_filter') ?></label>
+                <select id="filter-feiertage-jahr" class="feiertage-filter-jahr">
+                    <!-- Filled dynamically -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="filter-feiertage-bundesland"><?= t_html('ui_holidays.state_filter') ?></label>
+                <select id="filter-feiertage-bundesland" class="feiertage-filter-land">
+                    <option value=""><?= t_html('ui_holidays.all_states') ?></option>
+                    <option value="BW"><?= t_html('ui_holidays.state_bw') ?></option>
+                    <option value="BY"><?= t_html('ui_holidays.state_by') ?></option>
+                    <option value="BE"><?= t_html('ui_holidays.state_be') ?></option>
+                    <option value="BB"><?= t_html('ui_holidays.state_bb') ?></option>
+                    <option value="HB"><?= t_html('ui_holidays.state_hb') ?></option>
+                    <option value="HH"><?= t_html('ui_holidays.state_hh') ?></option>
+                    <option value="HE"><?= t_html('ui_holidays.state_he') ?></option>
+                    <option value="MV"><?= t_html('ui_holidays.state_mv') ?></option>
+                    <option value="NI"><?= t_html('ui_holidays.state_ni') ?></option>
+                    <option value="NW"><?= t_html('ui_holidays.state_nw') ?></option>
+                    <option value="RP"><?= t_html('ui_holidays.state_rp') ?></option>
+                    <option value="SL"><?= t_html('ui_holidays.state_sl') ?></option>
+                    <option value="SN"><?= t_html('ui_holidays.state_sn') ?></option>
+                    <option value="ST"><?= t_html('ui_holidays.state_st') ?></option>
+                    <option value="SH"><?= t_html('ui_holidays.state_sh') ?></option>
+                    <option value="TH"><?= t_html('ui_holidays.state_th') ?></option>
+                </select>
+            </div>
+            <button type="button" id="btn-feiertage-reset" class="btn-secondary btn-small feiertage-reset"><?= t_html('ui_holidays.reset_filter') ?></button>
+        </div>
+
+        <div id="feiertage-pruefung" class="feiertage-pruefung" role="status" hidden></div>
+
+        <!-- Public holidays table -->
+        <div class="feiertage-tabelle-rahmen">
+            <table id="feiertage-table" class="feiertage-liste">
+                <thead>
+                    <tr>
+                        <th><?= t_html('ui_holidays.column_date') ?></th>
+                        <th><?= t_html('ui_holidays.column_name') ?></th>
+                        <th><?= t_html('ui_holidays.column_state') ?></th>
+                        <th class="u-text-center"><?= t_html('ui_holidays.column_recurring') ?></th>
+                        <th class="u-text-center"><?= t_html('ui_holidays.column_status') ?></th>
+                        <th class="u-text-right"><?= t_html('ui_holidays.column_actions') ?></th>
+                    </tr>
+                </thead>
+                <tbody id="feiertage-tbody">
+                    <tr>
+                        <td colspan="6" class="feiertage-leer">
+                            <?= t_html('ui_holidays.loading') ?>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p id="feiertage-count" class="u-mt-15 u-text-13 u-muted"></p>
+    </div>
+</div>

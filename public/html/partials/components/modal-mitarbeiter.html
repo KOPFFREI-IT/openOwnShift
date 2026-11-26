@@ -1,0 +1,253 @@
+<div id="modal-mitarbeiter" class="modal">
+    <div class="modal-content">
+        <div class="ma-dialog-head is-top">
+            <h3 id="modal-mitarbeiter-title"><?= t_html('ui_employees.dialog_add') ?></h3>
+            <div class="u-flex u-gap-8 u-items-center">
+                <!-- Quick actions (only when editing) -->
+                <button type="button" id="quick-verfuegbarkeiten" data-action="verfuegbarkeiten" class="btn-secondary btn-small" hidden><?= t_html('ui_employees.quick_availability') ?></button>
+                <button type="button" id="quick-reset-password" data-action="passwort" class="btn-secondary btn-small" hidden><?= t_html('ui_employees.quick_password') ?></button>
+                <button type="button" id="quick-send-invitation" data-rollen="admin planner" data-action="einladung" class="btn-secondary btn-small" hidden><?= t_html('ui_employees.quick_invitation') ?></button>
+                <button type="button" id="quick-add-abwesenheit" data-action="abwesenheit" class="btn-secondary btn-small" hidden><?= t_html('ui_employees.quick_absence') ?></button>
+                <button type="button" id="close-mitarbeiter-modal" class="btn-icon quick-close" title="<?= t_html('ui_employees.close') ?>">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <form id="form-mitarbeiter">
+            <h4 class="ma-section-title"><?= t_html('ui_employees.section_data') ?></h4>
+            
+            <div class="form-group">
+                <label for="input-name"><?= t_html('ui_employees.name_label') ?></label>
+                <input type="text" id="input-name" required>
+            </div>
+            <div class="form-group">
+                <label for="input-stunden-h"><?= t_html('ui_employees.hours_label') ?></label>
+                <div class="u-flex u-items-center u-gap-8">
+                    <input type="number" id="input-stunden-h" min="0" max="60" class="hours-field" required>
+                    <span class="u-medium"><?= t_html('ui_employees.hours_unit') ?></span>
+                    <select id="input-stunden-min" aria-label="<?= t_html('ui_employees.minutes_label') ?>" class="hours-field">
+                        <option value="0">00</option>
+                        <option value="15">15</option>
+                        <option value="30">30</option>
+                        <option value="45">45</option>
+                    </select>
+                    <span class="u-medium"><?= t_html('ui_employees.minutes_unit') ?></span>
+                    <span id="stunden-preview" class="hours-preview"><?= t_html('ui_employees.hours_preview', ['hours' => 0]) ?></span>
+                </div>
+                <small id="stunden-validation-msg" class="hours-validation" hidden></small>
+            </div>
+            <div class="form-group">
+                <label for="input-email"><?= t_html('ui_employees.email_label') ?> <span class="ma-optional"><?= t_html('ui_employees.optional_hint') ?></span></label>
+                <input type="email" id="input-email" placeholder="<?= t_html('ui_employees.email_placeholder') ?>">
+                <small class="ma-hint"><?= t_html('ui_employees.email_hint') ?></small>
+            </div>
+            <div data-nur-voll class="form-group">
+                <label for="input-geburtsdatum"><?= t_html('ui_employees.birth_date_label') ?></label>
+                <input type="date" id="input-geburtsdatum">
+                <small class="ma-hint"><?= t_html('ui_employees.birth_date_hint') ?></small>
+            </div>
+            <div class="form-group">
+                <label><?= t_html('ui_employees.areas_label') ?></label>
+                <div id="bereiche-checkboxes" class="ma-scroll-list area-checkboxes">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+            <div data-nur-voll class="form-group" id="qualifikationen-group">
+                <label><?= t_html('ui_employees.qualifications_label') ?></label>
+                <div id="qualifikationen-checkboxes" class="ma-scroll-list"></div>
+            </div>
+            <div data-nur-voll class="form-group">
+                <label class="ma-check">
+                    <input type="checkbox" id="input-can-lead">
+                    <span id="label-ist-role"><?= t_html('ui_employees.can_lead_label') ?></span>
+                </label>
+            </div>
+            <div class="form-group">
+                <label class="ma-check">
+                    <input type="checkbox" id="input-aktiv" checked>
+                    <span><?= t_html('ui_employees.active_label') ?></span>
+                </label>
+                <small class="ma-hint">
+                    <?= t_html('ui_employees.active_hint') ?>
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label><?= t_html('ui_employees.work_days_label') ?></label>
+                <div class="workday-options">
+                    <label class="ma-check workday-option">
+                        <input type="checkbox" class="arbeitstag-checkbox" value="1" checked>
+                        <span><?= t_html('weekdays.short_1') ?></span>
+                    </label>
+                    <label class="ma-check workday-option">
+                        <input type="checkbox" class="arbeitstag-checkbox" value="2" checked>
+                        <span><?= t_html('weekdays.short_2') ?></span>
+                    </label>
+                    <label class="ma-check workday-option">
+                        <input type="checkbox" class="arbeitstag-checkbox" value="3" checked>
+                        <span><?= t_html('weekdays.short_3') ?></span>
+                    </label>
+                    <label class="ma-check workday-option">
+                        <input type="checkbox" class="arbeitstag-checkbox" value="4" checked>
+                        <span><?= t_html('weekdays.short_4') ?></span>
+                    </label>
+                    <label class="ma-check workday-option">
+                        <input type="checkbox" class="arbeitstag-checkbox" value="5" checked>
+                        <span><?= t_html('weekdays.short_5') ?></span>
+                    </label>
+                    <label class="ma-check workday-option">
+                        <input type="checkbox" class="arbeitstag-checkbox" value="6" checked>
+                        <span><?= t_html('weekdays.short_6') ?></span>
+                    </label>
+                    <label class="ma-check workday-option">
+                        <input type="checkbox" class="arbeitstag-checkbox" value="7" checked>
+                        <span><?= t_html('weekdays.short_7') ?></span>
+                    </label>
+                </div>
+                <div class="workday-buttons">
+                    <button type="button" class="btn-secondary btn-small" data-action="arbeitstage-alle"><?= t_html('ui_employees.select_all') ?></button>
+                    <button type="button" class="btn-secondary btn-small" data-action="arbeitstage-werktage"><?= t_html('ui_employees.select_workdays') ?></button>
+                    <button type="button" class="btn-secondary btn-small" data-action="arbeitstage-keine"><?= t_html('ui_employees.select_none') ?></button>
+                </div>
+                <label data-nur-voll class="ma-check u-mt-10">
+                    <input type="checkbox" id="input-arbeitstage-hart" checked>
+                    <span><?= t_html('ui_employees.work_days_strict_label') ?></span>
+                </label>
+                <small class="ma-hint">
+                    <?= t_html('ui_employees.work_days_hint') ?>
+                </small>
+            </div>
+
+            <div data-nur-voll class="form-group">
+                <label><?= t_html('ui_employees.holidays_label') ?></label>
+                <div class="ma-check-stack">
+                    <label class="ma-check">
+                        <input type="checkbox" id="input-feiertage-verfuegbar" checked>
+                        <span><?= t_html('ui_employees.holidays_available') ?></span>
+                    </label>
+                    <div id="feiertag-hart-container" hidden>
+                        <label class="ma-check">
+                            <input type="checkbox" id="input-feiertage-hart">
+                            <span><?= t_html('ui_employees.holidays_strict_label') ?></span>
+                        </label>
+                        <small class="ma-hint u-block u-mt-4">
+                            <?= t_html('ui_employees.holidays_strict_off') ?><br>
+                            <?= t_html('ui_employees.holidays_strict_on') ?>
+                        </small>
+                    </div>
+                </div>
+                <small class="ma-hint u-block u-mt-8">
+                    <?= t_html('ui_employees.holidays_hint') ?>
+                </small>
+            </div>
+
+            <div data-nur-voll class="form-group">
+                <label for="input-jahresurlaub"><?= t_html('ui_employees.annual_leave_label') ?></label>
+                <input type="number" id="input-jahresurlaub" min="0" max="50" step="0.5" placeholder="<?= t_html('ui_employees.annual_leave_placeholder') ?>">
+                <small class="ma-hint">
+                    <?= t_html('ui_employees.annual_leave_hint') ?>
+                </small>
+            </div>
+            
+            <!-- Leave allowances (only when editing) -->
+            <div id="section-kontingent" data-nur-voll hidden>
+                <div id="mitarbeiter-kontingent-info" class="allowance-box">
+                    <div class="loading"><?= t_html('ui_employees.loading') ?></div>
+                </div>
+            </div>
+
+            <h4 id="mitarbeiter-konto-titel" class="ma-section-title is-next"><?= t_html('ui_employees.account_title') ?></h4>
+
+            <div class="form-group" id="skip-user-group" hidden>
+                <label class="ma-check">
+                    <input type="checkbox" id="input-skip-user-creation">
+                    <span><?= t_html('ui_employees.skip_account') ?></span>
+                </label>
+                <small class="ma-hint">
+                    <?= t_html('ui_employees.skip_account_hint') ?>
+                </small>
+            </div>
+
+            <div id="user-account-fields" data-rollen="admin planner">
+                <div class="form-group">
+                    <label for="input-username"><?= t_html('ui_employees.username_label') ?> <span id="username-required-star">*</span></label>
+                    <input type="text" id="input-username" placeholder="<?= t_html('ui_employees.username_placeholder') ?>" autocomplete="username">
+                    <small class="ma-hint"><?= t_html('ui_employees.username_hint') ?></small>
+                </div>
+
+                <div id="password-fields-new" hidden>
+                <div class="form-group">
+                    <label for="input-password"><?= t_html('ui_employees.initial_password_label') ?></label>
+                    <input type="password" id="input-password" data-passwort-neu autocomplete="new-password">
+                    <small class="ma-hint"><?= t_html('ui_employees.initial_password_hint') ?></small>
+                    <div id="password-requirements-list" class="password-requirements" hidden>
+                        <div class="password-requirements-title"><?= t_html('ui_employees.password_requirements') ?></div>
+                        <ul>
+                            <li id="pw-req-length">○ <?= str_replace('{count}', '<span id="pw-min-length">8</span>', t_html('ui_employees.password_min_placeholder')) ?></li>
+                            <li id="pw-req-upper">○ <?= t_html('ui_employees.password_req_upper') ?></li>
+                            <li id="pw-req-lower">○ <?= t_html('ui_employees.password_req_lower') ?></li>
+                            <li id="pw-req-number">○ <?= t_html('ui_employees.password_req_number') ?></li>
+                            <li id="pw-req-special">○ <?= t_html('ui_employees.password_req_special') ?></li>
+                            <li id="pw-req-username">○ <?= t_html('ui_employees.password_req_username') ?></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="ma-check">
+                        <input type="checkbox" id="input-must-change-password" checked>
+                        <span><?= t_html('ui_employees.must_change_password') ?></span>
+                    </label>
+                </div>
+                <div class="form-group" id="invitation-email-group" hidden>
+                    <label class="ma-check">
+                        <input type="checkbox" id="input-send-invitation-email" checked>
+                        <span><?= t_html('ui_employees.send_invitation') ?></span>
+                    </label>
+                    <small class="ma-hint">
+                        <?= t_html('ui_employees.send_invitation_hint') ?>
+                    </small>
+                </div>
+            </div>
+
+                <div class="form-group">
+                    <label for="input-rolle"><?= t_html('ui_employees.role_label') ?> <span id="role-required-star">*</span></label>
+                    <select id="input-rolle">
+                        <option value="employee"><?= t_html('ui_employees.role_employee') ?></option>
+                        <option value="planner"><?= t_html('ui_employees.role_planner') ?></option>
+                        <option value="leave_manager"><?= t_html('ui_employees.role_leave_manager') ?></option>
+                        <option value="area_manager" data-rollen="admin"><?= t_html('ui_employees.role_area_manager') ?></option>
+                        <option value="admin" data-rollen="admin"><?= t_html('ui_employees.role_admin') ?></option>
+                    </select>
+                    <small class="ma-hint">
+                        <strong><?= t_html('ui_employees.role_employee_title') ?></strong> <?= t_html('ui_employees.role_employee_hint') ?> •
+                        <strong><?= t_html('ui_employees.role_planner_title') ?></strong> <?= t_html('ui_employees.role_planner_hint') ?> •
+                        <strong><?= t_html('ui_employees.role_leave_manager_title') ?></strong> <?= t_html('ui_employees.role_leave_manager_hint') ?> •
+                        <strong><?= t_html('ui_employees.role_area_manager_title') ?></strong> <?= t_html('ui_employees.role_area_manager_hint') ?> •
+                        <strong><?= t_html('ui_employees.role_admin_title') ?></strong> <?= t_html('ui_employees.role_admin_hint') ?>
+                    </small>
+                </div>
+                <div class="form-group" id="leitung-bereiche-group" data-rollen="admin" hidden>
+                    <label><?= t_html('ui_employees.managed_areas_label') ?></label>
+                    <div id="leitung-bereiche" class="area-checkboxes"></div>
+                </div>
+            </div><!-- /user-account-fields -->
+
+            <div class="modal-actions is-split">
+                <div class="u-flex u-gap-8">
+                    <button type="submit" class="btn-primary"><?= t_html('ui_employees.save') ?></button>
+                    <button type="button" class="btn-secondary" id="cancel-mitarbeiter"><?= t_html('ui_employees.cancel') ?></button>
+                </div>
+                <button type="button" id="btn-anonymize-mitarbeiter" data-action="anonymisieren" class="btn-icon-danger btn-anonymize" hidden title="<?= t_html('ui_employees.anonymize_title') ?>">
+                    <?= t_html('ui_employees.anonymize') ?>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+

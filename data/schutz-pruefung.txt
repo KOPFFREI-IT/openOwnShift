@@ -1,0 +1,2 @@
+OwnShift-Schutzpruefung: Diese Datei darf ueber das Web nicht abrufbar sein.
+OwnShift fragt sie nach der Anmeldung eines Administrators ab und warnt, wenn sie ausgeliefert wird.

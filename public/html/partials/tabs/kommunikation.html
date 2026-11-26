@@ -1,0 +1,60 @@
+<section id="tab-kommunikation" class="tab-content">
+    <h2><?= t_html('ui_messages.tab_title') ?></h2>
+
+    <div class="action-bar">
+        <button id="add-nachricht" class="btn-primary"><?= t_html('ui_messages.add') ?></button>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar nachrichten-filter">
+        <select id="filter-nachricht-typ" aria-label="<?= t_html('ui_messages.filter_kind_label') ?>">
+            <option value="all"><?= t_html('ui_messages.filter_all_kinds') ?></option>
+            <option value="announcement"><?= t_html('ui_messages.filter_announcements') ?></option>
+            <option value="day_note"><?= t_html('ui_messages.filter_day_notes') ?></option>
+            <option value="week_note"><?= t_html('ui_messages.filter_week_notes') ?></option>
+            <option value="event"><?= t_html('ui_messages.filter_events') ?></option>
+        </select>
+
+        <select id="filter-nachricht-bereich" aria-label="<?= t_html('ui_messages.filter_area_label') ?>">
+            <option value="all"><?= t_html('ui_messages.all_areas') ?></option>
+            <!-- Filled dynamically -->
+        </select>
+
+        <select id="filter-nachricht-sichtbarkeit" aria-label="<?= t_html('ui_messages.filter_visibility_label') ?>">
+            <option value="all"><?= t_html('ui_messages.filter_all_visibilities') ?></option>
+            <option value="portal"><?= t_html('ui_messages.filter_visible_portal') ?></option>
+            <option value="display"><?= t_html('ui_messages.filter_visible_display') ?></option>
+            <option value="modal"><?= t_html('ui_messages.filter_visible_modal') ?></option>
+        </select>
+
+        <input type="text" id="filter-nachricht-search" aria-label="<?= t_html('ui_messages.search_label') ?>" placeholder="<?= t_html('ui_messages.search_placeholder') ?>">
+
+        <button id="reset-nachricht-filter" class="btn-secondary"><?= t_html('ui_messages.reset_filter') ?></button>
+
+        <span class="filter-count" id="nachricht-filter-count">
+            <?= t_html('ui_messages.count_initial') ?>
+        </span>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+        <table id="nachrichten-table">
+            <thead>
+                <tr>
+                    <th class="nachricht-pin-spalte"></th>
+                    <th><?= t_html('ui_messages.column_kind') ?></th>
+                    <th><?= t_html('ui_messages.column_title') ?></th>
+                    <th><?= t_html('ui_messages.column_category_date') ?></th>
+                    <th><?= t_html('ui_messages.column_area') ?></th>
+                    <th><?= t_html('ui_messages.column_visibility') ?></th>
+                    <th><?= t_html('ui_messages.column_created') ?></th>
+                    <th><?= t_html('ui_messages.column_actions') ?></th>
+                </tr>
+            </thead>
+            <tbody id="nachrichten-list">
+                <!-- Filled dynamically -->
+            </tbody>
+        </table>
+    </div>
+</section>
+

@@ -1,0 +1,159 @@
+<!-- Modal: create/edit message -->
+<div id="modal-nachricht" class="modal">
+    <div class="modal-content modal-large nachricht-dialog">
+        <h2 id="modal-nachricht-titel"><?= t_html('ui_messages.dialog_new') ?></h2>
+
+        <form id="form-nachricht">
+            <input type="hidden" id="nachricht-id" value="">
+
+            <div class="form-group">
+                <label for="nachricht-typ"><?= t_html('ui_messages.kind_label') ?></label>
+                <select id="nachricht-typ" required>
+                    <option value="announcement"><?= t_html('ui_messages.kind_announcement') ?></option>
+                    <option value="day_note"><?= t_html('ui_messages.kind_day_note') ?></option>
+                    <option value="week_note"><?= t_html('ui_messages.kind_week_note') ?></option>
+                    <option value="event"><?= t_html('ui_messages.kind_event') ?></option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="nachricht-titel-input"><?= t_html('ui_messages.title_label') ?></label>
+                <input type="text" id="nachricht-titel-input" required placeholder="<?= t_html('ui_messages.title_placeholder') ?>">
+            </div>
+
+            <div class="form-group">
+                <label for="nachricht-inhalt"><?= t_html('ui_messages.body_label') ?></label>
+                <textarea id="nachricht-inhalt" rows="4" placeholder="<?= t_html('ui_messages.body_placeholder') ?>"></textarea>
+            </div>
+
+            <!-- Announcement only -->
+            <div id="ankuendigung-fields" class="conditional-fields">
+                <div class="form-row nachricht-zeile">
+                    <div class="form-group">
+                        <label for="nachricht-kategorie"><?= t_html('ui_messages.category_label') ?></label>
+                        <select id="nachricht-kategorie">
+                            <option value="info"><?= t_html('ui_messages.category_info_long') ?></option>
+                            <option value="appointment"><?= t_html('ui_messages.category_appointment') ?></option>
+                            <option value="important"><?= t_html('ui_messages.category_important') ?></option>
+                            <option value="warning"><?= t_html('ui_messages.category_warning') ?></option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="nachricht-farbe"><?= t_html('ui_messages.color_label') ?></label>
+                        <input type="color" id="nachricht-farbe" class="nachricht-farbe" value="#3b82f6">
+                    </div>
+                </div>
+
+                <div class="form-row nachricht-zeile">
+                    <div class="form-group">
+                        <label for="nachricht-gueltig-ab"><?= t_html('ui_messages.valid_from_label') ?></label>
+                        <input type="datetime-local" id="nachricht-gueltig-ab">
+                    </div>
+                    <div class="form-group">
+                        <label for="nachricht-gueltig-bis"><?= t_html('ui_messages.valid_until_label') ?></label>
+                        <input type="datetime-local" id="nachricht-gueltig-bis">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="nachricht-check">
+                        <input type="checkbox" id="nachricht-zeige-modal" checked>
+                        <?= t_html('ui_messages.show_as_modal') ?>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Day note only -->
+            <div id="tagesnotiz-fields" class="conditional-fields" hidden>
+                <div class="form-group">
+                    <label for="nachricht-datum"><?= t_html('ui_messages.date_label') ?></label>
+                    <input type="date" id="nachricht-datum">
+                </div>
+            </div>
+
+            <!-- Week note only -->
+            <div id="wochennotiz-fields" class="conditional-fields" hidden>
+                <div class="form-row nachricht-zeile">
+                    <div class="form-group">
+                        <label for="nachricht-kw"><?= t_html('ui_messages.week_number_label') ?></label>
+                        <input type="number" id="nachricht-kw" min="1" max="53">
+                    </div>
+                    <div class="form-group">
+                        <label for="nachricht-jahr"><?= t_html('ui_messages.year_label') ?></label>
+                        <input type="number" id="nachricht-jahr" min="2020" max="2100">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event only -->
+            <div id="event-fields" class="conditional-fields" hidden>
+                <div class="form-group">
+                    <label for="event-datum"><?= t_html('ui_messages.date_label') ?></label>
+                    <input type="date" id="event-datum">
+                </div>
+                <div class="form-row nachricht-zeile">
+                    <div class="form-group">
+                        <label for="event-zeit-von"><?= t_html('ui_messages.time_from_label') ?></label>
+                        <input type="time" id="event-zeit-von">
+                    </div>
+                    <div class="form-group">
+                        <label for="event-zeit-bis"><?= t_html('ui_messages.time_until_label') ?></label>
+                        <input type="time" id="event-zeit-bis">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="event-ort"><?= t_html('ui_messages.location_label') ?></label>
+                    <input type="text" id="event-ort" placeholder="<?= t_html('ui_messages.location_placeholder') ?>">
+                </div>
+                <label class="nachricht-check">
+                    <input type="checkbox" id="event-teilnahme">
+                    <span><?= t_html('ui_messages.ask_response') ?></span>
+                </label>
+            </div>
+
+            <!-- Common fields -->
+            <div class="form-group">
+                <label for="nachricht-bereich"><?= t_html('ui_messages.area_label') ?></label>
+                <select id="nachricht-bereich">
+                    <option value=""><?= t_html('ui_messages.all_areas') ?></option>
+                    <!-- Filled dynamically -->
+                </select>
+                <span class="form-hint"><?= t_html('ui_messages.area_hint') ?></span>
+            </div>
+
+            <div class="form-row nachricht-zeile u-mt-16">
+                <div class="form-group">
+                    <label class="nachricht-check">
+                        <input type="checkbox" id="nachricht-zeige-display">
+                        <?= t_html('ui_messages.show_on_display') ?>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="nachricht-check">
+                        <input type="checkbox" id="nachricht-zeige-portal" checked>
+                        <?= t_html('ui_messages.show_in_portal') ?>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-row nachricht-zeile">
+                <div class="form-group">
+                    <label class="nachricht-check">
+                        <input type="checkbox" id="nachricht-pinned">
+                        <?= t_html('ui_messages.pin') ?>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label for="nachricht-prioritaet"><?= t_html('ui_messages.priority_label') ?></label>
+                    <input type="number" id="nachricht-prioritaet" class="nachricht-prioritaet" min="0" value="0">
+                    <span class="form-hint"><?= t_html('ui_messages.priority_hint') ?></span>
+                </div>
+            </div>
+
+            <div class="form-actions nachricht-aktionen">
+                <button type="button" class="btn-secondary" data-action="nachricht-schliessen"><?= t_html('ui_messages.cancel') ?></button>
+                <button type="submit" class="btn-primary"><?= t_html('ui_messages.save') ?></button>
+            </div>
+        </form>
+    </div>
+</div>

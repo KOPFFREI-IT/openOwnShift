@@ -1,0 +1,70 @@
+<!-- Sub-tab: shift detection -->
+<div id="settings-subtab-schichten" class="settings-subtab-content" hidden>
+    <div class="settings-page">
+        <h3 class="settings-title"><?= t_html('ui_settings.shifts_title') ?></h3>
+        <p class="settings-intro">
+            <?= t_html('ui_settings.shifts_intro') ?>
+        </p>
+
+        <form id="form-spezialschicht-config">
+            <div class="u-grid u-gap-20">
+                <label class="settings-check">
+                    <input type="checkbox" id="spez-aktiv" checked>
+                    <span><?= t_html('ui_settings.shifts_enabled') ?></span>
+                </label>
+
+                <!-- Weekend detection -->
+                <div class="settings-card">
+                    <h4 class="settings-card-title"><?= t_html('ui_settings.shifts_weekend_title') ?></h4>
+
+                    <div class="u-flex settings-column u-gap-12">
+                        <label class="settings-check">
+                            <input type="checkbox" id="spez-we-samstag" checked>
+                            <span><?= t_html('ui_settings.shifts_saturday') ?></span>
+                        </label>
+
+                        <div id="samstag-zeit-container" class="settings-indent u-mt-8 u-flex u-items-center u-gap-10">
+                            <label for="spez-we-samstag-ab" class="u-text-13 u-muted"><?= t_html('ui_settings.shifts_saturday_from') ?></label>
+                            <input type="time" id="spez-we-samstag-ab" class="settings-input-time" placeholder="<?= t_html('ui_settings.shifts_saturday_from_placeholder') ?>">
+                            <small class="settings-hint"><?= t_html('ui_settings.shifts_saturday_from_hint') ?></small>
+                        </div>
+
+                        <label class="settings-check">
+                            <input type="checkbox" id="spez-we-sonntag" checked>
+                            <span><?= t_html('ui_settings.shifts_sunday') ?></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Night shift detection -->
+                <div class="settings-card">
+                    <h4 class="settings-card-title"><?= t_html('ui_settings.shifts_night_title') ?></h4>
+
+                    <div class="settings-two-columns">
+                        <div class="form-group">
+                            <label for="spez-nacht-startet-nach"><?= t_html('ui_settings.shifts_night_starts_after') ?></label>
+                            <input type="time" id="spez-nacht-startet-nach" value="20:00" required>
+                            <small class="settings-hint"><?= t_html('ui_settings.shifts_night_starts_after_hint') ?></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="spez-nacht-endet-vor"><?= t_html('ui_settings.shifts_night_ends_before') ?></label>
+                            <input type="time" id="spez-nacht-endet-vor" value="06:00" required>
+                            <small class="settings-hint"><?= t_html('ui_settings.shifts_night_ends_before_hint') ?></small>
+                        </div>
+                    </div>
+
+                    <p class="settings-note u-mt-10">
+                        <?= strtr(t_html('ui_settings.shifts_night_rule'), ['{either}' => '<strong>' . t_html('ui_settings.shifts_night_rule_either') . '</strong>', '{or}' => '<strong>' . t_html('ui_settings.shifts_night_rule_or') . '</strong>']) ?>
+                    </p>
+                </div>
+
+                <div class="settings-actions u-mt-10">
+                    <button type="submit" class="btn-primary"><?= t_html('ui_settings.shifts_save') ?></button>
+                </div>
+            </div>
+        </form>
+
+        <div id="spezialschicht-status" role="status" class="settings-status" hidden></div>
+    </div>
+</div>

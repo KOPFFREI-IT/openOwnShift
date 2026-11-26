@@ -1,0 +1,26 @@
+<?php
+/** Texts for the first installation (tools/setup.php, copied to public/ for a new installation) */
+return [
+    'php_too_old' => 'OwnShift braucht PHP 8.3 oder neuer (installiert: {version}).',
+    'extension_missing' => 'Die PHP-Erweiterung {name} fehlt; bitte beim Hoster einschalten lassen.',
+    'sqlite_too_old' => 'SQLite {version} ist zu alt, OwnShift braucht mindestens 3.24.',
+    'sqlite_json_missing' => 'SQLite ohne JSON-Funktionen (JSON1); bitte beim Hoster nachfragen.',
+    'already_installed_delete' => 'Installation bereits abgeschlossen. Bitte setup.php vom Server löschen.',
+    'already_installed' => 'Installation bereits abgeschlossen.',
+    'username_too_short' => 'Benutzername muss mindestens 3 Zeichen haben',
+    'passwords_differ' => 'Passwörter stimmen nicht überein',
+    'data_dir_not_writable' => 'Verzeichnis ist nicht beschreibbar: {dir}',
+    'setup_error' => 'Setup-Fehler: {message}',
+    'title' => 'OwnShift Setup',
+    'subtitle' => 'Administrator-Account erstellen',
+    'done' => 'Installation abgeschlossen!',
+    'to_login' => 'Zum Login',
+    'important' => 'Wichtig:',
+    'not_removed' => '{file} konnte sich nicht selbst entfernen. Bitte löschen Sie die Datei jetzt vom Server.',
+    'username' => 'Benutzername',
+    'password' => 'Passwort',
+    'password_hint' => 'Mindestens 8 Zeichen mit Groß- und Kleinbuchstaben, Ziffer und Sonderzeichen; darf den Benutzernamen nicht enthalten.',
+    'password_confirm' => 'Passwort bestätigen',
+    'start' => 'Installation starten',
+    'removes_itself' => 'Nach der Installation entfernt sich diese Datei selbst. Gelingt das nicht, bitte von Hand vom Server löschen.',
+];

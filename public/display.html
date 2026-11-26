@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.php">
+    <title data-i18n="ui_display.title">Display - OwnShift</title>
+    <link rel="stylesheet" href="css/pages/display.css">
+    <link rel="stylesheet" href="css/components/utilities.css">
+    <meta name="robots" content="noindex, nofollow">
+</head>
+<body class="display-page" data-theme="auto">
+    <!-- Auth screen (hidden until the branding has loaded) -->
+    <div id="auth-screen" class="pin-screen auth-screen">
+        <!-- PIN entry -->
+        <div id="pin-container" class="pin-container" hidden>
+            <div class="logo-section">
+                <div class="logo logo-plain" id="app-logo">
+                    <img src="favicon.svg" alt="Logo" data-i18n-alt="common.logo_alt">
+                </div>
+                <h1 id="app-name">OwnShift</h1>
+                <p class="subtitle" data-i18n="ui_display.subtitle">Display-Zugang</p>
+            </div>
+
+            <div id="pin-alert" class="alert"></div>
+
+            <p class="pin-instruction" data-i18n="ui_display.enter_pin">Bitte PIN eingeben (6 bis 8 Ziffern, dann OK)</p>
+            <p class="ip-info ip-info-pin" id="detected-ip-pin"></p>
+
+            <div class="pin-display">
+                <span class="pin-dot" data-index="0"></span>
+                <span class="pin-dot" data-index="1"></span>
+                <span class="pin-dot" data-index="2"></span>
+                <span class="pin-dot" data-index="3"></span>
+                <span class="pin-dot" data-index="4"></span>
+                <span class="pin-dot" data-index="5"></span>
+                <span class="pin-dot pin-dot-optional" data-index="6"></span>
+                <span class="pin-dot pin-dot-optional" data-index="7"></span>
+            </div>
+
+            <div class="pin-keypad">
+                <button class="pin-key" data-key="1">1</button>
+                <button class="pin-key" data-key="2">2</button>
+                <button class="pin-key" data-key="3">3</button>
+                <button class="pin-key" data-key="4">4</button>
+                <button class="pin-key" data-key="5">5</button>
+                <button class="pin-key" data-key="6">6</button>
+                <button class="pin-key" data-key="7">7</button>
+                <button class="pin-key" data-key="8">8</button>
+                <button class="pin-key" data-key="9">9</button>
+                <button class="pin-key pin-clear" data-key="clear" data-i18n="ui_display.pin_clear">C</button>
+                <button class="pin-key" data-key="0">0</button>
+                <button class="pin-key pin-ok" data-key="ok" data-i18n="ui_display.pin_ok">OK</button>
+            </div>
+        </div>
+
+        <!-- Password login (if the IP is not allowed) -->
+        <div id="password-container" class="pin-container" hidden>
+            <div class="logo-section">
+                <div class="logo logo-plain" id="app-logo-password">
+                    <img src="favicon.svg" alt="Logo" data-i18n-alt="common.logo_alt">
+                </div>
+                <h1 id="app-name-password">OwnShift</h1>
+                <p class="subtitle" data-i18n="ui_display.subtitle">Display-Zugang</p>
+            </div>
+
+            <div id="password-alert" class="alert"></div>
+
+            <p class="pin-instruction" data-i18n="ui_display.login_required">Zugriff von dieser IP-Adresse erfordert Login</p>
+            <p class="password-info" data-i18n="ui_display.login_who">Nur Planer und Administratoren haben Zugang.</p>
+            <p class="ip-info u-mt-8" id="detected-ip"></p>
+
+            <form id="password-form" class="login-form">
+                <div class="form-group">
+                    <input type="text" id="login-username" placeholder="Benutzername" data-i18n-placeholder="ui_display.username_placeholder" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="login-password" placeholder="Passwort" data-i18n-placeholder="ui_display.password_placeholder" required>
+                </div>
+                <button type="submit" class="btn-login" data-i18n="ui_display.login_submit">Anmelden</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Display Content -->
+    <div id="display-content" class="display-content" hidden>
+        <!-- Header -->
+        <header class="display-header">
+            <div class="header-left">
+                <div class="display-uhr" id="display-uhr">--:--</div>
+            </div>
+            <div class="header-center">
+                <div class="display-datum" id="display-datum">--</div>
+                <div class="display-kw" id="display-kw" data-i18n="ui_display.calendar_week_empty">KW --</div>
+            </div>
+            <div class="header-right">
+                <div class="display-widgets" id="display-widgets">
+                    <!-- Filled at runtime: birthdays, holiday countdown -->
+                </div>
+            </div>
+        </header>
+
+        <!-- Main area -->
+        <main class="display-main" id="display-main">
+            <!-- Filled at runtime: in house / today / week -->
+        </main>
+
+        <!-- Footer -->
+        <footer class="display-footer" id="display-footer">
+            <!-- Filled at runtime: absent employees, time of the data -->
+        </footer>
+
+        <!-- Mode switcher (visible only with the mouse pointer) -->
+        <div class="display-controls" id="display-controls">
+            <button class="control-btn" data-modus="in_house" title="Wer ist im Haus?" data-i18n-title="ui_display.mode_in_house" aria-label="Wer ist im Haus?" data-i18n-aria-label="ui_display.mode_in_house">👥</button>
+            <button class="control-btn" data-modus="today" title="Heute" data-i18n-title="ui_display.mode_today" aria-label="Heute" data-i18n-aria-label="ui_display.mode_today">📋</button>
+            <button class="control-btn" data-modus="week" title="Woche" data-i18n-title="ui_display.mode_week" aria-label="Woche" data-i18n-aria-label="ui_display.mode_week">📅</button>
+            <button class="control-btn" data-action="fullscreen" title="Vollbild" data-i18n-title="ui_display.fullscreen" aria-label="Vollbild" data-i18n-aria-label="ui_display.fullscreen">⛶</button>
+            <button class="control-btn" data-action="theme" title="Theme wechseln" data-i18n-title="ui_display.theme_toggle" aria-label="Theme wechseln" data-i18n-aria-label="ui_display.theme_toggle">🌓</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/display.js"></script>
+</body>
+</html>

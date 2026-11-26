@@ -1,0 +1,51 @@
+<section id="tab-vorlagen" class="tab-content">
+    <h2><?= t_html('ui_templates.tab_title') ?></h2>
+    
+    <!-- Sub-tabs -->
+    <div class="sub-tabs">
+        <button type="button" class="sub-tab-btn active" data-subtab="wochen-templates"><?= t_html('ui_templates.subtab_week_templates') ?></button>
+        <button type="button" class="sub-tab-btn" data-subtab="schichtvorlagen"><?= t_html('ui_templates.subtab_recurring') ?></button>
+    </div>
+
+    <!-- Sub-tab 1: week templates -->
+    <div id="subtab-wochen-templates" class="subtab-content active">
+        <p class="vorlagen-intro">
+            <?= str_replace('{planning}', '<strong>' . t_html('ui_templates.planning') . '</strong>', t_html('ui_templates.week_templates_intro')) ?>
+        </p>
+        <div class="table-container">
+            <div id="wochen-templates-empty" class="vorlagen-empty" hidden>
+                <div class="vorlagen-empty-icon">📋</div>
+                <h3><?= t_html('ui_templates.week_templates_empty_title') ?></h3>
+                <p><?= str_replace('{planning}', '<strong>' . t_html('ui_templates.planning') . '</strong>', t_html('ui_templates.week_templates_empty_text')) ?></p>
+            </div>
+
+            <div id="wochen-templates-list">
+                <!-- Filled by script -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Sub-tab 2: shift templates (recurring shifts) -->
+    <div id="subtab-schichtvorlagen" class="subtab-content">
+        <div class="vorlagen-toolbar">
+            <p class="vorlagen-intro">
+                <?= str_replace('{shift_dialog}', '<strong>' . t_html('ui_templates.shift_dialog') . '</strong>', t_html('ui_templates.recurring_intro')) ?>
+            </p>
+            <button type="button" id="btn-schichten-generieren" class="btn-primary btn-generate">
+                <?= t_html('ui_templates.generate_shifts') ?>
+            </button>
+        </div>
+
+        <div class="table-container">
+            <div id="schichtvorlagen-empty" class="vorlagen-empty" hidden>
+                <div class="vorlagen-empty-icon">🔄</div>
+                <h3><?= t_html('ui_templates.recurring_empty_title') ?></h3>
+                <p><?= str_replace('{planning}', '<strong>' . t_html('ui_templates.planning') . '</strong>', t_html('ui_templates.recurring_empty_text')) ?></p>
+            </div>
+
+            <div id="schichtvorlagen-list">
+                <!-- Filled by script -->
+            </div>
+        </div>
+    </div>
+</section>

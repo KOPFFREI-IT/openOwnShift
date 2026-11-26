@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.php">
+    <title data-i18n="ui_portal.title">Meine Schichten - OwnShift</title>
+    <link rel="stylesheet" href="css/pages/employee.css">
+    <link rel="stylesheet" href="css/components/dialoge.css">
+    <link rel="stylesheet" href="css/lib/flatpickr.min.css">
+    <link rel="stylesheet" href="css/modules/abwesenheiten.css">
+    <link rel="stylesheet" href="css/components/utilities.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo logo-plain" id="app-logo">
+                    <img src="favicon.svg" alt="Logo" data-i18n-alt="common.logo_alt">
+                </div>
+                <div class="app-name" id="app-name">OwnShift</div>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="header-nav">
+                <button class="nav-tab active" data-tab="shifts" data-i18n="ui_portal.tab_shifts">Meine Schichten</button>
+                <button class="nav-tab" data-tab="dienstplan" data-i18n="ui_portal.tab_schedule">Dienstplan</button>
+                <button class="nav-tab" data-nur-voll data-tab="absences" data-i18n="ui_portal.tab_absences">Abwesenheiten</button>
+                <button class="nav-tab" data-nur-voll data-tab="urlaub" data-i18n="ui_portal.tab_leave">Urlaub</button>
+                <button class="nav-tab" data-nur-voll data-tab="ankuendigungen">
+                    <span data-i18n="ui_portal.tab_announcements">Ankündigungen</span>
+                    <span id="ankuendigungen-badge" class="nav-badge" hidden>0</span>
+                </button>
+                <button class="nav-tab" data-tab="profile" data-i18n="ui_portal.tab_profile">Mein Profil</button>
+            </nav>
+
+            <div class="user-menu">
+                <div class="user-name" id="user-name">-</div>
+                <button class="btn-logout" id="btn-logout" data-i18n="ui_portal.logout">Abmelden</button>
+                <!-- Hamburger Menu Button -->
+                <button class="hamburger-btn" id="hamburger-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <nav class="mobile-menu" id="mobile-menu">
+            <button class="nav-tab active" data-tab="shifts" data-i18n="ui_portal.tab_shifts">Meine Schichten</button>
+            <button class="nav-tab" data-tab="dienstplan" data-i18n="ui_portal.tab_schedule">Dienstplan</button>
+            <button class="nav-tab" data-nur-voll data-tab="absences" data-i18n="ui_portal.tab_absences">Abwesenheiten</button>
+            <button class="nav-tab" data-nur-voll data-tab="urlaub" data-i18n="ui_portal.tab_leave">Urlaub</button>
+            <button class="nav-tab" data-nur-voll data-tab="ankuendigungen">
+                <span data-i18n="ui_portal.tab_announcements">Ankündigungen</span>
+                <span id="ankuendigungen-badge-mobile" class="nav-badge" hidden>0</span>
+            </button>
+            <button class="nav-tab" data-tab="profile" data-i18n="ui_portal.tab_profile">Mein Profil</button>
+            <hr class="mobile-menu-divider">
+            <button class="nav-tab mobile-logout" id="btn-logout-mobile" data-i18n="ui_portal.logout">Abmelden</button>
+        </nav>
+    </header>
+
+    <!-- Info banner -->
+    <div class="info-banner">
+        <span class="info-icon">ℹ️</span>
+        <span class="info-text" data-i18n="ui_portal.info_banner">Hinweis: Diese Informationen zeigen nur die Planung. Verbindlich sind ausschließlich Ihre offiziellen Unterlagen.</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1 class="welcome-title"><span data-i18n="ui_portal.welcome_before">Guten Tag,</span> <span id="welcome-name">-</span><span data-i18n="ui_portal.welcome_after">!</span></h1>
+            <p class="welcome-subtitle" data-i18n="ui_portal.welcome_subtitle">Hier sehen Sie Ihre Schichten und Abwesenheiten</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label" id="week-stats-label" data-i18n="ui_portal.this_week">Diese Woche</div>
+                <div class="stat-value" id="hours-week">0h</div>
+                <div class="stat-detail" id="shifts-week" data-i18n="ui_portal.shifts_none">0 Schichten</div>
+            </div>
+            <div class="stat-card" data-nur-voll id="month-stats-card" title="Geplante Stunden für diesen Monat" data-i18n-title="ui_portal.month_card_title">
+                <div class="stat-label" id="month-stats-label" data-i18n="ui_portal.this_month">Dieser Monat</div>
+                <div class="stat-value" id="hours-month">-</div>
+                <div class="stat-detail" id="month-stats-detail" data-i18n="ui_portal.loading_short">Lädt...</div>
+                <div class="stat-hint" data-i18n="ui_portal.month_hint">Nur geplant, nicht erfasst</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label" data-i18n="ui_portal.next_shift">Nächste Schicht</div>
+                <div class="stat-value" id="next-shift-time">-</div>
+                <div class="stat-detail" id="next-shift-date">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label" data-i18n="ui_portal.available_hours">Verfügbare Stunden</div>
+                <div class="stat-value" id="available-hours">0h</div>
+                <div class="stat-detail" data-i18n="ui_portal.per_week">pro Woche</div>
+            </div>
+        </div>
+
+        <!-- Tab: Shifts -->
+        <div class="tab-content active" id="tab-shifts">
+            <div class="week-nav">
+                <div class="week-controls">
+                    <button class="week-btn" id="prev-week" aria-label="Vorherige Woche" data-i18n-aria-label="ui_week_view.previous_week">←</button>
+                    <div class="week-selector">
+                        <button class="week-display" id="week-display">
+                            <span id="week-display-text" data-i18n="ui_portal.week_empty">KW - / -</span>
+                            <span class="week-display-caret">▼</span>
+                        </button>
+                        <div id="week-dropdown" class="week-dropdown" hidden>
+                            <!-- Filled at runtime -->
+                        </div>
+                    </div>
+                    <button class="week-btn" id="next-week" aria-label="Nächste Woche" data-i18n-aria-label="ui_week_view.next_week">→</button>
+                    <button class="week-btn" id="current-week" data-i18n="ui_portal.today">Heute</button>
+                </div>
+            </div>
+
+            <div id="shifts-container" class="shifts-container">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <div class="loading-text" data-i18n="ui_portal.shifts_loading">Schichten werden geladen...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: team schedule -->
+        <div class="tab-content" id="tab-dienstplan">
+            <div class="week-nav">
+                <div class="week-controls">
+                    <button class="week-btn" id="dp-prev-week" aria-label="Vorherige Woche" data-i18n-aria-label="ui_week_view.previous_week">←</button>
+                    <div class="week-selector">
+                        <button class="week-display" id="dp-week-display">
+                            <span id="dp-week-display-text" data-i18n="ui_portal.week_empty">KW - / -</span>
+                            <span class="week-display-caret">▼</span>
+                        </button>
+                        <div id="dp-week-dropdown" class="week-dropdown" hidden>
+                        </div>
+                    </div>
+                    <button class="week-btn" id="dp-next-week" aria-label="Nächste Woche" data-i18n-aria-label="ui_week_view.next_week">→</button>
+                    <button class="week-btn" id="dp-current-week" data-i18n="ui_portal.today">Heute</button>
+                </div>
+            </div>
+
+            <div id="dienstplan-container" class="dienstplan-container">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <div class="loading-text" data-i18n="ui_portal.schedule_loading">Dienstplan wird geladen...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Absences -->
+        <div class="tab-content" id="tab-absences">
+            <!-- Availability rules -->
+            <div class="stat-card u-mb-20">
+                <h3 class="u-mb-16" data-i18n="ui_portal.my_rules">Meine Verfügbarkeitsregeln</h3>
+                <div id="employee-regeln-list">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <div class="loading-text" data-i18n="ui_portal.rules_loading">Regeln werden geladen...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Absences -->
+            <div class="stat-card">
+                <h3 class="u-mb-16" data-i18n="ui_portal.my_absences">Meine Abwesenheiten</h3>
+                <div class="absence-list" id="absence-list">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <div class="loading-text" data-i18n="ui_portal.absences_loading">Abwesenheiten werden geladen...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: leave -->
+        <div class="tab-content" id="tab-urlaub">
+            <!-- Allowance overview -->
+            <div class="urlaub-header">
+                <h2><span data-i18n="ui_portal.leave_quota">Mein Urlaubskontingent</span> <span id="urlaub-jahr" class="u-secondary"></span></h2>
+                <p data-i18n="ui_portal.leave_quota_hint">Ihr verfügbarer Urlaub für dieses Jahr</p>
+            </div>
+
+            <!-- Allowance cards -->
+            <div id="kontingent-cards" class="kontingent-grid">
+                <div class="loading" data-i18n="ui_portal.quotas_loading">Kontingente werden geladen...</div>
+            </div>
+
+            <!-- Preview of next year -->
+            <div id="next-year-preview" class="next-year-preview"></div>
+
+            <!-- Actions -->
+            <div class="u-flex u-gap-12 u-mb-12">
+                <button class="btn-primary" id="btn-urlaub-beantragen" data-i18n="ui_portal.request_leave">+ Urlaub beantragen</button>
+                <button class="btn-secondary" id="btn-team-kalender" data-i18n="ui_portal.team_calendar">Team-Kalender</button>
+            </div>
+
+            <!-- Request deadline notice -->
+            <div id="deadline-hinweis" class="deadline-hinweis" hidden></div>
+
+            <!-- My requests -->
+            <div class="stat-card">
+                <h3 class="u-m-0 u-mb-16" data-i18n="ui_portal.my_requests">Meine Urlaubsanträge</h3>
+                <div id="meine-antraege-list">
+                    <div class="loading" data-i18n="ui_portal.requests_loading">Anträge werden geladen...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: announcements -->
+        <div class="tab-content" id="tab-ankuendigungen">
+            <div class="stat-card">
+                <h3 class="u-mb-16" data-i18n="ui_portal.tab_announcements">Ankündigungen</h3>
+                <div id="ankuendigungen-archiv-list">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <div class="loading-text" data-i18n="ui_portal.announcements_loading">Ankündigungen werden geladen...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Profile -->
+        <div class="tab-content" id="tab-profile">
+            <div class="profile-content">
+                <div class="stat-card">
+                    <h3 class="u-mb-20" data-i18n="ui_portal.my_information">Meine Informationen</h3>
+                    <div class="u-grid u-gap-16">
+                        <div>
+                            <div class="stat-label" data-i18n="ui_portal.name">Name</div>
+                            <div class="profile-value u-medium" id="profile-name">-</div>
+                        </div>
+                        <div>
+                            <div class="stat-label" data-i18n="ui_portal.email">E-Mail</div>
+                            <!-- Change the email in the portal (backend: PUT /portal/profile) -->
+                            <div id="profile-email-display" class="profile-email-row">
+                                <span class="profile-value" id="profile-email">-</span>
+                                <button class="btn-secondary" id="btn-edit-email" data-i18n="ui_portal.change">Ändern</button>
+                            </div>
+                            <div id="profile-email-edit" class="profile-email-edit" hidden>
+                                <input type="email" id="profile-email-input" class="profile-email-field profile-email-field-wide" placeholder="name@example.org">
+                                <input type="password" id="profile-email-passwort" placeholder="Aktuelles Passwort" data-i18n-placeholder="ui_portal.current_password" autocomplete="current-password"
+                                       aria-label="Aktuelles Passwort zur Bestätigung" data-i18n-aria-label="ui_portal.current_password_label"
+                                       class="profile-email-field">
+                                <button class="btn-primary" id="btn-save-email" data-i18n="ui_portal.save">Speichern</button>
+                                <button class="btn-secondary" id="btn-cancel-email" data-i18n="ui_portal.cancel">Abbrechen</button>
+                            </div>
+                            <div id="profile-email-msg" class="profile-email-msg" hidden></div>
+                        </div>
+                        <div>
+                            <div class="stat-label" data-i18n="ui_portal.weekly_hours">Wochenstunden</div>
+                            <div class="profile-value" id="profile-hours">-</div>
+                        </div>
+                        <div>
+                            <div class="stat-label" data-i18n="ui_portal.areas">Bereiche</div>
+                            <div class="profile-value" id="profile-areas">-</div>
+                        </div>
+                        <div>
+                            <div class="stat-label" data-i18n="ui_portal.work_days">Arbeitstage</div>
+                            <div class="profile-value" id="profile-arbeitstage">-</div>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-primary" id="change-password" data-i18n="ui_portal.change_password">Passwort ändern</button>
+                    </div>
+                </div>
+                
+                <!-- Calendar subscription -->
+                <div class="stat-card u-mt-20">
+                    <h3 class="u-mb-12" data-i18n="ui_portal.calendar_subscription">Kalender-Abonnement</h3>
+                    <p class="u-text-13 u-muted u-mb-16" data-i18n="ui_portal.calendar_intro">
+                        Abonnieren Sie Ihren Dienstplan in Google Calendar, Outlook oder Apple Calendar.
+                        Änderungen werden automatisch synchronisiert.
+                    </p>
+                    <div id="calendar-subscription-section">
+                        <p id="calendar-subscription-status" role="status" class="u-text-13 u-muted u-mb-12" hidden></p>
+                        <button class="btn-secondary" id="btn-get-calendar-url" data-i18n="ui_portal.calendar_show_url">Kalender-URL erzeugen</button>
+                    </div>
+                </div>
+
+                <!-- Two-factor authentication -->
+                <div class="stat-card u-mt-20">
+                    <h3 class="u-mb-12" data-i18n="ui_portal.two_factor">Zwei-Faktor-Authentifizierung (2FA)</h3>
+                    <div id="portal-2fa">
+                        <div class="loading" data-i18n="ui_portal.two_factor_loading">2FA-Status wird geladen...</div>
+                    </div>
+                </div>
+
+                <!-- Logged-in devices -->
+                <div class="stat-card u-mt-20">
+                    <h3 class="u-mb-12" data-i18n="ui_portal.devices">Angemeldete Geräte</h3>
+                    <div id="portal-sitzungen"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Announcements modal (after login) -->
+    <div id="modal-ankuendigungen" class="modal" hidden>
+        <div class="modal-content modal-content-announcements">
+            <div class="modal-header announcements-header">
+                <h2 class="u-m-0" data-i18n="ui_portal.new_announcements">Neue Ankündigungen</h2>
+                <button id="btn-ankuendigungen-schliessen" class="modal-x" data-dialog-close aria-label="Schließen" data-i18n-aria-label="ui_app.close">&times;</button>
+            </div>
+            <div id="ankuendigungen-modal-content" class="modal-body">
+                <!-- Filled at runtime -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="btn-ankuendigungen-verstanden" data-i18n="ui_portal.understood">Verstanden</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: absence request (vacation, special leave, etc.) -->
+    <div id="modal-urlaubsantrag" class="modal" hidden>
+        <div class="modal-content">
+            <h3 id="modal-antrag-title" class="modal-title" data-i18n="ui_portal.request_absence">Abwesenheit beantragen</h3>
+            
+            <form id="form-urlaubsantrag">
+                <!-- Type selection -->
+                <div class="form-group">
+                    <label for="urlaub-typ" data-i18n="ui_portal.absence_type">Art der Abwesenheit</label>
+                    <select id="urlaub-typ" class="form-input" required>
+                        <option value="vacation" data-i18n="ui_portal.type_vacation">Urlaub</option>
+                        <!-- Further types are loaded at runtime -->
+                    </select>
+                </div>
+                
+                <!-- Special leave reason (only for special leave) -->
+                <div class="form-group" id="sonderurlaub-grund-group" hidden>
+                    <label for="urlaub-sonderurlaub-grund" data-i18n="ui_portal.special_leave_reason">Grund für Sonderurlaub</label>
+                    <select id="urlaub-sonderurlaub-grund" class="form-input">
+                        <option value="" data-i18n="ui_portal.please_choose">Bitte wählen...</option>
+                        <!-- Filled at runtime -->
+                    </select>
+                    <p class="form-hint" id="sonderurlaub-tage-info"></p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="urlaub-von" data-i18n="ui_portal.from">Von</label>
+                    <input type="text" id="urlaub-von" class="form-input" placeholder="Datum wählen..." data-i18n-placeholder="ui_portal.from_placeholder" required readonly>
+                </div>
+
+                <div class="form-group" id="urlaub-bis-group">
+                    <label for="urlaub-bis" data-i18n="ui_portal.until">Bis</label>
+                    <input type="text" id="urlaub-bis" class="form-input" placeholder="Erst Von-Datum wählen" data-i18n-placeholder="ui_portal.until_placeholder" required readonly>
+                </div>
+
+                <!-- Half days (only for types that allow them) -->
+                <div class="form-group" id="urlaub-halbe-tage-group" hidden>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="urlaub-halb-start"> <span id="urlaub-halb-start-text" data-i18n="ui_portal.first_day_half">Erster Tag nur halb</span>
+                    </label>
+                    <!-- For a single day only one half day -->
+                    <label class="checkbox-label" id="urlaub-halb-ende-label">
+                        <input type="checkbox" id="urlaub-halb-ende"> <span data-i18n="ui_portal.last_day_half">Letzter Tag nur halb</span>
+                    </label>
+                </div>
+
+                <!-- Substitute (required for types that demand one) -->
+                <div class="form-group">
+                    <label for="urlaub-vertretung"><span data-i18n="ui_portal.substitute">Vertretung</span> <span id="urlaub-vertretung-required" class="u-danger" hidden>*</span></label>
+                    <select id="urlaub-vertretung" class="form-input">
+                        <option value="" data-i18n="ui_portal.none">Keine</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="urlaub-notiz" id="urlaub-notiz-label"><span data-i18n="ui_portal.comment">Kommentar</span> <span id="urlaub-notiz-required" class="u-danger">*</span></label>
+                    <textarea id="urlaub-notiz" class="form-input" rows="3" placeholder="Grund / Bemerkungen..." data-i18n-placeholder="ui_portal.comment_placeholder" ></textarea>
+                </div>
+                
+                <!-- Live check result -->
+                <div id="urlaub-check-result" class="antrag-pruefung" hidden>
+                    <!-- Filled at runtime -->
+                </div>
+                
+                <div class="modal-actions u-gap-8 u-mt-20">
+                    <button type="button" class="btn-secondary" id="btn-cancel-urlaubsantrag" data-i18n="ui_portal.cancel">Abbrechen</button>
+                    <button type="submit" class="btn-primary" id="btn-submit-urlaubsantrag" data-i18n="ui_portal.submit_request">Beantragen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: team calendar -->
+    <div id="modal-team-kalender" class="modal" hidden>
+        <div class="modal-content modal-content-wide">
+            <h3 class="modal-title" data-i18n="ui_portal.team_calendar">Team-Kalender</h3>
+            <p class="u-mb-16 u-secondary" data-i18n="ui_portal.team_calendar_hint">Übersicht der Urlaubstage im Team</p>
+            
+            <div id="team-kalender-content">
+                <div class="loading" data-i18n="ui_portal.loading">Wird geladen...</div>
+            </div>
+            
+            <div class="modal-actions u-mt-20">
+                <button type="button" class="btn-secondary" id="btn-close-team-kalender" data-i18n="ui_portal.close">Schließen</button>
+            </div>
+        </div>
+    </div>
+
+    <p class="lizenzhinweis"><span data-i18n="ui_portal.license_hint">Freie Software unter der</span> <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL 3.0</a><span data-i18n="ui_portal.license_hint_after">, ohne Gewährleistung.</span> <a data-quelltext href="#" target="_blank" rel="noopener" hidden data-i18n="ui_portal.source">Quelltext</a></p>
+
+    <!-- Libraries and auth.js as classic scripts before the module -->
+    <script src="js/lib/qrcode.min.js"></script>
+    <script src="auth.js"></script>
+    <script src="js/lib/flatpickr.min.js"></script>
+    <script src="js/lib/flatpickr-de.js"></script>
+
+    <script type="module" src="js/portal/portal.js"></script>
+</body>
+</html>

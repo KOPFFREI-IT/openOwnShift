@@ -1,0 +1,51 @@
+<div id="modal-abwesenheit" class="modal">
+    <div class="modal-content">
+        <h3 id="modal-abwesenheit-title"><?= t_html('ui_absences.add') ?></h3>
+        <form id="form-abwesenheit">
+            <div class="form-group">
+                <label for="input-abw-mitarbeiter"><?= t_html('ui_absences.employee_label') ?></label>
+                <select id="input-abw-mitarbeiter" required>
+                    <!-- Filled dynamically -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="input-abw-typ"><?= t_html('ui_absences.type_label') ?></label>
+                <select id="input-abw-typ" required>
+                    <!-- Filled dynamically -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="input-abw-von"><?= t_html('ui_absences.from_date_label') ?></label>
+                <input type="date" id="input-abw-von" required>
+            </div>
+            <div class="form-group">
+                <label for="input-abw-bis"><?= t_html('ui_absences.to_date_label') ?></label>
+                <input type="date" id="input-abw-bis" required>
+            </div>
+            <div class="form-group" id="abw-halbe-tage-gruppe" hidden>
+                <label class="checkbox-label"><input type="checkbox" id="input-abw-halb-start"> <?= t_html('ui_absences.half_first_day') ?></label>
+                <label class="checkbox-label"><input type="checkbox" id="input-abw-halb-ende"> <?= t_html('ui_absences.half_last_day') ?></label>
+            </div>
+            <div id="abwesenheit-preview" class="form-group abw-vorschau" hidden>
+                <div id="abwesenheit-preview-tage" class="abw-vorschau-tage"></div>
+                <div id="abwesenheit-preview-details" class="abw-vorschau-details"></div>
+            </div>
+            <div class="form-group">
+                <label for="input-abw-notiz"><?= t_html('ui_absences.note_label') ?></label>
+                <textarea id="input-abw-notiz" class="abw-notiz"></textarea>
+            </div>
+            <div class="modal-actions">
+                <button type="submit" class="btn-primary"><?= t_html('ui_absences.save') ?></button>
+                <button type="button" class="btn-secondary" id="cancel-abwesenheit"><?= t_html('ui_absences.cancel') ?></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+
+
+
+
+

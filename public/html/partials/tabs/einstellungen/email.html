@@ -1,0 +1,147 @@
+<!-- Sub-tab: mail -->
+<div id="settings-subtab-email" class="settings-subtab-content" hidden>
+    <div class="settings-page">
+        <h3 class="settings-title"><?= t_html('ui_settings.email_title') ?></h3>
+        <p class="settings-intro">
+            <?= t_html('ui_settings.email_intro') ?>
+        </p>
+
+        <form id="form-smtp-config">
+            <div class="form-group">
+                <label class="settings-check settings-switch">
+                    <input type="checkbox" id="smtp-enabled">
+                    <strong><?= t_html('ui_settings.email_enabled') ?></strong>
+                </label>
+            </div>
+
+            <div id="smtp-fields" hidden>
+                <div class="u-grid u-gap-15">
+                    <div class="form-group">
+                        <label for="smtp-host"><?= t_html('ui_settings.email_host') ?></label>
+                        <input type="text" id="smtp-host" placeholder="<?= t_html('ui_settings.email_host_placeholder') ?>">
+                        <small class="settings-hint"><?= t_html('ui_settings.email_host_hint') ?></small>
+                    </div>
+
+                    <div class="settings-two-columns">
+                        <div class="form-group">
+                            <label for="smtp-port"><?= t_html('ui_settings.email_port') ?></label>
+                            <input type="number" id="smtp-port" value="587" min="1" max="65535">
+                            <small class="settings-hint"><?= t_html('ui_settings.email_port_hint') ?></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="smtp-encryption"><?= t_html('ui_settings.email_encryption') ?></label>
+                            <select id="smtp-encryption">
+                                <option value="tls">TLS</option>
+                                <option value="ssl">SSL</option>
+                                <option value="none"><?= t_html('ui_settings.email_encryption_none') ?></option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="smtp-username"><?= t_html('ui_settings.email_username') ?></label>
+                        <input type="text" id="smtp-username" placeholder="<?= t_html('ui_settings.email_username_placeholder') ?>" autocomplete="username">
+                        <small class="settings-hint"><?= t_html('ui_settings.email_username_hint') ?></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="smtp-password"><?= t_html('ui_settings.email_password') ?></label>
+                        <input type="password" id="smtp-password" placeholder="••••••••" autocomplete="current-password">
+                        <small class="settings-hint"><?= t_html('ui_settings.email_password_hint') ?></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="smtp-from-email"><?= t_html('ui_settings.email_from_email') ?></label>
+                        <input type="email" id="smtp-from-email" placeholder="<?= t_html('ui_settings.email_from_email_placeholder') ?>">
+                        <small class="settings-hint"><?= t_html('ui_settings.email_from_email_hint') ?></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="smtp-from-name"><?= t_html('ui_settings.email_from_name') ?></label>
+                        <input type="text" id="smtp-from-name" placeholder="<?= t_html('ui_settings.email_from_name_placeholder') ?>">
+                    </div>
+
+                    <div class="settings-actions u-mt-10">
+                        <button type="submit" class="btn-primary"><?= t_html('ui_settings.email_save') ?></button>
+                        <button type="button" id="test-smtp" class="btn-secondary"><?= t_html('ui_settings.email_test') ?></button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div id="smtp-status" role="status" class="settings-status" hidden></div>
+
+        <!-- Invitations -->
+        <div class="settings-divided">
+            <h4 class="u-mb-15"><?= t_html('ui_settings.email_invitations_title') ?></h4>
+            <label class="settings-check">
+                <input type="checkbox" id="einladung-standard">
+                <span><?= t_html('ui_settings.email_invitation_default') ?></span>
+            </label>
+            <small class="settings-hint settings-hint-block">
+                <?= t_html('ui_settings.email_invitation_default_hint') ?>
+            </small>
+            <span id="einladung-standard-status" role="status" class="u-text-13 settings-hint-block"></span>
+        </div>
+
+        <!-- Address of the application in mail links -->
+        <div class="settings-divided">
+            <h4 class="u-mb-15"><?= t_html('ui_settings.email_app_url_title') ?></h4>
+            <form id="form-app-url">
+                <div class="form-group">
+                    <label for="app-url" class="settings-label-strong"><?= t_html('ui_settings.email_app_url_label') ?></label>
+                    <input type="url" id="app-url" maxlength="500" placeholder="<?= t_html('ui_settings.email_app_url_placeholder') ?>">
+                    <small class="settings-hint">
+                        <?= t_html('ui_settings.email_app_url_hint') ?>
+                    </small>
+                </div>
+                <button type="submit" class="btn-primary"><?= t_html('ui_settings.email_app_url_save') ?></button>
+            </form>
+            <div id="app-url-status" role="status" class="settings-status u-mt-15" hidden></div>
+        </div>
+
+        <!-- Notification recipients -->
+        <div class="settings-divided">
+            <h4 class="settings-heading-icon u-mb-15">
+                <span class="settings-emoji">📬</span> <?= t_html('ui_settings.email_recipients_title') ?>
+            </h4>
+            <p class="u-muted u-text-13 u-mb-20">
+                <?= t_html('ui_settings.email_recipients_intro') ?>
+            </p>
+
+            <form id="form-notification-emails">
+                <div class="u-grid u-gap-20">
+                    <div class="form-group">
+                        <label for="notify-email-urlaub" class="settings-label-strong"><?= t_html('ui_settings.email_notify_leave') ?></label>
+                        <input type="email" id="notify-email-urlaub" placeholder="<?= t_html('ui_settings.email_notify_leave_placeholder') ?>">
+                        <small class="settings-hint">
+                            <?= t_html('ui_settings.email_notify_leave_hint') ?>
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notify-email-dienstplan" class="settings-label-strong"><?= t_html('ui_settings.email_notify_schedule') ?></label>
+                        <input type="email" id="notify-email-dienstplan" placeholder="<?= t_html('ui_settings.email_notify_schedule_placeholder') ?>">
+                        <small class="settings-hint">
+                            <?= t_html('ui_settings.email_notify_schedule_hint') ?>
+                        </small>
+                    </div>
+
+                    <div class="settings-card settings-explain-card">
+                        <p>
+                            <strong class="u-primary-text"><?= t_html('ui_settings.email_schedule_changes_title') ?></strong><br>
+                            <?= strtr(t_html('ui_settings.email_schedule_changes'), ['{affected}' => '<strong>' . t_html('ui_settings.email_schedule_changes_affected') . '</strong>']) ?>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="u-mt-15">
+                    <button type="submit" class="btn-primary"><?= t_html('ui_settings.email_recipients_save') ?></button>
+                </div>
+            </form>
+
+            <div id="notify-status" role="status" class="settings-status u-mt-15" hidden></div>
+        </div>
+    </div>
+</div>

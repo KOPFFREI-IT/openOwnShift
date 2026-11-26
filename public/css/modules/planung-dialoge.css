@@ -1,0 +1,1626 @@
+/* ===================================================================
+   Dialogs of the planner: quick creation, employee selection, auto
+   planner, groups and variants, release. Loaded after the other module
+   styles (the auto planner rules used to be a <style> in the dialog and
+   applied last).
+   =================================================================== */
+
+/* ===================================================================
+   Auto planner (modal-auto-assignment.html)
+   =================================================================== */
+
+.auto-assignment-step {
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Analysis */
+.auto-assignment-analysis {
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.auto-assignment-analysis h4 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.analysis-item {
+    text-align: center;
+    padding: 12px;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.analysis-value {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.analysis-label {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* Options */
+.auto-assignment-options {
+    margin-bottom: 20px;
+}
+
+.auto-assignment-options h4 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.option-item:hover {
+    border-color: var(--primary-color);
+    background: var(--bg-secondary);
+}
+
+.option-item input[type="checkbox"] {
+    margin-top: 2px;
+}
+
+.option-title {
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.option-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Area filter */
+.auto-assignment-filter h4 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+#auto-assignment-bereich-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.bereich-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.bereich-filter-chip.selected {
+    border-color: currentColor;
+}
+
+.bereich-filter-chip:not(.selected) {
+    opacity: 0.5;
+}
+
+/* Proposals table */
+.proposals-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.proposals-summary {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.proposals-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.proposals-table-container {
+    max-height: 350px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.proposals-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.proposals-table thead {
+    position: sticky;
+    top: 0;
+    background: var(--bg-secondary);
+    z-index: 1;
+}
+
+.proposals-table th,
+.proposals-table td {
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.proposals-table th {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.proposals-table tbody tr:hover {
+    background: var(--bg-secondary);
+}
+
+/* Status badges (base form in style.css) */
+.status-badge.status-ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-badge.status-warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-badge.status-blocked {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-badge.status-skipped {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* Type badge */
+.type-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.type-badge.type-lead {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.type-badge.type-team {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+/* Proposal row actions */
+.proposal-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.proposal-actions button {
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    background: white;
+    transition: all 0.2s;
+}
+
+.proposal-actions button:hover {
+    background: var(--bg-secondary);
+}
+
+.proposal-actions button.btn-accept {
+    color: #166534;
+    border-color: #166534;
+}
+
+.proposal-actions button.btn-accept:hover {
+    background: #dcfce7;
+}
+
+.proposal-actions button.btn-skip {
+    color: #64748b;
+}
+
+/* Proposal select */
+.proposal-select {
+    width: 100%;
+    padding: 4px 6px;
+    font-size: 11px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: white;
+}
+
+/* Utilization */
+.utilization-change {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.utilization-change .arrow {
+    margin: 0 4px;
+}
+
+/* Hours balance */
+.hours-balance-section {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.hours-balance-section h4 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.balance-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.balance-category {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.balance-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+    background: var(--bg-secondary);
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.balance-header:hover {
+    background: var(--bg-color);
+}
+
+.balance-toggle {
+    font-size: 10px;
+    transition: transform 0.2s;
+}
+
+.balance-header.expanded .balance-toggle {
+    transform: rotate(90deg);
+}
+
+.balance-count {
+    margin-left: auto;
+    background: var(--border-color);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+.balance-content {
+    padding: 12px;
+    background: white;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.balance-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.balance-item:last-child {
+    border-bottom: none;
+}
+
+.balance-item-name {
+    font-weight: 500;
+}
+
+.balance-item-hours {
+    color: var(--text-muted);
+}
+
+.balance-item-bar {
+    width: 100px;
+    height: 6px;
+    background: var(--bg-secondary);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-left: 12px;
+}
+
+.balance-item-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+}
+
+.balance-underplanned .balance-item-bar-fill {
+    background: #f59e0b;
+}
+
+.balance-ok .balance-item-bar-fill {
+    background: #22c55e;
+}
+
+.balance-overplanned .balance-item-bar-fill {
+    background: #ef4444;
+}
+
+/* Execution progress */
+.execution-progress {
+    margin-bottom: 20px;
+}
+
+.progress-bar-container {
+    height: 8px;
+    background: var(--bg-secondary);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.execution-log {
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 12px;
+    font-family: monospace;
+    background: var(--bg-secondary);
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.log-entry {
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.log-entry:last-child {
+    border-bottom: none;
+}
+
+.log-entry.success {
+    color: #166534;
+}
+
+.log-entry.error {
+    color: #991b1b;
+}
+
+.log-entry.skip {
+    color: #64748b;
+}
+
+/* Execution result */
+.execution-result {
+    text-align: center;
+    padding: 30px;
+}
+
+.result-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.result-text {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Step 3: footer centered (only the done button) */
+#modal-auto-assignment #auto-assignment-step-3 ~ .modal-footer,
+#modal-auto-assignment .modal-footer:has(#btn-auto-assignment-next:only-child) {
+    justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .analysis-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .proposals-table-container {
+        font-size: 11px;
+    }
+
+    .proposals-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+}
+
+
+/* ===================================================================
+   Week release: button and dialogs (smartshifts/freigabe.js)
+   =================================================================== */
+
+#kw-release-btn.btn-warning,
+#kw-release-btn.btn-warning:hover {
+    background: #b45309;
+    border-color: #b45309;
+    color: white;
+}
+
+#kw-release-btn.btn-success,
+#kw-release-btn.btn-success:hover {
+    background: #15803d;
+    border-color: #15803d;
+    color: white;
+}
+
+.freigabe-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10001;
+}
+
+.freigabe-dialog {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.freigabe-dialog-breit {
+    max-width: 600px;
+}
+
+.freigabe-titel {
+    margin: 0 0 16px 0;
+}
+
+/* Notice boxes: warning (yellow), info (blue), all fine (green) */
+.freigabe-box {
+    border: 1px solid;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.freigabe-box-warnung {
+    background: #fef3c7;
+    border-color: #f59e0b;
+}
+
+.freigabe-box-warnung > * {
+    color: #92400e;
+}
+
+.freigabe-box-info {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    padding: 12px;
+}
+
+.freigabe-box-info > * {
+    color: #1e40af;
+}
+
+.freigabe-box-ok {
+    background: #f0fdf4;
+    border-color: #22c55e;
+}
+
+.freigabe-box-ok > * {
+    color: #166534;
+}
+
+.freigabe-box-titel {
+    font-weight: 600;
+    margin: 0 0 8px 0;
+}
+
+.freigabe-box-text {
+    margin: 0;
+    font-size: 14px;
+}
+
+.freigabe-liste {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14px;
+}
+
+.freigabe-nachsatz {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.freigabe-aktionen {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.btn-primary.freigabe-knopf-warnung,
+.btn-primary.freigabe-knopf-warnung:hover {
+    background: #b45309;
+    border-color: #b45309;
+}
+
+.freigabe-abschnitt-titel {
+    font-weight: 600;
+    margin: 0 0 12px 0;
+}
+
+.freigabe-scrollliste {
+    max-height: 200px;
+    overflow-y: auto;
+    background: #f9fafb;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.freigabe-knopf-klein {
+    font-size: 12px;
+    padding: 4px 10px;
+}
+
+/* One change since the release */
+.freigabe-zeile {
+    display: flex;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.freigabe-zeile-symbol {
+    font-size: 16px;
+}
+
+/* Affected employees with or without an email address */
+.freigabe-person {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.freigabe-person-ohne-mail {
+    opacity: 0.7;
+}
+
+.freigabe-person .notify-checkbox {
+    width: 16px;
+    height: 16px;
+}
+
+.freigabe-person-name {
+    flex: 1;
+    cursor: pointer;
+}
+
+.freigabe-mail {
+    color: #666;
+    font-size: 13px;
+    margin-left: 8px;
+}
+
+.freigabe-status-mail {
+    color: var(--success-text, #047857);
+    font-size: 12px;
+}
+
+.freigabe-status-manuell {
+    color: var(--warning-text, #b45309);
+    font-size: 12px;
+}
+
+.freigabe-ohne-mail-symbol {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #767676;
+}
+
+.freigabe-ohne-mail-hinweis {
+    font-size: 12px;
+    color: var(--warning-text, #b45309);
+    margin: 8px 0 0 0;
+}
+
+/* ===================================================================
+   Auto planner: frame, steps and table
+   =================================================================== */
+
+#modal-auto-assignment .modal-content {
+    max-width: 900px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#modal-auto-assignment .modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+/* The wizard shows and hides back and cancel per step */
+#btn-auto-assignment-back,
+#btn-auto-assignment-cancel {
+    display: inline-flex;
+}
+
+/* Step 3: only "done", centered */
+#modal-auto-assignment .modal-footer.is-abschluss {
+    justify-content: center;
+}
+
+.option-item.option-item-spalte {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.option-wert {
+    font-weight: 600;
+    min-width: 45px;
+}
+
+.proposals-table .spalte-tag { width: 100px; }
+.proposals-table .spalte-schicht { width: 140px; }
+.proposals-table .spalte-bereich { width: 80px; }
+.proposals-table .spalte-typ { width: 60px; }
+.proposals-table .spalte-status { width: 80px; }
+.proposals-table .spalte-aktion { width: 120px; }
+
+/* Area of a position (color via data-style) */
+.vorschlag-bereich {
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+}
+
+.utilization-change.utilization-woche {
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+.vorschlag-warnung {
+    color: var(--warning-text, #b45309);
+    font-size: 10px;
+}
+
+.vorschlag-fehlt {
+    color: #991b1b;
+}
+
+#execution-progress-bar {
+    width: 0%;
+}
+
+.balance-leer {
+    color: var(--text-muted);
+    font-size: 12px;
+    padding: 8px;
+}
+
+/* ===================================================================
+   Shared building blocks of the planner dialogs
+   =================================================================== */
+
+/* Header with title and close button */
+.planung-dialog-kopf {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.planung-dialog-kopf h3 {
+    margin: 0;
+}
+
+.planung-dialog-schliessen {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-muted, #999);
+}
+
+/* Form fields side by side, without bottom margin */
+.form-group.planung-feld {
+    margin-bottom: 0;
+}
+
+.form-group.planung-feld-doppelt {
+    flex: 2;
+}
+
+/* Hint in the field label */
+.form-group label .planung-feld-hinweis {
+    font-weight: 400;
+    color: var(--text-muted, #94a3b8);
+    font-size: 11px;
+}
+
+.planung-trenner {
+    border: none;
+    border-top: 1px solid var(--border-color, #e2e8f0);
+    margin: 12px 0;
+}
+
+.planung-trenner.planung-trenner-gestrichelt {
+    border-top-style: dashed;
+}
+
+.planung-trenner.planung-trenner-weit {
+    margin: 16px 0;
+}
+
+/* ===================================================================
+   Create a time variant (smartshifts/varianten.js)
+   =================================================================== */
+
+#modal-variante-picker .modal-content {
+    max-width: 480px;
+}
+
+.variante-basis {
+    margin: 0 0 12px;
+    font-size: 12px;
+    color: var(--text-muted, #64748b);
+}
+
+.variante-gruppen {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.variante-gruppe-titel {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted, #94a3b8);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.variante-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.variante-preset-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--bg-secondary, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+    font-size: 13px;
+}
+
+.variante-preset-btn:hover {
+    border-color: var(--primary-color, #3b82f6);
+    background: rgba(59, 130, 246, 0.06);
+}
+
+.variante-zeit {
+    color: var(--text-muted, #64748b);
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.variante-eigene-titel {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.variante-eigene {
+    display: flex;
+    gap: 8px;
+    align-items: end;
+}
+
+#variante-custom-btn {
+    height: 36px;
+    padding: 0 16px;
+    white-space: nowrap;
+}
+
+/* ===================================================================
+   Edit a shift group (ui/modals/group-modal.js)
+   =================================================================== */
+
+#modal-group-edit .modal-content {
+    max-width: 560px;
+}
+
+#btn-close-group-modal {
+    padding: 0 4px;
+}
+
+#group-farbe {
+    width: 100%;
+    height: 36px;
+    padding: 2px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.group-variant-felder {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#modal-group-edit .variant-stunden {
+    background: var(--bg-secondary, #f8fafc);
+}
+
+.group-variant-lead {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 18px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.variant-pause-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.variant-pause-row input {
+    flex: 1;
+}
+
+#modal-group-edit .btn-remove-pause {
+    background: none;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 4px;
+    color: #dc2626;
+    cursor: pointer;
+    font-size: 14px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.btn-add-pause {
+    font-size: 12px;
+    background: none;
+    border: 1px dashed var(--border-color, #e2e8f0);
+    border-radius: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+    color: var(--text-muted, #64748b);
+    width: 100%;
+}
+
+#btn-group-add-variant {
+    margin-top: 12px;
+    width: 100%;
+    padding: 8px;
+    background: none;
+    border: 1px dashed var(--border-color, #e2e8f0);
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--text-muted, #64748b);
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+/* ===================================================================
+   Shift details and breaks (quick creation and employee selection)
+   =================================================================== */
+
+/* Checkbox or radio button with text on one line */
+.planung-checkbox-label,
+.form-group .planung-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+/* Section with a divider above */
+.planung-abschnitt {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.planung-abschnitt .pausen-titel {
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.pausen-titel-hinweis {
+    font-weight: normal;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.pausen-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.pause-hinzufuegen {
+    font-size: 13px;
+}
+
+.pause-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    background: var(--bg-secondary);
+    border-radius: 6px;
+}
+
+#edit-schicht-pausen-liste .pause-row {
+    border: 1px solid var(--border-color);
+}
+
+#edit-schicht-pausen-liste .pause-row input {
+    width: 100px;
+}
+
+#quick-pausen-liste .pause-row input {
+    flex: 1;
+    padding: 6px;
+}
+
+.pause-dauer {
+    color: var(--text-muted);
+    font-size: 12px;
+    min-width: 60px;
+}
+
+#edit-schicht-pausen-liste .btn-remove-pause {
+    background: none;
+    border: none;
+    color: var(--danger-color);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0 5px;
+}
+
+.pause-entfernen {
+    background: none;
+    border: none;
+    color: var(--danger-color);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 4px;
+}
+
+/* Gross, breaks, net */
+.pausen-summe {
+    margin-top: 12px;
+    padding: 10px;
+    background: var(--bg-secondary);
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.pausen-summe-zeile {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Notice about the minimum break (Working Hours Act), color per state */
+.arbzg-hinweis {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+#quick-arbzg-hinweis.ist-info {
+    background: #e0f2fe;
+    border: 1px solid #0284c7;
+}
+
+#quick-arbzg-hinweis.ist-info > span {
+    color: #0369a1;
+}
+
+#quick-arbzg-hinweis.ist-ok {
+    background: #dcfce7;
+    border: 1px solid #16a34a;
+}
+
+#quick-arbzg-hinweis.ist-ok > span {
+    color: var(--success-text, #047857);
+}
+
+#quick-arbzg-hinweis.ist-warnung {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+}
+
+#quick-arbzg-hinweis.ist-warnung > span {
+    color: #b45309;
+}
+
+#edit-schicht-arbzg-hinweis.ist-ok {
+    background: #f0fdf4;
+    border: 1px solid #16a34a;
+    color: var(--success-text, #047857);
+}
+
+#edit-schicht-arbzg-hinweis.ist-warnung {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    color: #92400e;
+}
+
+/* Lead selection */
+.lead-auswahl {
+    background: #eff6ff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid var(--primary-color);
+}
+
+.lead-auswahl select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.lead-auswahl-leer {
+    color: var(--text-muted);
+    padding: 15px;
+    background: #eff6ff;
+    border-radius: 8px;
+}
+
+.option-gesperrt {
+    color: var(--danger-color);
+}
+
+.option-hinweis {
+    color: var(--warning-text);
+}
+
+/* Card of an employee to assign or preselect */
+.ma-karte {
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid var(--border-color);
+    background: var(--surface-color);
+}
+
+.quick-ma-karte {
+    transition: all 0.2s;
+}
+
+.ma-karte.ist-zugewiesen {
+    background: #dbeafe;
+    border-color: var(--primary-color);
+}
+
+.ma-karte.ist-gesperrt {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    opacity: 0.6;
+}
+
+.ma-karte.hat-konflikt {
+    opacity: 0.7;
+}
+
+.ma-karte:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    opacity: 1;
+}
+
+.ma-auswahl-eintrag.ist-zugewiesen:hover {
+    box-shadow: none;
+}
+
+.ma-karte-kopf {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.ma-karte-name {
+    font-size: 15px;
+}
+
+.ma-karte-status {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.quick-ma-karte .ma-karte-name {
+    font-size: 14px;
+}
+
+.quick-ma-karte .ma-karte-status {
+    font-size: 12px;
+}
+
+.ma-status-frei {
+    color: var(--success-text);
+}
+
+.ma-status-hinweis {
+    color: var(--warning-text);
+}
+
+.ma-status-ausnahme {
+    color: var(--danger-color);
+}
+
+.ma-karte-stunden {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.ma-karte-gruende {
+    font-size: 12px;
+    color: var(--warning-text);
+    margin-top: 5px;
+}
+
+/* ===================================================================
+   Employee selection (modal-mitarbeiter-auswahl.html)
+   =================================================================== */
+
+#modal-mitarbeiter-auswahl .modal-content {
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+#close-ma-modal {
+    font-size: 28px;
+    line-height: 1;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+}
+
+/* Shift details or shift information */
+.ma-kasten {
+    background: var(--bg-color);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.ma-details-raster {
+    display: grid;
+    gap: 15px;
+}
+
+.ma-zwei-spalten {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+#modal-mitarbeiter-auswahl .ma-feld-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+#modal-mitarbeiter-auswahl .ma-feld {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.ma-info-raster {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#mitarbeiter-liste {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+#modal-mitarbeiter-auswahl .modal-actions {
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+#delete-schicht-btn-modal {
+    display: block;
+}
+
+/* Paging to the previous or next shift: disabled at the ends */
+#prev-schicht-btn:disabled,
+#next-schicht-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ===================================================================
+   Quick creation (modal-quick-create-shift.html)
+   =================================================================== */
+
+#modal-quick-create-shift .modal-content {
+    max-width: 600px;
+}
+
+.quick-zwei-spalten {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Weekdays: date (public holidays marked red) and name */
+.form-group .quick-wochentage-titel {
+    margin-bottom: 6px;
+}
+
+#quick-wochentage-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+#quick-wochentage-container .quick-wochentag-label {
+    display: flex;
+}
+
+#quick-wochentage-container .quick-wochentag-label.ist-feiertag {
+    border-top: 3px solid #dc2626;
+    background: linear-gradient(to bottom, rgba(220, 38, 38, 0.08), var(--bg-color));
+}
+
+.wochentag-datum {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.ist-feiertag .wochentag-datum {
+    color: var(--error-text, #b91c1c);
+    font-weight: 500;
+}
+
+.wochentag-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.wochentag-datum + .wochentag-name {
+    line-height: 1.2;
+}
+
+.quick-knopf-klein {
+    font-size: 11px;
+    padding: 4px 8px;
+}
+
+/* Recurring shift */
+#quick-wiederkehrend-section {
+    margin-top: 12px;
+    padding: 16px;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.form-group .quick-abschnitt-titel {
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-group .quick-abschnitt-titel-weit {
+    margin-bottom: 12px;
+}
+
+.quick-optionen {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#quick-intervall {
+    width: 60px;
+    padding: 4px;
+}
+
+.quick-zeitraum {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 12px;
+}
+
+.form-group .quick-feld-klein {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 4px;
+}
+
+#modal-quick-create-shift .quick-kw {
+    width: 70px;
+}
+
+#modal-quick-create-shift .quick-jahr {
+    width: 90px;
+}
+
+.quick-zeitraum-pfeil {
+    padding-bottom: 8px;
+    color: var(--text-muted);
+}
+
+.quick-zeitraum-knopf {
+    font-size: 12px;
+    padding: 6px 12px;
+}
+
+#quick-wiederkehrend-vorschau {
+    padding: 12px;
+    background: #dbeafe;
+    border: 1px solid #3b82f6;
+    border-radius: 6px;
+}
+
+#quick-wiederkehrend-vorschau > strong,
+#quick-vorschau-text {
+    color: #1e40af;
+}
+
+.vorschau-zeitraum {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* Preselection of employees and lead */
+.quick-zuweisung-titel {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+}
+
+.quick-liste-kopf {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.form-group .quick-liste-titel {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.form-group .quick-alle-zeigen {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px 8px;
+    background: var(--bg-secondary);
+    border-radius: 4px;
+}
+
+.quick-alle-zeigen input {
+    cursor: pointer;
+}
+
+.quick-filter-info {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    padding: 4px 8px;
+    background: #fef3c7;
+    border-radius: 4px;
+}
+
+#quick-zugewiesene-mitarbeiter {
+    margin-bottom: 10px;
+    padding: 10px;
+    background: #dbeafe;
+    border-radius: 6px;
+    border: 1px solid #3b82f6;
+}
+
+.quick-vorgemerkt-titel {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.vorgemerkt-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: white;
+    border: 2px solid #3b82f6;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.vorgemerkt-entfernen {
+    border: none;
+    background: none;
+    color: #64748b;
+    cursor: pointer;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1;
+    font-weight: bold;
+}
+
+#quick-passende-mitarbeiter-liste {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+    background: var(--bg-secondary);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.quick-liste-leer {
+    padding: 6px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+/* Spacing of form fields: by id so they win against general .form-group
+   rules of other parts */
+#quick-wiederkehrend-section .form-group {
+    margin-bottom: 16px;
+}
+
+#quick-wiederkehrend-section .quick-option-erste {
+    margin-bottom: 8px;
+}
+
+#quick-passende-mitarbeiter-section {
+    margin-bottom: 15px;
+}
+
+#modal-group-edit .group-name-feld {
+    margin-bottom: 12px;
+}
+
+/* Remove a variant: red, white on red on hover */
+#modal-group-edit .btn-remove-variant {
+    color: #dc2626;
+}
+
+#modal-group-edit .btn-remove-variant:hover {
+    color: white;
+}

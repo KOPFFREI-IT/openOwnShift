@@ -1,0 +1,34 @@
+{
+    "name": "kopffrei/ownshift",
+    "description": "OwnShift: shift planning for small and medium-sized businesses on ordinary web hosting",
+    "type": "project",
+    "license": "AGPL-3.0-only",
+    "require": {
+        "php": ">=8.3"
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        },
+        "sort-packages": true
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0 || ^12.0",
+        "phpstan/phpstan": "^2.0"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "99-tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:unit": "phpunit --testsuite=Unit",
+        "test:integration": "phpunit --testsuite=Integration",
+        "analyse": "phpstan analyse --memory-limit=256M",
+        "check": [
+            "@analyse",
+            "@test"
+        ]
+    }
+}

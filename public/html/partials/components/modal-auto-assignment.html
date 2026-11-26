@@ -1,0 +1,152 @@
+<!-- Auto planner wizard (auto-assignment.js) -->
+<div id="modal-auto-assignment" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="auto-assignment-title"><?= t_html('ui_planning.aa_title') ?></h3>
+            <button class="modal-close" id="close-auto-assignment" aria-label="<?= t_html('ui_app.close') ?>">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <!-- Step 1: analysis and options -->
+            <div id="auto-assignment-step-1" class="auto-assignment-step">
+                <div class="auto-assignment-analysis">
+                    <h4><?= t_html('ui_planning.aa_analysis') ?></h4>
+                    <div class="analysis-grid">
+                        <div class="analysis-item">
+                            <span class="analysis-value" id="analysis-open-team">-</span>
+                            <span class="analysis-label"><?= t_html('ui_planning.aa_open_team') ?></span>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-value" id="analysis-open-lead">-</span>
+                            <span class="analysis-label"><?= t_html('ui_planning.aa_open_lead') ?></span>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-value" id="analysis-available-ma">-</span>
+                            <span class="analysis-label"><?= t_html('ui_planning.aa_available_employees') ?></span>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-value" id="analysis-available-leads">-</span>
+                            <span class="analysis-label"><?= t_html('ui_planning.aa_available_leads') ?></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="auto-assignment-options">
+                    <h4><?= t_html('ui_planning.aa_options') ?></h4>
+                    <div class="options-list">
+                        <label class="option-item">
+                            <input type="checkbox" id="option-balance-hours" checked>
+                            <div>
+                                <div class="option-title"><?= t_html('ui_planning.aa_option_balance') ?></div>
+                                <div class="option-desc"><?= t_html('ui_planning.aa_option_balance_hint') ?></div>
+                            </div>
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" id="option-allow-soft-conflicts" checked>
+                            <div>
+                                <div class="option-title"><?= t_html('ui_planning.aa_option_soft') ?></div>
+                                <div class="option-desc"><?= t_html('ui_planning.aa_option_soft_hint') ?></div>
+                            </div>
+                        </label>
+                        <label class="option-item option-item-spalte">
+                            <div class="u-flex u-items-center u-gap-10 u-w-full">
+                                <span class="option-title"><?= t_html('ui_planning.aa_option_max') ?></span>
+                                <span id="max-auslastung-value" class="option-wert">100%</span>
+                            </div>
+                            <input type="range" id="option-max-auslastung" min="100" max="120" value="100" class="u-w-full u-mt-8">
+                            <div class="option-desc"><?= t_html('ui_planning.aa_option_max_hint') ?></div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="auto-assignment-filter">
+                    <h4><?= t_html('ui_planning.aa_areas') ?></h4>
+                    <div id="auto-assignment-bereich-filter">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: preview of the proposals -->
+            <div id="auto-assignment-step-2" class="auto-assignment-step" hidden>
+                <div class="proposals-header">
+                    <div class="proposals-summary">
+                        <span id="proposals-count"><?= t_html('ui_planning.aa_count_of', ['count' => 0, 'total' => 0]) ?></span> <?= t_html('ui_planning.aa_positions_fillable') ?>
+                    </div>
+                </div>
+
+                <div class="proposals-table-container">
+                    <table class="proposals-table">
+                        <thead>
+                            <tr>
+                                <th class="spalte-tag"><?= t_html('ui_planning.aa_col_day') ?></th>
+                                <th class="spalte-schicht"><?= t_html('ui_planning.aa_col_shift') ?></th>
+                                <th class="spalte-bereich"><?= t_html('ui_planning.aa_col_area') ?></th>
+                                <th class="spalte-typ"><?= t_html('ui_planning.aa_col_type') ?></th>
+                                <th><?= t_html('ui_planning.aa_col_proposal') ?></th>
+                                <th class="spalte-status"><?= t_html('ui_planning.aa_col_status') ?></th>
+                                <th class="spalte-aktion"><?= t_html('ui_planning.aa_col_action') ?></th>
+                            </tr>
+                        </thead>
+                        <tbody id="proposals-table-body">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="hours-balance-section">
+                    <h4><?= t_html('ui_planning.aa_balance_title') ?></h4>
+                    <div class="balance-categories">
+                        <div class="balance-category balance-underplanned">
+                            <div class="balance-header" id="balance-underplanned-header" role="button" tabindex="0" aria-expanded="false" aria-controls="balance-underplanned-content">
+                                <span class="balance-toggle">&#9654;</span>
+                                <span><?= t_html('ui_planning.aa_balance_under') ?></span>
+                                <span class="balance-count" id="balance-underplanned-count">0</span>
+                            </div>
+                            <div class="balance-content" id="balance-underplanned-content" hidden>
+                            </div>
+                        </div>
+                        <div class="balance-category balance-ok">
+                            <div class="balance-header" id="balance-ok-header" role="button" tabindex="0" aria-expanded="false" aria-controls="balance-ok-content">
+                                <span class="balance-toggle">&#9654;</span>
+                                <span><?= t_html('ui_planning.aa_balance_ok') ?></span>
+                                <span class="balance-count" id="balance-ok-count">0</span>
+                            </div>
+                            <div class="balance-content" id="balance-ok-content" hidden>
+                            </div>
+                        </div>
+                        <div class="balance-category balance-overplanned">
+                            <div class="balance-header" id="balance-overplanned-header" role="button" tabindex="0" aria-expanded="false" aria-controls="balance-overplanned-content">
+                                <span class="balance-toggle">&#9654;</span>
+                                <span><?= t_html('ui_planning.aa_balance_over') ?></span>
+                                <span class="balance-count" id="balance-overplanned-count">0</span>
+                            </div>
+                            <div class="balance-content" id="balance-overplanned-content" hidden>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: progress and result -->
+            <div id="auto-assignment-step-3" class="auto-assignment-step" hidden>
+                <div class="execution-progress">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="execution-progress-bar"></div>
+                    </div>
+                    <div class="progress-text" id="execution-progress-text"><?= t_html('ui_planning.aa_saving') ?></div>
+                </div>
+                <div class="execution-log" id="execution-log">
+                </div>
+                <div class="execution-result" id="execution-result" hidden>
+                    <div class="result-icon" id="result-icon"></div>
+                    <div class="result-text" id="result-text"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" id="btn-auto-assignment-back" hidden><?= t_html('ui_planning.aa_back') ?></button>
+            <button type="button" class="btn-secondary" id="btn-auto-assignment-cancel"><?= t_html('ui_planning.cancel') ?></button>
+            <button type="button" class="btn-primary" id="btn-auto-assignment-next"><?= t_html('ui_planning.aa_generate') ?></button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,37 @@
+<!-- Sub-tab: lead labels -->
+<div id="settings-subtab-rollen" class="settings-subtab-content">
+    <div class="settings-page">
+        <h3 class="settings-title"><?= t_html('ui_settings.roles_title') ?></h3>
+        <p class="settings-intro">
+            <?= t_html('ui_settings.roles_intro') ?>
+        </p>
+
+        <form id="form-role-config">
+            <div class="u-grid u-gap-15">
+                <div class="form-group">
+                    <label for="role-singular"><?= t_html('ui_settings.roles_singular_label') ?></label>
+                    <input type="text" id="role-singular" placeholder="<?= t_html('ui_settings.roles_singular_placeholder') ?>" required>
+                    <small class="settings-hint"><?= t_html('ui_settings.roles_singular_hint') ?></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="role-short"><?= t_html('ui_settings.roles_short_label') ?></label>
+                    <input type="text" id="role-short" placeholder="<?= t_html('ui_settings.roles_short_placeholder') ?>" required>
+                    <small class="settings-hint"><?= t_html('ui_settings.roles_short_hint') ?></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="role-plural"><?= t_html('ui_settings.roles_plural_label') ?></label>
+                    <input type="text" id="role-plural" placeholder="<?= t_html('ui_settings.roles_plural_placeholder') ?>" required>
+                    <small class="settings-hint"><?= t_html('ui_settings.roles_plural_hint') ?></small>
+                </div>
+
+                <div class="settings-actions u-mt-10">
+                    <button type="submit" class="btn-primary"><?= t_html('ui_settings.roles_save') ?></button>
+                </div>
+            </div>
+        </form>
+
+        <div id="role-status" role="status" class="settings-status" hidden></div>
+    </div>
+</div>

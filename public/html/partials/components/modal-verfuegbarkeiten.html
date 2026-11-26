@@ -1,0 +1,167 @@
+<div id="modal-verfuegbarkeiten" class="modal">
+    <div class="modal-content">
+        <div class="ma-dialog-head">
+            <h3><?= t_html('ui_employees.availability_title') ?><span id="verfuegbarkeit-fuer"> <?= str_replace('{name}', '<span id="verfuegbarkeit-mitarbeiter-name"></span>', t_html('ui_employees.availability_for')) ?></span></h3>
+            <button type="button" id="close-verfuegbarkeit-modal" class="btn-icon" title="<?= t_html('ui_employees.close') ?>">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+
+        <p class="ma-intro">
+            <?= t_html('ui_employees.availability_intro') ?>
+        </p>
+
+        <!-- Employee select (only when opened from the rules tab) -->
+        <div id="verf-mitarbeiter-selector" class="employee-picker" hidden>
+            <label for="verf-mitarbeiter-dropdown"><?= t_html('ui_employees.availability_select_employee') ?></label>
+            <select id="verf-mitarbeiter-dropdown">
+                <option value=""><?= t_html('ui_employees.availability_choose_employee') ?></option>
+                <!-- Filled by JS -->
+            </select>
+        </div>
+
+        <!-- Add rule -->
+        <div class="u-mb-20">
+            <button type="button" id="add-verfuegbarkeit-regel" class="btn-primary"><?= t_html('ui_employees.availability_add_rule') ?></button>
+        </div>
+
+        <!-- Rule form (hidden by default) -->
+        <div id="verfuegbarkeit-form" class="rule-editor" hidden>
+            <h4 class="u-mb-15"><?= t_html('ui_employees.availability_new_rule') ?></h4>
+            <form id="form-verfuegbarkeit">
+                <input type="hidden" id="verf-id">
+                <input type="hidden" id="verf-mitarbeiter-id">
+
+                <!-- Rule kind -->
+                <div class="form-group">
+                    <label for="verf-typ"><?= t_html('ui_employees.availability_rule_type') ?></label>
+                    <select id="verf-typ" required>
+                        <option value=""><?= t_html('ui_employees.please_choose') ?></option>
+                        <option value="weekday"><?= t_html('ui_employees.availability_type_weekday') ?></option>
+                        <option value="time_window"><?= t_html('ui_employees.availability_type_time_window') ?></option>
+                    </select>
+                </div>
+
+                <!-- Weekdays (multiple choice) -->
+                <div class="form-group" id="verf-wochentage-group" hidden>
+                    <label><?= t_html('ui_employees.availability_weekdays') ?></label>
+                    <div class="weekday-grid">
+                        <label class="ma-check">
+                            <input type="checkbox" class="verf-wochentag-checkbox" value="1">
+                            <span><?= t_html('weekdays.1') ?></span>
+                        </label>
+                        <label class="ma-check">
+                            <input type="checkbox" class="verf-wochentag-checkbox" value="2">
+                            <span><?= t_html('weekdays.2') ?></span>
+                        </label>
+                        <label class="ma-check">
+                            <input type="checkbox" class="verf-wochentag-checkbox" value="3">
+                            <span><?= t_html('weekdays.3') ?></span>
+                        </label>
+                        <label class="ma-check">
+                            <input type="checkbox" class="verf-wochentag-checkbox" value="4">
+                            <span><?= t_html('weekdays.4') ?></span>
+                        </label>
+                        <label class="ma-check">
+                            <input type="checkbox" class="verf-wochentag-checkbox" value="5">
+                            <span><?= t_html('weekdays.5') ?></span>
+                        </label>
+                        <label class="ma-check">
+                            <input type="checkbox" class="verf-wochentag-checkbox" value="6">
+                            <span><?= t_html('weekdays.6') ?></span>
+                        </label>
+                        <label class="ma-check">
+                            <input type="checkbox" class="verf-wochentag-checkbox" value="7">
+                            <span><?= t_html('weekdays.7') ?></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Time window (kind time_window) -->
+                <div id="verf-zeitraum-group" hidden>
+                    <div class="ma-two-col">
+                        <div class="form-group">
+                            <label for="verf-zeit-von"><?= t_html('ui_employees.availability_time_from') ?></label>
+                            <input type="time" id="verf-zeit-von">
+                        </div>
+                        <div class="form-group">
+                            <label for="verf-zeit-bis"><?= t_html('ui_employees.availability_time_to') ?></label>
+                            <input type="time" id="verf-zeit-bis">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Available or not available -->
+                <div class="form-group">
+                    <label for="verf-ist-verfuegbar"><?= t_html('ui_employees.availability_label') ?></label>
+                    <select id="verf-ist-verfuegbar" required>
+                        <option value="0"><?= t_html('ui_employees.availability_not_available') ?></option>
+                        <option value="1"><?= t_html('ui_employees.availability_only_available') ?></option>
+                    </select>
+                </div>
+
+                <!-- Strictness -->
+                <div class="form-group">
+                    <label for="verf-regel-typ"><?= t_html('ui_employees.availability_strictness') ?></label>
+                    <select id="verf-regel-typ" required>
+                        <option value="hard"><?= t_html('ui_employees.availability_hard') ?></option>
+                        <option value="soft"><?= t_html('ui_employees.availability_soft') ?></option>
+                    </select>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="verf-beschreibung"><?= t_html('ui_employees.availability_description') ?></label>
+                    <textarea id="verf-beschreibung" class="rule-textarea" placeholder="<?= t_html('ui_employees.availability_description_placeholder') ?>"></textarea>
+                </div>
+
+                <!-- Validity period -->
+                <div class="period-box">
+                    <h5><?= t_html('ui_employees.availability_period') ?></h5>
+                    <div class="ma-two-col">
+                        <div class="form-group">
+                            <label for="verf-gueltig-von"><?= t_html('ui_employees.availability_valid_from') ?></label>
+                            <input type="date" id="verf-gueltig-von">
+                            <small class="ma-hint"><?= t_html('ui_employees.availability_unlimited') ?></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="verf-gueltig-bis"><?= t_html('ui_employees.availability_valid_to') ?></label>
+                            <input type="date" id="verf-gueltig-bis">
+                            <small class="ma-hint"><?= t_html('ui_employees.availability_unlimited') ?></small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active -->
+                <div class="form-group">
+                    <label class="ma-check">
+                        <input type="checkbox" id="verf-aktiv" checked>
+                        <span><?= t_html('ui_employees.availability_active') ?></span>
+                    </label>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary"><?= t_html('ui_employees.availability_save') ?></button>
+                    <button type="button" class="btn-secondary" id="cancel-verfuegbarkeit-form"><?= t_html('ui_employees.cancel') ?></button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Rule list -->
+        <div id="verfuegbarkeit-list" class="rule-list">
+            <!-- Filled by JS -->
+            <p class="ma-empty is-roomy"><?= t_html('ui_employees.availability_none') ?></p>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+

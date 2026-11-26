@@ -1,0 +1,125 @@
+/* ===================================
+   Communication: message list and dialog
+   =================================== */
+
+.filter-bar.nachrichten-filter {
+    gap: 12px;
+}
+
+.nachricht-pin-spalte {
+    width: 30px;
+}
+
+td.nachrichten-leer {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-secondary);
+}
+
+.nachricht-vorschau {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+td.nachricht-erstellt {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.nachricht-teilnahme-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--primary-color, #3b82f6);
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.nachricht-typ-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.nachricht-typ-announcement { background: #dbeafe; color: #1e40af; }
+.nachricht-typ-day_note { background: #fef3c7; color: #92400e; }
+.nachricht-typ-week_note { background: #d1fae5; color: #065f46; }
+.nachricht-typ-event { background: #ede9fe; color: #5b21b6; }
+
+.kategorie-badge {
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+}
+.kategorie-info { background: #eff6ff; color: #1e40af; }
+.kategorie-appointment { background: #f0fdf4; color: #166534; }
+.kategorie-important { background: #fef3c7; color: #92400e; }
+.kategorie-warning { background: #fef2f2; color: #991b1b; }
+
+.sichtbarkeit-icons {
+    display: flex;
+    gap: 8px;
+}
+.sichtbarkeit-icon {
+    opacity: 0.3;
+    font-size: 16px;
+}
+.sichtbarkeit-icon.active {
+    opacity: 1;
+}
+
+.pinned-indicator {
+    color: #f59e0b;
+    font-size: 14px;
+}
+
+/* Message dialog */
+.nachricht-dialog {
+    max-width: 600px;
+}
+
+.nachricht-zeile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.nachricht-farbe {
+    width: 100%;
+    height: 38px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.nachricht-check,
+.form-group .nachricht-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.form-group input.nachricht-prioritaet {
+    width: 80px;
+}
+
+.nachricht-aktionen {
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+/* Responses to an event (info dialog) */
+.teilnahme-titel {
+    margin: 12px 0 4px;
+}
+
+.teilnahme-liste {
+    margin: 0;
+    padding-left: 20px;
+}

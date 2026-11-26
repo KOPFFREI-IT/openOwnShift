@@ -1,0 +1,698 @@
+/* ========================================
+   Employees, areas, qualifications, rules
+   Tables of the tabs and their dialogs (employee, area, availability,
+   set password, recalculation of absences).
+   Parts shared by several of these dialogs use the prefix ma-.
+   ======================================== */
+
+/* Dialog widths */
+#modal-qualifikation > .modal-content { max-width: 520px; }
+#modal-employee-details > .modal-content { max-width: 600px; }
+#modal-mitarbeiter > .modal-content { max-width: 700px; }
+#modal-bereich > .modal-content { max-width: 800px; }
+#modal-verfuegbarkeiten > .modal-content { max-width: 900px; }
+
+/* A dialog on top of another (the employee dialog has 10100) */
+.modal.modal-stacked { z-index: 10200; }
+
+/* Dialog header: title left, buttons right */
+.ma-dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.ma-dialog-head.is-top { align-items: flex-start; }
+
+.ma-dialog-head h3 { margin: 0; }
+
+.ma-dialog-head .quick-close { margin-left: 4px; }
+
+.btn-icon.ma-dialog-close {
+    font-size: 20px;
+    padding: 8px;
+    color: var(--text-muted);
+}
+
+.ma-intro {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Subheading of a form */
+.ma-section-title {
+    margin: 20px 0 15px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.ma-section-title.is-next { margin-top: 25px; }
+
+.account-missing {
+    color: var(--warning-text);
+    font-weight: normal;
+    font-size: 13px;
+}
+
+/* Hint below a field */
+.ma-hint {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.ma-optional {
+    color: var(--text-muted);
+    font-weight: normal;
+}
+
+/* Checkbox with label on one line */
+.ma-check,
+.form-group label.ma-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+/* Scrollable list with border (checkboxes, assignments) */
+.ma-scroll-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.ma-scroll-list.is-tall { max-height: 400px; }
+
+/* Area checkboxes in the employee dialog (one label per area) */
+.form-group .area-checkboxes > label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* Empty list */
+.ma-empty {
+    color: var(--text-muted);
+    text-align: center;
+    padding: 20px;
+}
+
+.ma-empty.is-roomy { padding: 40px; }
+
+.ma-empty a { color: var(--primary-color); }
+
+/* Bar with search and buttons in a dialog */
+.ma-toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: var(--bg-secondary);
+    border-radius: 6px;
+}
+
+.ma-toolbar.is-bottom { margin: 15px 0 0; }
+
+.ma-toolbar input,
+.ma-toolbar select {
+    padding: 6px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.ma-toolbar input[type="text"] { flex: 1; }
+
+.ma-toolbar .btn-compact {
+    white-space: nowrap;
+    padding: 6px 12px;
+}
+
+.ma-toolbar-count {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+}
+
+.ma-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* ---------- Employees tab ---------- */
+
+.employee-filter-summary {
+    padding: 10px 15px;
+    margin-bottom: 15px;
+}
+
+.lead-tag {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+}
+
+.lead-tag.in-name {
+    border-radius: 4px;
+    margin-left: 8px;
+    font-weight: 600;
+}
+
+.employee-email { color: var(--text-color); }
+.employee-email.is-empty { color: var(--text-muted); }
+
+.login-recent { color: var(--success-text); }
+.login-week { color: var(--warning-text); }
+
+/* Work days as badges, colors per weekday (1 = Monday) */
+.workday-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+}
+
+.workday-badge {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.workday-badge.is-day {
+    padding: 2px 5px;
+    white-space: nowrap;
+}
+
+.workday-badge.is-strict {
+    border: 1px solid currentColor;
+    font-weight: 600;
+}
+
+.workday-badge.tone-1 { background: #dbeafe; color: #1e40af; }
+.workday-badge.tone-2 { background: #ede9fe; color: #5b21b6; }
+.workday-badge.tone-3 { background: #cffafe; color: #0e7490; }
+.workday-badge.tone-4 { background: #d1fae5; color: #047857; }
+.workday-badge.tone-5 { background: #fef3c7; color: #b45309; }
+.workday-badge.tone-6 { background: #fee2e2; color: #b91c1c; }
+.workday-badge.tone-7 { background: #fce7f3; color: #be185d; }
+
+/* ---------- Employee dialog ---------- */
+
+.form-group input.hours-field,
+.form-group select.hours-field {
+    width: 80px;
+}
+
+.form-group input.hours-field.is-error { border-color: var(--danger-color); }
+.form-group input.hours-field.is-warning { border-color: var(--warning-color); }
+
+.hours-preview {
+    margin-left: 12px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.hours-validation {
+    display: block;
+    color: var(--danger-color);
+    font-size: 12px;
+}
+
+.hours-validation.is-warning { color: var(--warning-text); }
+
+.workday-options {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.form-group label.ma-check.workday-option {
+    gap: 6px;
+    font-size: 14px;
+}
+
+.workday-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.ma-check-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.qualification-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.form-group .qualification-row label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 180px;
+    margin: 0;
+}
+
+.form-group .qualification-row input.qualifikation-bis { width: auto; }
+
+.qualification-expired {
+    color: var(--danger-color);
+    font-size: 12px;
+}
+
+.password-requirements {
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.password-requirements-title {
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.password-requirements ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.password-requirements li { color: var(--text-muted); }
+.password-requirements li.is-met { color: var(--success-text); }
+.password-requirements li.is-unmet { color: var(--error-text, #b91c1c); }
+
+.modal-actions.is-split {
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-anonymize {
+    padding: 8px 14px;
+    font-size: 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid var(--danger-color, #ef4444);
+    background: transparent;
+    color: var(--error-text, #b91c1c);
+    white-space: nowrap;
+}
+
+/* Leave allowances in the employee dialog */
+.allowance-box {
+    background: var(--bg-secondary, #f9fafb);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.allowance-list {
+    display: grid;
+    gap: 12px;
+}
+
+.allowance-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.allowance-name {
+    min-width: 80px;
+    font-weight: 500;
+}
+
+.allowance-track {
+    flex: 1;
+    background: var(--bg-tertiary, #e5e7eb);
+    border-radius: 4px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.allowance-fill {
+    height: 100%;
+    background: var(--danger-color, #ef4444);
+    transition: width 0.3s;
+}
+
+.allowance-fill.is-high { background: var(--success-color, #22c55e); }
+.allowance-fill.is-medium { background: var(--warning-color, #f59e0b); }
+
+.allowance-value {
+    min-width: 100px;
+    text-align: right;
+    font-size: 13px;
+}
+
+.allowance-summary {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Recalculation of absences after changed work days */
+.recalc-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.recalc-overlay .modal-content {
+    background: var(--bg-primary, #fff);
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 700px;
+    width: 95%;
+    max-height: 80vh;
+    overflow: auto;
+}
+
+.recalc-overlay .modal-content h3 { margin: 0 0 8px 0; }
+
+.recalc-intro {
+    margin: 0 0 16px 0;
+    color: var(--text-secondary, #6b7280);
+}
+
+.recalc-scroll { overflow-x: auto; }
+
+.recalc-table {
+    width: 100%;
+    font-size: 0.875rem;
+}
+
+.recalc-delta-plus { color: var(--danger-color); }
+.recalc-delta-minus { color: var(--success-text); }
+
+.recalc-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+/* ---------- Areas tab and area dialog ---------- */
+
+.filter-bar .area-count-filter { width: 160px; }
+
+.qualifications-heading { margin-top: 40px; }
+
+.qualifications-intro {
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.qualification-description {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+tr.is-inactive { background: var(--bg-secondary); }
+
+.area-name-link {
+    cursor: pointer;
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.area-name-link:hover { text-decoration: underline; }
+
+.area-count-badge {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.area-count-badge:hover { background: #bfdbfe; }
+
+.area-details-link {
+    margin-left: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.form-group .color-input {
+    width: 100%;
+    height: 40px;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.pool-hint {
+    margin-bottom: 15px;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.pool-hint.is-weekend {
+    background: #fef3c7;
+    border: 1px solid #fbbf24;
+    color: #92400e;
+}
+
+.pool-hint.is-night {
+    background: #dbeafe;
+    border: 1px solid #3b82f6;
+    color: #1e40af;
+}
+
+.pool-count {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* ---------- Rules tab ---------- */
+
+.rule-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.rule-tag.is-weekday { background: #dbeafe; color: #1e40af; }
+.rule-tag.is-time-window { background: #e9d5ff; color: #6b21a8; }
+.rule-tag.is-hard { background: #fee2e2; color: #b91c1c; }
+.rule-tag.is-soft { background: #ffedd5; color: #c2410c; }
+
+.rule-availability {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rule-availability.is-unavailable { color: #dc2626; }
+.rule-availability.is-available { color: var(--success-text, #047857); }
+
+.rule-description {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rule-status-toggle {
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.rule-status-toggle.is-active {
+    background: #d1fae5;
+    color: #047857;
+}
+
+/* ---------- Availability rules of an employee ---------- */
+
+.employee-picker {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+}
+
+.employee-picker label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.employee-picker select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.rule-editor {
+    background: var(--bg-color);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 2px solid var(--primary-color);
+}
+
+.weekday-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.form-group .weekday-grid label.ma-check {
+    padding: 8px;
+    background: var(--bg-color);
+    border-radius: 6px;
+}
+
+.rule-textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    min-height: 60px;
+}
+
+.period-box {
+    background: var(--card-bg, var(--bg-secondary, #fff));
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 15px;
+}
+
+.period-box h5 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+}
+
+.rule-list {
+    display: grid;
+    gap: 12px;
+}
+
+.rule-card {
+    background: var(--card-bg, var(--bg-secondary, #fff));
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.rule-card.is-inactive {
+    opacity: 0.6;
+    border-color: #cbd5e1;
+}
+
+.rule-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.rule-card-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.rule-card-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.rule-badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.rule-badge.is-available { background: #dcfce7; color: #166534; }
+.rule-badge.is-unavailable { background: #fee2e2; color: #991b1b; }
+.rule-badge.is-hard { background: #fef3c7; color: #92400e; }
+.rule-badge.is-soft { background: #dbeafe; color: #1e40af; }
+.rule-badge.is-inactive { background: #f1f5f9; color: #475569; }
+
+.rule-card-description {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.rule-card-validity {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-style: italic;
+}
+
+/* ---------- Set password ---------- */
+
+.form-group .ma-hint.is-indented { margin-left: 28px; }
+
+/* ---------- Qualification, employee details ---------- */
+
+.modal-content h3.qualification-dialog-title { margin-top: 0; }
+
+.employee-details-body {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.employee-details-hours {
+    padding: 12px;
+    background: var(--bg-secondary);
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+.employee-details-heading {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+}

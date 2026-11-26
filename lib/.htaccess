@@ -1,0 +1,2 @@
+# No web access, even without mod_rewrite (in addition to the block in the main directory)
+Require all denied

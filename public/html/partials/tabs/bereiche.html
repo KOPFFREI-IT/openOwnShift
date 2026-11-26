@@ -1,0 +1,80 @@
+<section id="tab-bereiche" class="tab-content">
+    <h2><?= t_html('ui_employees.areas_tab_title') ?></h2>
+    <div class="action-bar">
+        <button id="add-bereich" class="btn-primary"><?= t_html('ui_employees.areas_add') ?></button>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+        <input type="text" id="bereiche-search" aria-label="<?= t_html('ui_employees.areas_search_label') ?>" placeholder="<?= t_html('ui_employees.areas_search_placeholder') ?>" autocomplete="off">
+
+        <select id="filter-bereiche-mitarbeiter" aria-label="<?= t_html('ui_employees.areas_filter_status_label') ?>">
+            <option value="all"><?= t_html('ui_employees.areas_filter_all') ?></option>
+            <option value="none"><?= t_html('ui_employees.areas_filter_empty') ?></option>
+            <option value="some"><?= t_html('ui_employees.areas_filter_some') ?></option>
+        </select>
+
+        <input type="number" id="filter-bereiche-count" aria-label="<?= t_html('ui_employees.areas_filter_min_label') ?>" placeholder="<?= t_html('ui_employees.areas_filter_min_placeholder') ?>" min="0" step="1" class="area-count-filter">
+
+        <select id="filter-bereiche-lead" aria-label="<?= t_html('ui_employees.areas_filter_lead_label') ?>">
+            <option value="all"><?= t_html('ui_employees.areas_filter_lead_all') ?></option>
+            <option value="with-lead"><?= t_html('ui_employees.areas_filter_lead_with') ?></option>
+            <option value="without-lead"><?= t_html('ui_employees.areas_filter_lead_without') ?></option>
+        </select>
+
+        <select id="sort-bereiche" aria-label="<?= t_html('ui_employees.areas_sort_label') ?>">
+            <option value="name-asc"><?= t_html('ui_employees.areas_sort_name_asc') ?></option>
+            <option value="name-desc"><?= t_html('ui_employees.areas_sort_name_desc') ?></option>
+            <option value="count-asc"><?= t_html('ui_employees.areas_sort_count_asc') ?></option>
+            <option value="count-desc"><?= t_html('ui_employees.areas_sort_count_desc') ?></option>
+        </select>
+
+        <button id="reset-bereiche-filter" class="btn-secondary"><?= t_html('ui_employees.areas_filter_reset') ?></button>
+
+        <span class="filter-count" id="bereiche-filter-count"><?= str_replace(['{shown}', '{total}'], '<strong>0</strong>', t_html('ui_employees.areas_filter_count')) ?></span>
+    </div>
+
+    <div class="table-container">
+        <table id="bereiche-table">
+            <thead>
+                <tr>
+                    <th><?= t_html('ui_employees.areas_col_name') ?></th>
+                    <th><?= t_html('ui_employees.areas_col_employees') ?></th>
+                    <th><?= t_html('ui_employees.col_actions') ?></th>
+                </tr>
+            </thead>
+            <tbody id="bereiche-list">
+                <!-- Filled by JS -->
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="qualifications-heading"><?= t_html('ui_employees.qualifications_title') ?></h2>
+    <p class="qualifications-intro">
+        <?= t_html('ui_employees.qualifications_intro') ?>
+    </p>
+    <div class="action-bar">
+        <button id="add-qualifikation" class="btn-primary"><?= t_html('ui_employees.qualification_add') ?></button>
+    </div>
+    <div class="table-container">
+        <table id="qualifikationen-table">
+            <thead>
+                <tr>
+                    <th><?= t_html('ui_employees.qualifications_col_name') ?></th>
+                    <th><?= t_html('ui_employees.qualifications_col_required') ?></th>
+                    <th><?= t_html('ui_employees.qualifications_col_employees') ?></th>
+                    <th><?= t_html('ui_employees.col_actions') ?></th>
+                </tr>
+            </thead>
+            <tbody id="qualifikationen-list"></tbody>
+        </table>
+    </div>
+</section>
+
+
+
+
+
+
+
+

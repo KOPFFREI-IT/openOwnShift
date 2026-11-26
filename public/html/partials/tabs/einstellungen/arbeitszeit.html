@@ -1,0 +1,118 @@
+<!-- Sub-tab: working time -->
+<div id="settings-subtab-arbeitszeit" class="settings-subtab-content" hidden>
+    <div class="settings-page">
+        <h3 class="settings-title"><?= t_html('ui_settings.wt_title') ?></h3>
+        <p class="settings-intro">
+            <?= t_html('ui_settings.wt_intro') ?>
+        </p>
+
+        <form id="form-arbeitszeit-config">
+            <!-- Breaks -->
+            <div class="settings-card u-mb-20">
+                <h4 class="settings-card-title"><?= t_html('ui_settings.wt_breaks_title') ?></h4>
+
+                <label class="settings-check settings-check-lg u-mb-15">
+                    <input type="checkbox" id="arbzeit-pausen-aktiv" checked>
+                    <span><?= t_html('ui_settings.wt_breaks_enabled') ?></span>
+                </label>
+
+                <div id="pausen-details" class="settings-indent settings-two-columns">
+                    <div class="form-group u-mb-0">
+                        <label for="arbzeit-pause-6h"><?= t_html('ui_settings.wt_break_6h') ?></label>
+                        <div class="u-flex u-items-center u-gap-8">
+                            <input type="number" id="arbzeit-pause-6h" class="settings-input-short" value="30" min="0" max="120">
+                            <span><?= t_html('ui_settings.wt_minutes') ?></span>
+                        </div>
+                    </div>
+                    <div class="form-group u-mb-0">
+                        <label for="arbzeit-pause-9h"><?= t_html('ui_settings.wt_break_9h') ?></label>
+                        <div class="u-flex u-items-center u-gap-8">
+                            <input type="number" id="arbzeit-pause-9h" class="settings-input-short" value="45" min="0" max="120">
+                            <span><?= t_html('ui_settings.wt_minutes') ?></span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="settings-note settings-indent u-mt-15">
+                    <?= t_html('ui_settings.wt_breaks_default') ?>
+                </p>
+            </div>
+
+            <!-- Rest period between shifts -->
+            <div class="settings-card u-mb-20">
+                <h4 class="settings-card-title"><?= t_html('ui_settings.wt_rest_title') ?></h4>
+
+                <label class="settings-check settings-check-lg u-mb-15">
+                    <input type="checkbox" id="arbzeit-ruhezeit-aktiv" checked>
+                    <span><?= t_html('ui_settings.wt_rest_enabled') ?></span>
+                </label>
+
+                <div id="ruhezeit-details" class="settings-indent">
+                    <div class="form-group u-mb-0 settings-field-narrow">
+                        <label for="arbzeit-ruhezeit-min"><?= t_html('ui_settings.wt_rest_min') ?></label>
+                        <div class="u-flex u-items-center u-gap-8">
+                            <input type="number" id="arbzeit-ruhezeit-min" class="settings-input-short" value="11" min="8" max="24">
+                            <span><?= t_html('ui_settings.wt_hours') ?></span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="settings-note settings-indent u-mt-15">
+                    <?= t_html('ui_settings.wt_rest_default') ?>
+                </p>
+            </div>
+
+            <!-- Maximum working time -->
+            <div class="settings-card u-mb-20">
+                <h4 class="settings-card-title"><?= t_html('ui_settings.wt_max_title') ?></h4>
+
+                <!-- Daily hours -->
+                <div class="u-mb-20">
+                    <label class="settings-check settings-check-lg u-mb-10">
+                        <input type="checkbox" id="arbzeit-max-tag-aktiv" checked>
+                        <span><?= t_html('ui_settings.wt_max_daily_enabled') ?></span>
+                    </label>
+
+                    <div id="max-tag-details" class="settings-indent">
+                        <div class="form-group u-mb-0 settings-field-narrow">
+                            <label for="arbzeit-max-tag"><?= t_html('ui_settings.wt_max_daily') ?></label>
+                            <div class="u-flex u-items-center u-gap-8">
+                                <input type="number" id="arbzeit-max-tag" class="settings-input-short" value="10" min="6" max="12">
+                                <span><?= t_html('ui_settings.wt_hours') ?></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly hours -->
+                <div>
+                    <label class="settings-check settings-check-lg u-mb-10">
+                        <input type="checkbox" id="arbzeit-max-woche-aktiv" checked>
+                        <span><?= t_html('ui_settings.wt_max_weekly_enabled') ?></span>
+                    </label>
+
+                    <div id="max-woche-details" class="settings-indent">
+                        <div class="form-group u-mb-0 settings-field-narrow">
+                            <label for="arbzeit-max-woche"><?= t_html('ui_settings.wt_max_weekly') ?></label>
+                            <div class="u-flex u-items-center u-gap-8">
+                                <input type="number" id="arbzeit-max-woche" class="settings-input-short" value="48" min="35" max="60">
+                                <span><?= t_html('ui_settings.wt_hours') ?></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="settings-note settings-indent u-mt-15">
+                    <?= t_html('ui_settings.wt_max_default') ?>
+                </p>
+            </div>
+
+            <div class="settings-actions u-mt-20">
+                <button type="submit" class="btn-primary"><?= t_html('ui_settings.wt_save') ?></button>
+                <button type="button" id="btn-arbzeit-reset" class="btn-secondary"><?= t_html('ui_settings.wt_reset') ?></button>
+            </div>
+        </form>
+
+        <div id="arbeitszeit-status" role="status" class="settings-status" hidden></div>
+    </div>
+</div>

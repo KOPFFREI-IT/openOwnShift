@@ -1,0 +1,106 @@
+<!-- Sub-tab: security -->
+<div id="settings-subtab-sicherheit" class="settings-subtab-content" hidden>
+    <div class="settings-page">
+        <h3 class="settings-title"><?= t_html('ui_settings.security_title') ?></h3>
+        <p class="settings-intro">
+            <?= t_html('ui_settings.security_intro') ?>
+        </p>
+
+        <!-- Session timeout -->
+        <div class="settings-card u-mb-20">
+            <h4 class="settings-card-title">
+                <?= t_html('ui_settings.security_session_title') ?>
+            </h4>
+
+            <p class="settings-text">
+                <?= t_html('ui_settings.security_session_intro') ?>
+            </p>
+
+            <div class="u-flex u-items-center u-gap-15 u-wrap">
+                <label for="session-timeout-select" class="security-label"><?= t_html('ui_settings.security_session_lifetime') ?></label>
+                <select id="session-timeout-select" class="security-input security-select-wide">
+                    <option value="3600"><?= t_html('ui_settings.security_1_hour') ?></option>
+                    <option value="7200"><?= t_html('ui_settings.security_2_hours') ?></option>
+                    <option value="14400"><?= t_html('ui_settings.security_4_hours') ?></option>
+                    <option value="28800"><?= t_html('ui_settings.security_8_hours_default') ?></option>
+                    <option value="43200"><?= t_html('ui_settings.security_12_hours') ?></option>
+                    <option value="86400"><?= t_html('ui_settings.security_24_hours') ?></option>
+                </select>
+                <label for="session-leerlauf-select" class="security-label"><?= t_html('ui_settings.security_idle_timeout') ?></label>
+                <select id="session-leerlauf-select" class="security-input">
+                    <option value="0"><?= t_html('ui_settings.security_idle_never') ?></option>
+                    <option value="900"><?= t_html('ui_settings.security_15_minutes') ?></option>
+                    <option value="1800"><?= t_html('ui_settings.security_30_minutes') ?></option>
+                    <option value="3600"><?= t_html('ui_settings.security_1_hour') ?></option>
+                    <option value="7200"><?= t_html('ui_settings.security_2_hours') ?></option>
+                    <option value="14400"><?= t_html('ui_settings.security_4_hours') ?></option>
+                </select>
+                <button id="save-session-timeout-btn" type="button" class="security-save">
+                    <?= t_html('ui_settings.security_save') ?>
+                </button>
+                <span id="session-timeout-status" role="status" class="inline-status"></span>
+            </div>
+
+            <p class="settings-note u-mt-12">
+                <strong><?= t_html('ui_settings.security_recommendation_title') ?></strong> <?= t_html('ui_settings.security_recommendation') ?>
+            </p>
+        </div>
+
+        <!-- Password and login security -->
+        <div class="settings-card u-mb-20">
+            <h4 class="settings-card-title">
+                <?= t_html('ui_settings.security_login_title') ?>
+            </h4>
+            <p class="settings-text">
+                <?= t_html('ui_settings.security_login_intro') ?>
+            </p>
+            <div class="security-grid">
+                <label for="sec-password-min-length" class="security-label"><?= t_html('ui_settings.security_password_min_length') ?></label>
+                <input type="number" id="sec-password-min-length" class="security-input" min="6" max="128" step="1">
+                <label for="sec-max-login-attempts" class="security-label"><?= t_html('ui_settings.security_max_login_attempts') ?></label>
+                <input type="number" id="sec-max-login-attempts" class="security-input" min="1" max="100" step="1">
+                <label for="sec-lockout-minutes" class="security-label"><?= t_html('ui_settings.security_lockout_minutes') ?></label>
+                <input type="number" id="sec-lockout-minutes" class="security-input" min="1" max="1440" step="1">
+            </div>
+            <div class="u-mt-15 u-flex u-items-center u-gap-12">
+                <button id="save-login-security-btn" type="button" class="security-save">
+                    <?= t_html('ui_settings.security_save') ?>
+                </button>
+                <span id="login-security-status" role="status" class="inline-status"></span>
+            </div>
+        </div>
+
+        <!-- 2FA overview -->
+        <div class="settings-card u-mb-20">
+            <h4 class="settings-card-title">
+                <?= t_html('ui_settings.security_2fa_title') ?>
+            </h4>
+
+            <p class="settings-text">
+                <?= t_html('ui_settings.security_2fa_intro') ?>
+            </p>
+
+            <div id="2fa-users-container">
+                <div class="loading u-p-20 u-text-center">
+                    <div class="spinner"></div>
+                    <p><?= t_html('ui_settings.security_loading_users') ?></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2FA info -->
+        <div class="settings-card">
+            <h4 class="settings-card-title">
+                <?= t_html('ui_settings.security_2fa_notes_title') ?>
+            </h4>
+
+            <ul class="settings-list">
+                <li><?= t_html('ui_settings.security_2fa_note_profile') ?></li>
+                <li><?= t_html('ui_settings.security_2fa_note_code') ?></li>
+                <li><?= t_html('ui_settings.security_2fa_note_app') ?></li>
+                <li><?= t_html('ui_settings.security_2fa_note_backup') ?></li>
+                <li><?= t_html('ui_settings.security_2fa_note_reset') ?></li>
+            </ul>
+        </div>
+    </div>
+</div>

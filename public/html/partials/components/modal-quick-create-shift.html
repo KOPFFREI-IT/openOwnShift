@@ -1,0 +1,213 @@
+<div id="modal-quick-create-shift" class="modal">
+    <div class="modal-content">
+        <button class="modal-close" id="close-quick-create" aria-label="<?= t_html('ui_app.close') ?>">&times;</button>
+        <h3><?= t_html('ui_planning.qc_title') ?></h3>
+        <form id="form-quick-create-shift">
+            <div class="form-group">
+                <label for="quick-bereich"><?= t_html('ui_planning.qc_area') ?></label>
+                <select id="quick-bereich" required>
+                    <option value=""><?= t_html('ui_planning.please_choose') ?></option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="quick-name"><?= t_html('ui_planning.qc_name') ?></label>
+                <input type="text" id="quick-name" required placeholder="<?= t_html('ui_planning.qc_name_placeholder') ?>">
+            </div>
+
+            <div class="quick-zwei-spalten">
+                <div class="form-group">
+                    <label for="quick-von"><?= t_html('ui_planning.qc_from') ?></label>
+                    <input type="time" id="quick-von" required>
+                </div>
+                <div class="form-group">
+                    <label for="quick-bis"><?= t_html('ui_planning.qc_to') ?></label>
+                    <input type="time" id="quick-bis" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="quick-soll"><?= t_html('ui_planning.qc_needed') ?></label>
+                <input type="number" id="quick-soll" min="0" value="1" required>
+            </div>
+
+            <div class="form-group">
+                <label class="planung-checkbox-label">
+                    <input type="checkbox" id="quick-needs-lead">
+                    <span id="label-quick-braucht-role"><?= t_html('ui_planning.needs_lead') ?></span>
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label for="quick-qualifikation"><?= t_html('ui_planning.qc_qualification') ?></label>
+                <select id="quick-qualifikation"></select>
+            </div>
+
+            <div class="form-group planung-abschnitt">
+                <label class="pausen-titel">
+                    <?= t_html('ui_planning.breaks_optional') ?>
+                    <span class="pausen-titel-hinweis"><?= t_html('ui_planning.breaks_optional_hint') ?></span>
+                </label>
+
+                <div id="quick-pausen-liste" class="pausen-liste">
+                </div>
+
+                <button type="button" id="btn-quick-pause-add" class="btn-secondary btn-small pause-hinzufuegen">
+                    <?= t_html('ui_planning.break_add') ?>
+                </button>
+
+                <div id="quick-pausen-summary" class="pausen-summe" hidden>
+                    <div class="pausen-summe-zeile">
+                        <span><?= t_html('ui_planning.gross_time') ?> <strong id="quick-brutto-zeit"><?= t_html('ui_planning.hours_value', ['hours' => 0]) ?></strong></span>
+                        <span><?= t_html('ui_planning.breaks_label') ?> <strong id="quick-pausen-summe"><?= t_html('ui_planning.minutes_value', ['minutes' => 0]) ?></strong></span>
+                        <span><?= t_html('ui_planning.net_time') ?> <strong id="quick-netto-zeit"><?= t_html('ui_planning.hours_value', ['hours' => 0]) ?></strong></span>
+                    </div>
+                </div>
+
+                <div id="quick-arbzg-hinweis" class="arbzg-hinweis" hidden>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="quick-wochentage-titel"><?= t_html('ui_planning.qc_weekdays') ?></label>
+                <div id="quick-wochentage-container">
+                </div>
+                <div class="u-flex u-gap-6">
+                    <button type="button" id="quick-wochentag-werktage" class="btn-secondary btn-small quick-knopf-klein"><?= t_html('ui_planning.qc_weekdays_workdays') ?></button>
+                    <button type="button" id="quick-wochentag-alle" class="btn-secondary btn-small quick-knopf-klein"><?= t_html('ui_planning.qc_weekdays_all') ?></button>
+                    <button type="button" id="quick-wochentag-keine" class="btn-secondary btn-small quick-knopf-klein"><?= t_html('ui_planning.qc_weekdays_none') ?></button>
+                </div>
+            </div>
+
+            <div class="form-group planung-abschnitt">
+                <label class="planung-checkbox-label">
+                    <input type="checkbox" id="quick-wiederkehrend">
+                    <span class="u-bold"><?= t_html('ui_planning.qc_recurring') ?></span>
+                </label>
+            </div>
+
+            <div id="quick-wiederkehrend-section" hidden>
+
+                <div class="form-group">
+                    <label class="quick-abschnitt-titel"><?= t_html('ui_planning.qc_pattern') ?></label>
+                    <div class="quick-optionen">
+                        <label class="planung-checkbox-label">
+                            <input type="radio" name="quick-wiederholung-typ" value="weekly" checked>
+                            <span><?= t_html('ui_planning.qc_weekly') ?></span>
+                        </label>
+                        <label class="planung-checkbox-label">
+                            <input type="radio" name="quick-wiederholung-typ" value="every_x_weeks">
+                            <span><?= t_html('ui_planning.qc_every') ?></span>
+                            <select id="quick-intervall">
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                            <span><?= t_html('ui_planning.qc_weeks') ?></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="quick-abschnitt-titel quick-abschnitt-titel-weit"><?= t_html('ui_planning.qc_period') ?></label>
+
+                    <div class="quick-zeitraum">
+                        <div>
+                            <label for="quick-von-kw" class="quick-feld-klein"><?= t_html('ui_planning.qc_period_from') ?></label>
+                            <div class="u-flex u-gap-8">
+                                <input type="number" id="quick-von-kw" min="1" max="53" class="quick-kw" placeholder="<?= t_html('ui_planning.qc_week_placeholder') ?>">
+                                <input type="number" id="quick-von-jahr" min="2024" class="quick-jahr" placeholder="<?= t_html('ui_planning.qc_year_placeholder') ?>">
+                            </div>
+                        </div>
+                        <div class="quick-zeitraum-pfeil">→</div>
+                        <div>
+                            <label for="quick-bis-kw" class="quick-feld-klein"><?= t_html('ui_planning.qc_period_to') ?></label>
+                            <div class="u-flex u-gap-8">
+                                <input type="number" id="quick-bis-kw" min="1" max="53" class="quick-kw" placeholder="<?= t_html('ui_planning.qc_week_placeholder') ?>">
+                                <input type="number" id="quick-bis-jahr" min="2024" class="quick-jahr" placeholder="<?= t_html('ui_planning.qc_year_placeholder') ?>">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="u-flex u-gap-8 u-wrap">
+                        <button type="button" class="btn-secondary quick-zeitraum-knopf" data-zeitraum="rest-jahr">
+                            <?= t_html('ui_planning.qc_rest_of_year') ?>
+                        </button>
+                        <button type="button" class="btn-secondary quick-zeitraum-knopf" data-zeitraum="naechstes-jahr">
+                            <?= t_html('ui_planning.qc_next_year') ?>
+                        </button>
+                        <button type="button" class="btn-secondary quick-zeitraum-knopf" data-zeitraum="naechste-12">
+                            <?= t_html('ui_planning.qc_next_12_weeks') ?>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="planung-checkbox-label quick-option-erste">
+                        <input type="checkbox" id="quick-skip-existing" checked>
+                        <span><?= t_html('ui_planning.qc_skip_existing') ?></span>
+                    </label>
+                    <label class="planung-checkbox-label">
+                        <input type="checkbox" id="quick-feiertage-ausschliessen" checked>
+                        <span><?= t_html('ui_planning.qc_exclude_holidays') ?></span>
+                    </label>
+                </div>
+
+                <div id="quick-wiederkehrend-vorschau">
+                    <strong><?= t_html('ui_planning.qc_preview') ?></strong>
+                    <span id="quick-vorschau-text"><?= t_html('ui_planning.qc_preview_none') ?></span>
+                </div>
+            </div>
+
+            <!-- Employee and lead assignments (hidden for recurring shifts) -->
+            <div id="quick-passende-mitarbeiter-section" class="form-group">
+                <h4 class="quick-zuweisung-titel"><?= t_html('ui_planning.qc_assign_optional') ?></h4>
+
+                <!-- Lead (only when the shift needs one) -->
+                <div id="quick-leads-section" class="u-mb-20" hidden>
+                    <div class="u-mb-10">
+                        <div class="quick-liste-kopf">
+                            <label class="quick-liste-titel"><?= t_html('ui_planning.shift_lead') ?></label>
+                            <label class="quick-alle-zeigen">
+                                <input type="checkbox" id="quick-leads-show-all" checked>
+                                <span><?= t_html('ui_planning.qc_show_all_leads') ?></span>
+                            </label>
+                        </div>
+                        <div id="quick-leads-filter-info" class="quick-filter-info" hidden>
+                            <?= t_html('ui_planning.qc_leads_filtered') ?>
+                        </div>
+                        <div class="lead-auswahl">
+                            <select id="quick-lead-dropdown">
+                                <option value=""><?= t_html('ui_planning.qc_no_lead_option') ?></option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="quick-liste-kopf">
+                        <label class="quick-liste-titel"><?= t_html('ui_planning.qc_team') ?></label>
+                        <label class="quick-alle-zeigen">
+                            <input type="checkbox" id="quick-mitarbeiter-show-all">
+                            <span><?= t_html('ui_planning.qc_show_all_employees') ?></span>
+                        </label>
+                    </div>
+                    <div id="quick-mitarbeiter-filter-info" class="quick-filter-info" hidden>
+                        <?= t_html('ui_planning.qc_employees_filtered') ?>
+                    </div>
+                    <div id="quick-zugewiesene-mitarbeiter" hidden>
+                        <div class="quick-vorgemerkt-titel"><?= t_html('ui_planning.qc_assigned_employees') ?> <span id="quick-zugewiesene-count"></span>:</div>
+                        <div id="quick-zugewiesene-mitarbeiter-liste" class="u-flex u-wrap u-gap-6"></div>
+                    </div>
+                    <div id="quick-passende-mitarbeiter-liste"></div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="cancel-quick-create"><?= t_html('ui_planning.cancel') ?></button>
+                <button type="submit" class="btn-primary"><?= t_html('ui_planning.create_shifts') ?></button>
+            </div>
+        </form>
+    </div>
+</div>
+

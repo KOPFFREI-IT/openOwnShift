@@ -1,0 +1,2 @@
+# Block all access to tools directory
+Require all denied

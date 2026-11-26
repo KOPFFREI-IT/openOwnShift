@@ -1,0 +1,96 @@
+<div id="modal-mitarbeiter-auswahl" class="modal">
+    <div class="modal-content">
+        <div class="planung-dialog-kopf u-mb-20">
+            <h3 id="modal-ma-title"><?= t_html('ui_planning.ma_title') ?></h3>
+            <button type="button" id="close-ma-modal" class="planung-dialog-schliessen" data-dialog-close aria-label="<?= t_html('ui_app.close') ?>">×</button>
+        </div>
+
+        <!-- Shift details, editable for week shifts only -->
+        <div id="schicht-details-edit" class="ma-kasten" hidden>
+            <h4 class="u-mb-15"><?= t_html('ui_planning.ma_details') ?></h4>
+            <div class="ma-details-raster">
+                <div>
+                    <label for="edit-schicht-name" class="ma-feld-label"><?= t_html('ui_planning.ma_name') ?></label>
+                    <input type="text" id="edit-schicht-name" class="ma-feld">
+                </div>
+                <div class="ma-zwei-spalten">
+                    <div>
+                        <label for="edit-schicht-von" class="ma-feld-label"><?= t_html('ui_planning.ma_from') ?></label>
+                        <input type="time" id="edit-schicht-von" class="ma-feld">
+                    </div>
+                    <div>
+                        <label for="edit-schicht-bis" class="ma-feld-label"><?= t_html('ui_planning.ma_to') ?></label>
+                        <input type="time" id="edit-schicht-bis" class="ma-feld">
+                    </div>
+                </div>
+                <div>
+                    <label for="edit-schicht-soll" class="ma-feld-label"><?= t_html('ui_planning.ma_target') ?></label>
+                    <input type="number" id="edit-schicht-soll" min="0" max="10" class="ma-feld">
+                </div>
+                <div>
+                    <label class="planung-checkbox-label">
+                        <input type="checkbox" id="edit-shift-needs-lead">
+                        <span id="label-edit-braucht-role"><?= t_html('ui_planning.needs_lead') ?></span>
+                    </label>
+                </div>
+                <div class="form-group planung-feld">
+                    <label for="edit-schicht-qualifikation" class="ma-feld-label"><?= t_html('ui_planning.ma_qualification') ?></label>
+                    <select id="edit-schicht-qualifikation" class="ma-feld"></select>
+                </div>
+
+                <div class="planung-abschnitt">
+                    <label class="pausen-titel">
+                        <?= t_html('ui_planning.breaks_optional') ?>
+                        <span class="pausen-titel-hinweis"><?= t_html('ui_planning.breaks_optional_hint') ?></span>
+                    </label>
+
+                    <div id="edit-schicht-pausen-liste" class="pausen-liste">
+                    </div>
+
+                    <button type="button" id="btn-edit-schicht-pause-add" class="btn-secondary btn-small pause-hinzufuegen">
+                        <?= t_html('ui_planning.break_add') ?>
+                    </button>
+
+                    <div id="edit-schicht-pausen-summary" class="pausen-summe" hidden>
+                        <div class="pausen-summe-zeile">
+                            <span><?= t_html('ui_planning.gross_time') ?> <strong id="edit-schicht-brutto-zeit"><?= t_html('ui_planning.hours_value', ['hours' => 0]) ?></strong></span>
+                            <span><?= t_html('ui_planning.breaks_label') ?> <strong id="edit-schicht-pausen-summe"><?= t_html('ui_planning.minutes_value', ['minutes' => 0]) ?></strong></span>
+                            <span><?= t_html('ui_planning.net_time') ?> <strong id="edit-schicht-netto-zeit"><?= t_html('ui_planning.hours_value', ['hours' => 0]) ?></strong></span>
+                        </div>
+                    </div>
+
+                    <div id="edit-schicht-arbzg-hinweis" class="arbzg-hinweis" hidden>
+                    </div>
+                </div>
+
+                <button type="button" id="save-schicht-details" class="btn-primary u-w-full u-mt-16"><?= t_html('ui_planning.ma_save_details') ?></button>
+            </div>
+        </div>
+
+        <!-- Shift information (read-only) -->
+        <div id="schicht-info" class="ma-kasten">
+        </div>
+
+        <div id="lead-selection" class="u-mb-20" hidden>
+            <!-- Lead selection, shown when the shift needs a lead -->
+        </div>
+
+        <h4 class="u-mb-15"><?= t_html('ui_planning.ma_assign') ?></h4>
+        <div id="mitarbeiter-liste">
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="prev-schicht-btn"><?= t_html('ui_planning.ma_prev') ?></button>
+            <button type="button" class="btn-secondary" id="cancel-ma-auswahl"><?= t_html('ui_planning.close') ?></button>
+            <button type="button" class="btn-secondary" id="next-schicht-btn"><?= t_html('ui_planning.ma_next') ?></button>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+

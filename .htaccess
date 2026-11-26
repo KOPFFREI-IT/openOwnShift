@@ -1,0 +1,56 @@
+# ===================================
+# OwnShift - Root Protection
+# ===================================
+# Protects all private directories
+# Only public/ is reachable from the web
+
+# ===================================
+# Rewrite all requests into public/
+# ===================================
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block private directories directly (before the redirect, otherwise the rule would never apply);
+    # uploads/ is missing on purpose: logos live in public/uploads and are requested that way
+    RewriteRule ^(api|data|logs|exports|migrations|tools|lib|docs)/ - [F,L]
+
+    # If the request does not already point at public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    # then redirect it into public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# ===================================
+# Disable directory listings
+# ===================================
+Options -Indexes
+
+# ===================================
+# Sensitive Files Protection
+# ===================================
+# Database files (including WAL/SHM/journal files and backup copies)
+# Important: dienstplan.db-wal / -shm contain the latest writes in plain text.
+# The anchored pattern "\.db$" would not match them, hence the optional suffixes.
+<FilesMatch "\.(db|sqlite|sqlite3)(-wal|-shm|-journal)?$">
+    Require all denied
+</FilesMatch>
+
+# Backup files with timestamped names (e.g. dienstplan.db.backup-2025-11-29_07-35-28)
+<FilesMatch "\.(db|sqlite|sqlite3)\.(backup|bak)">
+    Require all denied
+</FilesMatch>
+
+# Keys and configuration files
+<FilesMatch "\.(key|pem|env|log|bak|sql)$">
+    Require all denied
+</FilesMatch>
+
+# PHP error logs that some hosts put next to the script
+<FilesMatch "error_?log$">
+    Require all denied
+</FilesMatch>
+
+# Hidden files (e.g. .2fa-key, .smtp-key)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

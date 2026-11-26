@@ -1,0 +1,114 @@
+<!-- Sub-tab: branding -->
+<div id="settings-subtab-branding" class="settings-subtab-content" hidden>
+    <div class="settings-page">
+        <h3 class="settings-title"><?= t_html('ui_settings.branding_title') ?></h3>
+        <p class="settings-intro">
+            <?= t_html('ui_settings.branding_intro') ?>
+        </p>
+
+        <form id="form-branding-config">
+            <!-- App name and primary colour -->
+            <div class="settings-card u-mb-20">
+                <h4 class="settings-card-title"><?= t_html('ui_settings.branding_basics_title') ?></h4>
+
+                <div class="u-grid u-gap-15">
+                    <div class="form-group u-mb-0">
+                        <label for="branding-app-name"><?= t_html('ui_settings.branding_app_name') ?></label>
+                        <input type="text" id="branding-app-name" placeholder="OwnShift" maxlength="50">
+                        <small class="settings-hint"><?= t_html('ui_settings.branding_app_name_hint') ?></small>
+                    </div>
+
+                    <div class="form-group u-mb-0">
+                        <label for="branding-primary-color"><?= t_html('ui_settings.branding_primary_color') ?></label>
+                        <div class="u-flex u-items-center u-gap-10">
+                            <input type="color" id="branding-primary-color" class="branding-color-picker" value="#3b82f6">
+                            <input type="text" id="branding-primary-color-hex" aria-label="<?= t_html('ui_settings.branding_primary_color_hex_label') ?>" class="branding-color-hex" value="#3b82f6" maxlength="7" pattern="^#[0-9A-Fa-f]{6}$">
+                            <button type="button" id="branding-reset-color" class="btn-secondary btn-small"><?= t_html('ui_settings.branding_reset_color') ?></button>
+                        </div>
+                        <small class="settings-hint"><?= t_html('ui_settings.branding_primary_color_hint') ?></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="branding-quelltext-url"><?= t_html('ui_settings.branding_source_url') ?></label>
+                        <input type="url" id="branding-quelltext-url" maxlength="500" placeholder="https://…">
+                        <small class="feld-hinweis"><?= t_html('ui_settings.branding_source_url_hint') ?></small>
+                    </div>
+
+                    <div class="form-group u-mb-0">
+                        <label class="settings-check">
+                            <input type="checkbox" id="branding-einfache-ansicht">
+                            <?= t_html('ui_settings.branding_simple_mode') ?>
+                        </label>
+                        <small class="settings-hint"><?= t_html('ui_settings.branding_simple_mode_hint') ?></small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logo upload -->
+            <div class="settings-card u-mb-20">
+                <h4 class="settings-card-title"><?= t_html('ui_settings.branding_logo_title') ?></h4>
+
+                <div class="u-flex u-gap-20 branding-logo-row">
+                    <!-- Logo preview -->
+                    <div id="logo-preview-container" class="branding-logo-box">
+                        <img id="logo-preview" src="" alt="<?= t_html('ui_settings.branding_logo_preview') ?>" hidden>
+                        <span id="logo-placeholder" class="branding-logo-placeholder"><?= t_html('ui_settings.branding_no_logo') ?></span>
+                    </div>
+
+                    <!-- Upload controls -->
+                    <div class="u-grow">
+                        <div class="form-group u-mb-10">
+                            <input type="file" id="logo-upload" accept="image/png,image/jpeg,image/jpg,image/svg+xml,image/webp" hidden>
+                            <button type="button" id="logo-upload-btn" class="btn-primary"><?= t_html('ui_settings.branding_logo_upload') ?></button>
+                            <button type="button" id="logo-remove-btn" class="btn-secondary" hidden><?= t_html('ui_settings.branding_logo_remove') ?></button>
+                        </div>
+                        <small class="settings-hint u-block">
+                            <?= t_html('ui_settings.branding_logo_formats') ?><br>
+                            <?= t_html('ui_settings.branding_logo_max_size') ?><br>
+                            <?= t_html('ui_settings.branding_logo_recommended_size') ?>
+                        </small>
+                    </div>
+                </div>
+
+                <div id="logo-upload-status" role="status" class="settings-status settings-status-compact u-mt-15" hidden></div>
+
+                <!-- Favicon -->
+                <div class="branding-favicon">
+                    <div class="u-flex u-items-center u-gap-15">
+                        <div>
+                            <strong class="u-text-13"><?= t_html('ui_settings.branding_favicon') ?></strong>
+                            <p class="settings-note u-mt-4">
+                                <?= t_html('ui_settings.branding_favicon_hint') ?>
+                            </p>
+                        </div>
+                        <button type="button" id="favicon-regenerate-btn" class="btn-secondary btn-small u-nowrap">
+                            <?= t_html('ui_settings.branding_favicon_regenerate') ?>
+                        </button>
+                    </div>
+                    <div id="favicon-status" role="status" class="favicon-status" hidden></div>
+                </div>
+            </div>
+
+            <!-- Live preview -->
+            <div class="settings-card u-mb-20">
+                <h4 class="settings-card-title"><?= t_html('ui_settings.branding_preview_title') ?></h4>
+
+                <div id="branding-preview" class="branding-preview">
+                    <div class="u-flex u-items-center u-gap-12 u-mb-15">
+                        <div id="preview-logo" class="branding-preview-logo">
+                            <!-- Logo is set by JS -->
+                        </div>
+                        <span id="preview-app-name" class="branding-preview-name">OwnShift</span>
+                    </div>
+                    <button type="button" id="preview-button" class="btn-primary branding-preview-button"><?= t_html('ui_settings.branding_preview_button') ?></button>
+                </div>
+            </div>
+
+            <div class="settings-actions">
+                <button type="submit" class="btn-primary"><?= t_html('ui_settings.branding_save') ?></button>
+            </div>
+        </form>
+
+        <div id="branding-status" role="status" class="settings-status" hidden></div>
+    </div>
+</div>

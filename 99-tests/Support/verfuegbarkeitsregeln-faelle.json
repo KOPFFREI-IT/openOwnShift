@@ -1,0 +1,74 @@
+[
+  {
+    "name": "nicht Montag 00-06",
+    "regel": { "kind": "time_window", "weekdays": "1", "start_time": "00:00", "end_time": "06:00" },
+    "faelle": [
+      ["2026-10-26", "22:00", "02:00", 0, "Montag 22-02 endet Dienstag früh"],
+      ["2026-10-25", "22:00", "06:00", 1, "Sonntag 22-06 reicht in den Montagmorgen"],
+      ["2026-10-25", "14:00", "22:00", 0, "Sonntag tagsüber"]
+    ]
+  },
+  {
+    "name": "nicht Montag 22-02",
+    "regel": { "kind": "time_window", "weekdays": "1", "start_time": "22:00", "end_time": "02:00" },
+    "faelle": [
+      ["2026-10-27", "01:00", "03:00", 1, "Dienstag 01:00 liegt im Montagsfenster"],
+      ["2026-10-26", "01:00", "03:00", 0, "Montag 01:00 liegt davor"],
+      ["2026-10-26", "08:00", "16:00", 0, "Montag tagsüber"],
+      ["2026-10-26", "20:00", "22:00", 0, "Grenze berührt sich nur"]
+    ]
+  },
+  {
+    "name": "nur Montag 18-02",
+    "regel": { "kind": "time_window", "weekdays": "1", "start_time": "18:00", "end_time": "02:00", "only_available": 1 },
+    "faelle": [
+      ["2026-10-26", "22:00", "01:00", 0, "Montag 22-01 liegt im Fenster"],
+      ["2026-10-26", "18:00", "02:00", 0, "genau das Fenster"],
+      ["2026-10-26", "01:00", "02:00", 1, "Montag 01:00 liegt nicht im Fenster"],
+      ["2026-10-25", "23:00", "01:00", 1, "Sonntagsschicht reicht in den Montag"],
+      ["2026-10-27", "08:00", "16:00", 0, "Dienstag ist kein Regeltag"]
+    ]
+  },
+  {
+    "name": "nur Samstag 06-12",
+    "regel": { "kind": "time_window", "weekdays": "6", "start_time": "06:00", "end_time": "12:00", "only_available": 1 },
+    "faelle": [
+      ["2026-10-30", "22:00", "06:00", 1, "Freitag 22-06 arbeitet Samstag 00-06"],
+      ["2026-10-30", "14:00", "22:00", 0, "Freitag tagsüber"],
+      ["2026-10-10", "08:00", "16:00", 1, "Samstag bis 16 Uhr"],
+      ["2026-10-10", "07:00", "11:00", 0, "Samstag im Fenster"]
+    ]
+  },
+  {
+    "name": "nicht Sonntag ganztägig als Zeitfenster",
+    "regel": { "kind": "time_window", "weekdays": "7", "start_time": "00:00", "end_time": "00:00" },
+    "faelle": [
+      ["2026-10-24", "22:00", "06:00", 1, "Samstagnacht reicht in den Sonntag"],
+      ["2026-10-24", "14:00", "22:00", 0, "Samstag tagsüber"]
+    ]
+  },
+  {
+    "name": "nicht Samstag 18-23",
+    "regel": { "kind": "time_window", "weekdays": "6", "start_time": "18:00", "end_time": "23:00" },
+    "faelle": [
+      ["2026-10-10", "16:00", "20:00", 1, "überschneidet den Abend"],
+      ["2026-10-10", "08:00", "16:00", 0, "Samstag tagsüber"]
+    ]
+  },
+  {
+    "name": "nicht Samstag (ganzer Tag, Beginn der Schicht zählt)",
+    "regel": { "kind": "weekday", "weekdays": "6" },
+    "faelle": [
+      ["2026-10-10", "08:00", "16:00", 1, 6],
+      ["2026-10-09", "08:00", "16:00", 0, 5],
+      ["2026-10-09", "22:00", "06:00", 0, "Freitagsschicht bis Samstag früh"]
+    ]
+  },
+  {
+    "name": "abgelaufene Regel",
+    "regel": { "kind": "weekday", "weekdays": "6", "valid_until": "2026-10-01" },
+    "faelle": [
+      ["2026-10-10", "08:00", "16:00", 0, "gilt nicht mehr"]
+    ]
+  }
+]

@@ -1,0 +1,139 @@
+<div id="modal-bereich" class="modal">
+    <div class="modal-content">
+        <div class="ma-dialog-head">
+            <h3 id="modal-bereich-title"><?= t_html('ui_areas.dialog_add') ?></h3>
+            <button type="button" id="close-bereich-modal" class="btn-icon ma-dialog-close" title="<?= t_html('ui_areas.close') ?>">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="modal-tabs">
+            <button type="button" class="modal-tab active" data-bereich-tab="grunddaten">
+                <?= t_html('ui_areas.tab_basics') ?>
+            </button>
+            <button type="button" class="modal-tab" data-bereich-tab="mitarbeiter">
+                <span><?= t_html('ui_areas.tab_employees') ?></span>
+                <span id="bereich-mitarbeiter-count" class="tab-badge" hidden></span>
+            </button>
+            <button type="button" class="modal-tab" data-bereich-tab="wochenend-pool">
+                <span><?= t_html('ui_areas.tab_weekend_pool') ?></span>
+                <span id="bereich-we-pool-count" class="tab-badge" hidden></span>
+            </button>
+            <button type="button" class="modal-tab" data-bereich-tab="nacht-pool">
+                <span><?= t_html('ui_areas.tab_night_pool') ?></span>
+                <span id="bereich-nacht-pool-count" class="tab-badge" hidden></span>
+            </button>
+        </div>
+
+        <form id="form-bereich">
+            <!-- Tab: basic data -->
+            <div id="bereich-tab-grunddaten" class="bereich-tab-content active">
+                <div class="form-group">
+                    <label for="input-bereichname"><?= t_html('ui_areas.name_label') ?></label>
+                    <input type="text" id="input-bereichname" placeholder="<?= t_html('ui_areas.name_placeholder') ?>" required>
+                </div>
+                <div class="form-group">
+                    <label for="input-bereich-farbe"><?= t_html('ui_areas.color_label') ?></label>
+                    <input type="color" id="input-bereich-farbe" value="#3b82f6" class="color-input">
+                </div>
+            </div>
+
+            <!-- Tab: employees -->
+            <div id="bereich-tab-mitarbeiter" class="bereich-tab-content">
+                <!-- Filter Section -->
+                <div class="ma-toolbar">
+                    <input type="text" id="bereich-mitarbeiter-search" placeholder="<?= t_html('ui_areas.search_placeholder') ?>">
+
+                    <select id="bereich-mitarbeiter-filter">
+                        <option value="all"><?= t_html('ui_areas.filter_all') ?></option>
+                        <option value="assigned"><?= t_html('ui_areas.filter_assigned') ?></option>
+                        <option value="unassigned"><?= t_html('ui_areas.filter_unassigned') ?></option>
+                    </select>
+
+                    <button type="button" id="select-all-mitarbeiter" class="btn-secondary btn-compact">
+                        <?= t_html('ui_areas.select_all') ?>
+                    </button>
+                </div>
+
+                <!-- Employee list with checkboxes -->
+                <div id="bereich-mitarbeiter-list" class="ma-scroll-list is-tall">
+                    <!-- Filled by JS -->
+                    <p class="u-muted u-text-center"><?= t_html('ui_areas.loading') ?></p>
+                </div>
+
+                <!-- Bulk Actions -->
+                <div class="ma-toolbar is-bottom">
+                    <button type="button" id="bulk-assign-lead" class="btn-secondary">
+                        <?= t_html('ui_areas.bulk_assign_lead') ?>
+                    </button>
+                    <button type="button" id="bulk-assign-vollzeit" class="btn-secondary">
+                        <?= t_html('ui_areas.bulk_assign_fulltime') ?>
+                    </button>
+                    <span class="ma-toolbar-count" id="bereich-assignment-count">
+                        <?= t_html('ui_employees.areas_selected_count', ['count' => 0, 'total' => 0]) ?>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Tab: weekend pool -->
+            <div id="bereich-tab-wochenend-pool" class="bereich-tab-content">
+                <div class="pool-hint is-weekend">
+                    <strong><?= t_html('ui_areas.weekend_pool_title') ?></strong> <?= t_html('ui_areas.weekend_pool_hint') ?>
+                </div>
+
+                <!-- Filter Section -->
+                <div class="ma-toolbar">
+                    <input type="text" id="we-pool-search" placeholder="<?= t_html('ui_areas.search_placeholder') ?>">
+
+                    <button type="button" id="we-pool-select-all" class="btn-secondary btn-compact">
+                        <?= t_html('ui_areas.select_all') ?>
+                    </button>
+                </div>
+
+                <!-- Pool Member List -->
+                <div id="we-pool-list" class="ma-scroll-list is-tall">
+                    <p class="u-muted u-text-center"><?= t_html('ui_areas.loading') ?></p>
+                </div>
+
+                <div class="pool-count" id="we-pool-count">
+                    <?= t_html('ui_employees.areas_pool_we_count', ['count' => 0]) ?>
+                </div>
+            </div>
+
+            <!-- Tab: night pool -->
+            <div id="bereich-tab-nacht-pool" class="bereich-tab-content">
+                <div class="pool-hint is-night">
+                    <strong><?= t_html('ui_areas.night_pool_title') ?></strong> <?= t_html('ui_areas.night_pool_hint') ?>
+                </div>
+
+                <!-- Filter Section -->
+                <div class="ma-toolbar">
+                    <input type="text" id="nacht-pool-search" placeholder="<?= t_html('ui_areas.search_placeholder') ?>">
+
+                    <button type="button" id="nacht-pool-select-all" class="btn-secondary btn-compact">
+                        <?= t_html('ui_areas.select_all') ?>
+                    </button>
+                </div>
+
+                <!-- Pool Member List -->
+                <div id="nacht-pool-list" class="ma-scroll-list is-tall">
+                    <p class="u-muted u-text-center"><?= t_html('ui_areas.loading') ?></p>
+                </div>
+
+                <div class="pool-count" id="nacht-pool-count">
+                    <?= t_html('ui_employees.areas_pool_night_count', ['count' => 0]) ?>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="submit" class="btn-primary"><?= t_html('ui_areas.save') ?></button>
+                <button type="button" class="btn-secondary" id="cancel-bereich"><?= t_html('ui_areas.cancel') ?></button>
+            </div>
+        </form>
+    </div>
+</div>
+

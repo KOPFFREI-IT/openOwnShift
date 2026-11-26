@@ -1,0 +1,175 @@
+<section id="tab-smartshifts" class="tab-content">
+<div class="planung-kopf">
+    <div class="planung-kopf-gruppe">
+        <h2 class="planung-titel"><?= t_html('ui_planning.tab_title') ?></h2>
+        <select id="smartshifts-year-dropdown" aria-label="<?= t_html('ui_planning.year_select_label') ?>" class="planung-auswahl">
+            <!-- Filled by navigation.js -->
+        </select>
+        <div class="u-flex u-items-center u-gap-6">
+            <span class="planung-kw-label"><?= t_html('ui_planning.week_label') ?></span>
+            <select id="smartshifts-kw-dropdown" aria-label="<?= t_html('ui_planning.week_select_label') ?>" class="planung-auswahl">
+                <!-- Filled by navigation.js -->
+            </select>
+        </div>
+        <button type="button"
+                id="jump-to-today-btn"
+                class="planung-auswahl planung-heute"
+                title="<?= t_html('ui_planning.today_title') ?>">
+            <?= t_html('ui_planning.today') ?>
+        </button>
+    </div>
+
+    <div class="planung-kopf-gruppe">
+        <!-- Week release, status set by freigabe.js -->
+        <button id="kw-release-btn" class="btn-secondary btn-small planung-kopf-knopf" title="<?= t_html('ui_planning.release_title') ?>">
+            <span id="kw-release-icon"></span> <span id="kw-release-text"><?= t_html('ui_planning.release_week') ?></span>
+        </button>
+        
+        <div class="planung-export">
+            <button id="export-dropdown-btn" class="btn-primary btn-small planung-kopf-knopf">
+                <?= t_html('ui_planning.export') ?> <span class="planung-pfeil">▾</span>
+            </button>
+        <div id="export-dropdown-menu" class="planung-dropdown" hidden>
+            <div class="planung-dropdown-inhalt">
+                <div class="planung-dropdown-titel"><?= t_html('ui_planning.export_pdf_heading') ?></div>
+
+                <div class="planung-dropdown-optionen">
+                    <label class="planung-dropdown-option">
+                        <input type="checkbox" id="export-show-names" class="planung-checkbox" checked>
+                        <span><?= t_html('ui_planning.export_show_names') ?></span>
+                    </label>
+                    <label class="planung-dropdown-option">
+                        <input type="checkbox" id="export-show-colors" class="planung-checkbox" checked>
+                        <span><?= t_html('ui_planning.export_show_colors') ?></span>
+                    </label>
+                </div>
+
+                <button id="export-mitarbeiter" class="dropdown-item"><?= t_html('ui_planning.export_pdf_employees') ?></button>
+                <button id="export-pdf-bereich" class="dropdown-item"><?= t_html('ui_planning.export_pdf_areas') ?></button>
+                <button id="export-pdf-timeline" class="dropdown-item"><?= t_html('ui_planning.export_pdf_timeline') ?></button>
+                <div class="planung-dropdown-trenner"></div>
+                <div class="planung-dropdown-titel"><?= t_html('ui_planning.export_calendar_heading') ?></div>
+                <button id="open-calendar-export" class="dropdown-item" data-rollen="admin planner"><?= t_html('ui_planning.export_calendar') ?></button>
+                <div class="planung-dropdown-trenner" data-rollen="admin planner"></div>
+                <div class="planung-dropdown-titel" data-rollen="admin planner"><?= t_html('ui_planning.export_team_heading') ?></div>
+                <button id="open-wochenplan-link" class="dropdown-item" data-rollen="admin planner"><?= t_html('ui_planning.export_team_link') ?></button>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+
+<!-- Week bar (52/53 weeks of the chosen year) with scroll buttons -->
+<div class="smartshifts-kw-navigation">
+    <button id="kw-scroll-left" class="kw-scroll-btn kw-scroll-left" hidden aria-label="<?= t_html('ui_planning.weeks_scroll_left') ?>">◀</button>
+    <div id="smartshifts-kw-list" class="kw-list">
+        <!-- Filled by navigation.js -->
+    </div>
+    <button id="kw-scroll-right" class="kw-scroll-btn kw-scroll-right" hidden aria-label="<?= t_html('ui_planning.weeks_scroll_right') ?>">▶</button>
+</div>
+
+<!-- Day bar (7 days of the active week) -->
+<div class="smartshifts-day-navigation">
+    <div id="smartshifts-day-list" class="day-list">
+        <!-- Filled by navigation.js -->
+    </div>
+</div>
+
+<!-- Action bar: toggles and buttons left, filters right -->
+<div class="smartshifts-actions">
+    <div class="planung-aktionen-gruppe">
+        <label class="view-toggle-switch">
+            <div class="toggle-switch">
+                <input type="checkbox" id="smartshifts-weekly-mode" class="toggle-switch-input">
+                <span class="toggle-switch-slider"></span>
+            </div>
+            <span class="planung-schalter-text"><?= t_html('ui_planning.weekly_mode') ?></span>
+        </label>
+        
+        <!-- Week layout toggle (horizontal/vertical), only visible in the week view -->
+        <button id="week-layout-toggle" type="button" hidden
+                title="<?= t_html('ui_planning.layout_to_vertical') ?>">
+            ☰
+        </button>
+
+        <div class="planung-trenner-senkrecht"></div>
+
+        <button id="smartshifts-wizard" class="btn-primary planung-aktion-knopf">
+            ➕ <span><?= t_html('ui_planning.create_shifts') ?></span>
+        </button>
+
+        <button id="btn-auto-assignment" data-nur-voll class="btn-secondary planung-aktion-knopf" title="<?= t_html('ui_planning.auto_planner_title') ?>">
+            🤖 <span><?= t_html('ui_planning.auto_planner') ?></span>
+        </button>
+
+        <div class="planung-vorlagen">
+            <button type="button" id="vorlagen-dropdown-btn" class="btn-secondary planung-aktion-knopf">
+                📋 <span><?= t_html('ui_planning.templates') ?></span> <span class="planung-pfeil-klein">▾</span>
+            </button>
+            <div id="vorlagen-dropdown-menu" class="planung-dropdown" hidden>
+                <div class="planung-dropdown-inhalt">
+                    <div class="planung-dropdown-titel"><?= t_html('ui_planning.templates_actions') ?></div>
+                    <button type="button" id="vorlagen-save-week" class="dropdown-item" data-rollen="admin planner"><?= t_html('ui_planning.templates_save_week') ?></button>
+                    <button type="button" id="vorlagen-copy-last" class="dropdown-item"><?= t_html('ui_planning.templates_copy_last') ?></button>
+                    <button type="button" id="vorlagen-import-from" class="dropdown-item"><?= t_html('ui_planning.templates_import') ?></button>
+                    
+                    <div class="planung-dropdown-trenner"></div>
+                    
+                    <div class="planung-dropdown-titel">
+                        <?= t_html('ui_planning.templates_heading') ?> <span id="vorlagen-count" class="planung-dropdown-zahl"><?= t_html('ui_planning.templates_count_loading') ?></span>
+                    </div>
+                    <div id="vorlagen-templates-list" class="planung-dropdown-liste">
+                    </div>
+                    
+                    <div class="planung-dropdown-trenner"></div>
+                    <button type="button" id="vorlagen-manage" class="dropdown-item u-bold" data-rollen="admin planner"><?= t_html('ui_planning.templates_manage') ?></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="planung-aktionen-gruppe">
+        <label class="planung-filter">
+            <input type="checkbox" id="smartshifts-filter-unterbesetzt" class="planung-filter-checkbox">
+            <span><?= t_html('ui_planning.filter_understaffed') ?></span>
+        </label>
+
+        <label data-nur-voll class="planung-filter">
+            <input type="checkbox" id="smartshifts-filter-ohne-lead" class="planung-filter-checkbox">
+            <span><?= t_html('ui_planning.filter_without_lead') ?></span>
+        </label>
+
+        <label data-nur-voll class="planung-filter">
+            <input type="checkbox" id="smartshifts-filter-konflikt" class="planung-filter-checkbox">
+            <span><?= t_html('ui_planning.filter_conflicts') ?></span>
+        </label>
+
+        <div class="multi-select-dropdown" id="smartshifts-bereich-filter-container">
+            <button type="button" class="multi-select-button" id="smartshifts-bereich-filter-button">
+                <span id="smartshifts-bereich-filter-label"><?= t_html('ui_planning.area_filter_all_areas') ?></span>
+                <span class="planung-pfeil planung-pfeil-abstand">▼</span>
+            </button>
+            <div class="multi-select-menu planung-dropdown" id="smartshifts-bereich-filter-menu" hidden>
+                <div class="bereich-filter-quick-actions">
+                    <button type="button" id="bereich-filter-select-all" class="btn-filter-action">
+                        <?= t_html('ui_planning.area_filter_all') ?>
+                    </button>
+                    <button type="button" id="bereich-filter-clear-all" class="btn-filter-action">
+                        <?= t_html('ui_planning.area_filter_reset') ?>
+                    </button>
+                </div>
+                <div id="smartshifts-bereich-filter-options">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="smartshifts-container" class="smartshifts-container">
+    <!-- Filled with area cards by rendering.js -->
+</div>
+
+<!-- Hours sidebar (fixed, outside the container), filled by hours-sidebar.js -->
+<div id="hours-sidebar" class="hours-sidebar collapsed">
+</div>
+</section>

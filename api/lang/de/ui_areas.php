@@ -1,0 +1,27 @@
+<?php
+/** User interface of areas: area dialog (modal-bereich.html) and the areas module (js/modules/bereiche) */
+return [
+    'dialog_add' => 'Bereich hinzufügen',
+    'close' => 'Schließen',
+    'tab_basics' => 'Grunddaten',
+    'tab_employees' => 'Mitarbeiter',
+    'tab_weekend_pool' => 'WE-Pool',
+    'tab_night_pool' => 'Nacht-Pool',
+    'name_label' => 'Bereichs-Name / Abteilung:',
+    'name_placeholder' => 'z.B. AM 1, OP 1, Kardio 1',
+    'color_label' => 'Farbe:',
+    'search_placeholder' => '🔍 Suchen...',
+    'filter_all' => 'Alle Mitarbeiter',
+    'filter_assigned' => 'Nur zugewiesene',
+    'filter_unassigned' => 'Nur nicht-zugewiesene',
+    'loading' => 'Laden...',
+    'select_all' => 'Alle auswählen',
+    'bulk_assign_lead' => 'Alle Schichtleitung zuweisen',
+    'bulk_assign_fulltime' => 'Alle Vollzeit (>30h) zuweisen',
+    'weekend_pool_title' => 'Wochenend-Pool:',
+    'weekend_pool_hint' => 'Mitarbeiter in diesem Pool werden bevorzugt für Wochenendschichten vorgeschlagen. Das System berücksichtigt automatisch, wer am längsten nicht am Wochenende gearbeitet hat.',
+    'night_pool_title' => 'Nacht-Pool:',
+    'night_pool_hint' => 'Mitarbeiter in diesem Pool werden bevorzugt für Nachtschichten vorgeschlagen. Das System berücksichtigt automatisch, wer am längsten nicht in der Nacht gearbeitet hat.',
+    'save' => 'Speichern',
+    'cancel' => 'Abbrechen',
+];

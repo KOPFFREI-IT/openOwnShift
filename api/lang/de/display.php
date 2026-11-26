@@ -1,0 +1,27 @@
+<?php
+/** Texts for the wallboard and its access (DisplayController, DisplayAdminController) */
+return [
+    'session_required' => 'Display-Session erforderlich',
+    'session_invalid' => 'Ungültige oder abgelaufene Session',
+    'pin_available' => 'PIN-Eingabe verfügbar',
+    'login_required_from_ip' => 'Zugriff von dieser IP nur mit Benutzer-Login möglich',
+    'not_configured' => 'Display-Zugang nicht konfiguriert. Bitte zuerst in den Einstellungen einen PIN festlegen.',
+    'too_many_pin_attempts' => 'Zu viele fehlgeschlagene Versuche. Bitte versuchen Sie es später erneut oder melden Sie sich mit Benutzername und Passwort an.',
+    'too_many_login_attempts' => 'Zu viele fehlgeschlagene Versuche. Bitte versuchen Sie es in 15 Minuten erneut.',
+    'token_invalid' => 'Ungültiger Token',
+    'token_expired' => 'Token abgelaufen',
+    'pin_without_ip_restriction' => 'Display-Zugang per PIN ist nicht konfiguriert (keine IP-Beschränkung hinterlegt). Bitte mit Benutzername/Passwort anmelden.',
+    'pin_ip_forbidden' => 'PIN-Zugang von dieser IP-Adresse nicht erlaubt. Bitte mit Benutzername/Passwort anmelden.',
+    'pin_not_set' => 'Kein PIN konfiguriert. Bitte zuerst in den Einstellungen einen PIN festlegen.',
+    'pin_wrong' => 'Falscher PIN',
+    'forbidden' => 'Keine Berechtigung für Display-Zugang',
+    'password_login_with_2fa' => 'Display-Login per Passwort ist bei aktivierter Zwei-Faktor-Authentifizierung nicht möglich. Bitte einen Display-Token verwenden.',
+    'password_change_required' => 'Bitte zuerst in der Hauptanwendung ein neues Passwort setzen.',
+    'credentials_required' => 'PIN, Token oder Benutzerdaten erforderlich',
+    'ip_list_invalid' => 'Erlaubte IP-Adressen als kommagetrennte Liste angeben',
+    'ip_invalid' => 'Ungültige IP-Adresse oder ungültiges Netz: {entry}',
+    'pin_requires_ip_restriction' => 'PIN kann nur gesetzt werden, wenn IP-Beschränkung aktiv ist.',
+    'token_not_found' => 'Token nicht gefunden',
+    'token_name_invalid' => 'Name ist erforderlich (höchstens 100 Zeichen)',
+    'view_invalid' => 'Ungültige Ansicht oder ungültiges Farbschema',
+];

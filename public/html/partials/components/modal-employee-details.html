@@ -1,0 +1,30 @@
+<div id="modal-employee-details" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="employee-details-name"><?= t_html('ui_employees.details_title') ?></h3>
+            <button type="button" class="modal-close" aria-label="<?= t_html('ui_app.close') ?>">×</button>
+        </div>
+        <div class="modal-body employee-details-body">
+            <!-- Hours -->
+            <div id="employee-details-hours" class="employee-details-hours">
+                <!-- Filled by JS -->
+            </div>
+
+            <!-- Assigned shifts -->
+            <div class="u-mb-20">
+                <h4 class="employee-details-heading"><?= str_replace('{week}', '<span id="employee-details-kw"></span>', t_html('ui_employees.details_shifts_title')) ?></h4>
+                <div id="employee-details-shifts" class="employee-details-list">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+

@@ -1,0 +1,498 @@
+/*
+ * Leave management (tab urlaub-admin) in the planning UI.
+ * The general form rules (.form-group, .form-input, .checkbox-label etc.)
+ * are in style.css under "Forms".
+ */
+
+.urlaub-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--border-color, #e5e7eb);
+}
+
+.urlaub-tab-btn {
+    padding: 12px 20px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary, #6b7280);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+}
+
+.urlaub-tab-btn:hover {
+    color: var(--primary-color, #3b82f6);
+    background: var(--bg-hover, #f3f4f6);
+}
+
+.urlaub-tab-btn.active {
+    color: var(--primary-color, #3b82f6);
+    border-bottom-color: var(--primary-color, #3b82f6);
+}
+
+/* Tables */
+.kontingente-table-container {
+    overflow-x: auto;
+}
+
+.kontingente-table,
+.sperren-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+}
+
+.kontingente-table th,
+.kontingente-table td,
+.sperren-table th,
+.sperren-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.kontingente-table th,
+.sperren-table th {
+    background: var(--bg-secondary, #f9fafb);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary, #6b7280);
+}
+
+.kontingente-table tr:hover,
+.sperren-table tr:hover {
+    background: var(--bg-hover, #f9fafb);
+}
+
+/* ---------- Building blocks of leave management ---------- */
+
+.urlaub-tab-badge {
+    display: inline-block;
+    margin-left: 8px;
+}
+
+.urlaub-hint {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.urlaub-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.urlaub-info-box {
+    background: var(--info-color-light, #dbeafe);
+    border-left: 3px solid var(--info-color, #3b82f6);
+    padding: 12px 16px;
+    border-radius: 4px;
+    margin: 24px 0 16px 0;
+    font-size: 14px;
+}
+
+.urlaub-warnbox {
+    background: #fef3c7;
+    border-left: 3px solid #f59e0b;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+}
+
+.urlaub-warnbox ul {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+}
+
+.urlaub-section-next { margin-top: 24px; }
+
+.section-header.urlaub-header-wrap {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.urlaub-empty {
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 40px;
+}
+
+.urlaub-scroll-x { overflow-x: auto; }
+
+.urlaub-warn-text { color: var(--warning-text); }
+
+.urlaub-ok { color: var(--success-text); }
+
+/* Narrow select fields */
+.form-select.urlaub-filter-select {
+    width: auto;
+    min-width: 100px;
+}
+
+.form-select.urlaub-filter-select.urlaub-filter-month { min-width: 120px; }
+
+.urlaub-select-auto,
+.form-group select.urlaub-select-auto { width: auto; }
+
+.form-group input.urlaub-number-short { width: 100px; }
+.form-group input.urlaub-number-xs { width: 80px; }
+.form-group input.urlaub-number-day { width: 70px; }
+
+.form-group input.urlaub-color-input {
+    width: 80px;
+    height: 40px;
+    padding: 4px;
+}
+
+.form-group label.urlaub-label-plain { font-weight: normal; }
+
+/* Paging through decided requests */
+.urlaub-pagination {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.urlaub-page-info {
+    font-size: 14px;
+    min-width: 80px;
+    text-align: center;
+}
+
+/* Allowances: year select, form for a new allowance */
+.urlaub-year-label { margin-right: 4px; }
+
+.urlaub-add-form {
+    background: var(--bg-secondary);
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.urlaub-add-form h4 { margin: 0 0 12px 0; }
+
+.urlaub-add-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.urlaub-add-row .form-group { margin: 0; }
+.urlaub-add-row .form-group label { font-size: 13px; }
+.urlaub-add-row .urlaub-add-employee { min-width: 200px; }
+.urlaub-add-row .urlaub-add-year { width: 100px; }
+.urlaub-add-row .urlaub-add-days { width: 120px; }
+
+.modal-content h3.urlaub-dialog-title-tight { margin: 0 0 16px 0; }
+
+/* Allowances: notice box for expired remaining vacation */
+.urlaub-verfall-box {
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.urlaub-box-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.urlaub-box-row.urlaub-box-row-top { align-items: flex-start; }
+
+.urlaub-box-title { margin: 0 0 4px 0; }
+
+/* Settings */
+.checkbox-label.urlaub-check-indent { margin-left: 24px; }
+
+.checkbox-label.urlaub-weekday-label { min-width: 140px; }
+
+.form-group.urlaub-deadline {
+    margin-top: 12px;
+    padding-left: 24px;
+}
+
+.urlaub-inaktiv {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.urlaub-sub-field { margin-top: 6px; }
+
+/* Tables of absence types and special leave reasons */
+.urlaub-col-schmal {
+    text-align: center;
+    width: 80px;
+}
+
+.urlaub-col-mittel {
+    text-align: center;
+    width: 120px;
+}
+
+.urlaub-aktionen {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+}
+
+.urlaub-toggle {
+    min-width: 80px;
+    background: var(--bg-secondary, #e5e7eb);
+    color: var(--text-secondary);
+}
+
+.urlaub-toggle.ist-aktiv {
+    background: var(--success-color, #22c55e);
+    color: white;
+}
+
+.urlaub-zelle-knoepfe {
+    display: flex;
+    gap: 4px;
+}
+
+/* Request cards (open and decided) */
+.urlaub-antrag {
+    background: var(--bg-secondary, #f3f4f6);
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.urlaub-antrag.urlaub-antrag-storno { border-color: var(--warning-color, #f59e0b); }
+.urlaub-antrag.urlaub-antrag-erledigt { background: var(--bg-color); }
+
+.urlaub-antrag-kopf {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.urlaub-antrag-name {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.urlaub-antrag-notiz {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-style: italic;
+}
+
+.urlaub-antrag-knoepfe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+/* Hint under the disabled buttons of an own request (leave.self_approval) */
+.urlaub-antrag-sperre { flex-basis: 100%; max-width: 260px; margin: 0; }
+
+.urlaub-antrag-knoepfe button { min-width: 120px; }
+
+.urlaub-pill {
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.urlaub-pill-warning { background: var(--warning-text, #b45309); }
+.urlaub-pill-muted { background: var(--text-muted); }
+
+/* Team overview below an open request */
+.urlaub-team-status {
+    font-size: 13px;
+    padding: 8px 0;
+}
+
+.urlaub-team {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 4px;
+}
+
+.urlaub-team-select {
+    padding: 4px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 12px;
+    background: white;
+}
+
+.urlaub-team-konflikt {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+}
+
+.urlaub-team-konflikt-titel {
+    color: var(--error-text, #b91c1c);
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.urlaub-team-konflikt-text {
+    color: #991b1b;
+    font-size: 12px;
+}
+
+.urlaub-team-konflikt details { margin-top: 6px; }
+
+.urlaub-team-konflikt summary {
+    cursor: pointer;
+    font-size: 11px;
+    color: #7f1d1d;
+}
+
+.urlaub-team-konflikt-schichten {
+    font-size: 11px;
+    color: #7f1d1d;
+    margin-top: 4px;
+    padding-left: 8px;
+}
+
+.urlaub-team-ok {
+    color: var(--success-text);
+    font-size: 13px;
+}
+
+.urlaub-team-legende {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+}
+
+.urlaub-team-legende-antrag {
+    width: 12px;
+    height: 12px;
+    background: #fbbf24;
+    border-radius: 2px;
+}
+
+/* Calendar grid (team-uebersicht.js sets the column count) */
+.urlaub-team-raster {
+    display: grid;
+    gap: 1px;
+    background: var(--border-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    min-width: fit-content;
+}
+
+.urlaub-team-kopf {
+    background: var(--bg-secondary);
+    padding: 6px 8px;
+    font-weight: 600;
+    font-size: 11px;
+}
+
+.urlaub-team-tag {
+    background: var(--bg-secondary);
+    padding: 4px 2px;
+    text-align: center;
+    font-size: 10px;
+}
+
+.urlaub-team-tag .urlaub-team-wt { color: var(--text-muted); }
+.urlaub-team-tag.ist-wochenende { background: var(--bg-tertiary, #e5e7eb); }
+
+.urlaub-team-tag.ist-antrag {
+    background: #fbbf24;
+    color: #78350f;
+    font-weight: 700;
+}
+
+.urlaub-team-tag.ist-antrag .urlaub-team-wt { color: #78350f; }
+
+.urlaub-team-name {
+    background: white;
+    padding: 6px 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.urlaub-team-abw {
+    padding: 4px 2px;
+    text-align: center;
+}
+
+.urlaub-team-abw.ist-offen { opacity: 0.6; }
+.urlaub-team-abw.ist-antrag { box-shadow: inset 0 0 0 2px #f59e0b; }
+
+.urlaub-team-leer {
+    background: white;
+    padding: 4px 2px;
+}
+
+.urlaub-team-leer.ist-wochenende { background: var(--bg-tertiary, #f3f4f6); }
+.urlaub-team-leer.ist-antrag { background: #fef3c7; }
+
+/* Company holidays dialog */
+.urlaub-bf-ma {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 0;
+}
+
+.urlaub-bf-bereich { font-size: 12px; }
+
+.urlaub-bf-liste {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.urlaub-bf-vorschau {
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+/* Vacation accounts the company holidays take below zero */
+.urlaub-warnbox.urlaub-bf-minus {
+    margin: 12px 0 0;
+}
+
+.urlaub-bf-minus p {
+    margin: 0;
+}

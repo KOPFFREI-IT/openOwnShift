@@ -1,0 +1,191 @@
+<!-- Dialog: generate shifts -->
+<div id="modal-weiter-generieren" class="modal">
+    <div class="modal-content modal-w-560">
+        <div class="modal-header">
+            <h3 id="gen-modal-title"><?= t_html('ui_templates.generate_shifts') ?></h3>
+            <button type="button" class="modal-close" data-action="schliessen" aria-label="<?= t_html('ui_app.close') ?>">&times;</button>
+        </div>
+        
+        <div class="modal-body">
+            <!-- Template selection (manual mode only) -->
+            <div id="gen-vorlage-auswahl" class="form-group" hidden>
+                <label for="gen-vorlage-select" class="gen-section-label gen-section-label--tight"><?= t_html('ui_templates.choose_template') ?></label>
+                <select id="gen-vorlage-select">
+                    <option value=""><?= t_html('ui_templates.please_choose') ?></option>
+                </select>
+            </div>
+            
+            <!-- Template info (existing template only) -->
+            <div id="gen-vorlage-info" class="vorlagen-info-box u-mb-20">
+                <div class="vorlagen-info-title" id="gen-vorlage-name">-</div>
+                <div class="vorlagen-info-meta" id="gen-vorlage-details">-</div>
+            </div>
+            
+            <!-- Shift details (editable) -->
+            <div id="gen-schicht-details" class="u-mb-20">
+                <label class="gen-section-label"><?= t_html('ui_templates.shift_details') ?></label>
+                
+                <div class="gen-grid">
+                    <div>
+                        <label for="gen-bereich" class="field-label"><?= t_html('ui_templates.area') ?></label>
+                        <select id="gen-bereich" class="u-w-full">
+                            <!-- Filled by script -->
+                        </select>
+                    </div>
+                    <div>
+                        <label for="gen-name" class="field-label"><?= t_html('ui_templates.name_optional') ?></label>
+                        <input type="text" id="gen-name" placeholder="<?= t_html('ui_templates.shift_name_placeholder') ?>" class="u-w-full">
+                    </div>
+                </div>
+                
+                <div class="gen-grid">
+                    <div>
+                        <label for="gen-von-zeit" class="field-label"><?= t_html('ui_templates.from') ?></label>
+                        <input type="time" id="gen-von-zeit" class="u-w-full">
+                    </div>
+                    <div>
+                        <label for="gen-bis-zeit" class="field-label"><?= t_html('ui_templates.to') ?></label>
+                        <input type="time" id="gen-bis-zeit" class="u-w-full">
+                    </div>
+                </div>
+                <div class="form-group gen-field">
+                    <label for="gen-qualifikation" class="field-label"><?= t_html('ui_templates.qualification_required') ?></label>
+                    <select id="gen-qualifikation"></select>
+                </div>
+                
+                <!-- Weekdays -->
+                <div>
+                    <label class="field-label field-label--spaced"><?= t_html('ui_templates.weekdays') ?></label>
+                    <div class="u-flex u-wrap u-gap-6">
+                        <label class="gen-weekday">
+                            <input type="checkbox" class="gen-wochentag" id="gen-tag-1" value="1">
+                            <span><?= t_html('weekdays.short_1') ?></span>
+                        </label>
+                        <label class="gen-weekday">
+                            <input type="checkbox" class="gen-wochentag" id="gen-tag-2" value="2">
+                            <span><?= t_html('weekdays.short_2') ?></span>
+                        </label>
+                        <label class="gen-weekday">
+                            <input type="checkbox" class="gen-wochentag" id="gen-tag-3" value="3">
+                            <span><?= t_html('weekdays.short_3') ?></span>
+                        </label>
+                        <label class="gen-weekday">
+                            <input type="checkbox" class="gen-wochentag" id="gen-tag-4" value="4">
+                            <span><?= t_html('weekdays.short_4') ?></span>
+                        </label>
+                        <label class="gen-weekday">
+                            <input type="checkbox" class="gen-wochentag" id="gen-tag-5" value="5">
+                            <span><?= t_html('weekdays.short_5') ?></span>
+                        </label>
+                        <label class="gen-weekday">
+                            <input type="checkbox" class="gen-wochentag" id="gen-tag-6" value="6">
+                            <span><?= t_html('weekdays.short_6') ?></span>
+                        </label>
+                        <label class="gen-weekday">
+                            <input type="checkbox" class="gen-wochentag" id="gen-tag-7" value="7">
+                            <span><?= t_html('weekdays.short_7') ?></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Recurrence -->
+                <div class="u-mt-12">
+                    <label class="field-label field-label--spaced"><?= t_html('ui_templates.repetition') ?></label>
+                    <div class="u-flex u-gap-16 u-items-center">
+                        <label class="gen-repeat">
+                            <input type="radio" name="gen-wiederholung" value="weekly" checked>
+                            <span><?= t_html('ui_templates.every_week') ?></span>
+                        </label>
+                        <label class="gen-repeat">
+                            <input type="radio" name="gen-wiederholung" value="every_x_weeks">
+                            <span><?= t_html('ui_templates.every_x_before') ?></span>
+                            <select id="gen-intervall" class="gen-small-input">
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                            <span><?= t_html('ui_templates.every_x_after') ?></span>
+                        </label>
+                        <label class="gen-repeat">
+                            <input type="radio" name="gen-wiederholung" value="monthly">
+                            <span><?= t_html('ui_templates.monthly_on') ?></span>
+                            <input type="number" id="gen-monatstag" min="1" max="31" value="1" class="gen-small-input" aria-label="<?= t_html('ui_templates.day_of_month') ?>">
+                            <span>.</span>
+                        </label>
+                    </div>
+                    <p class="gen-hint"><?= t_html('ui_templates.monthly_hint') ?></p>
+                </div>
+            </div>
+            
+            <!-- Period -->
+            <div class="form-group">
+                <label class="gen-section-label"><?= t_html('ui_templates.period') ?></label>
+                
+                <div class="gen-period">
+                    <div>
+                        <label for="gen-von-kw" class="field-label"><?= t_html('ui_templates.from') ?></label>
+                        <div class="u-flex u-gap-8">
+                            <input type="number" id="gen-von-kw" min="1" max="53" class="gen-kw" placeholder="<?= t_html('ui_templates.week_short') ?>">
+                            <input type="number" id="gen-von-jahr" min="2024" class="gen-jahr" placeholder="<?= t_html('ui_templates.year') ?>">
+                        </div>
+                    </div>
+                    <div class="gen-period-arrow">→</div>
+                    <div>
+                        <label for="gen-bis-kw" class="field-label"><?= t_html('ui_templates.to') ?></label>
+                        <div class="u-flex u-gap-8">
+                            <input type="number" id="gen-bis-kw" min="1" max="53" class="gen-kw" placeholder="<?= t_html('ui_templates.week_short') ?>">
+                            <input type="number" id="gen-bis-jahr" min="2024" class="gen-jahr" placeholder="<?= t_html('ui_templates.year') ?>">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick selection -->
+            <div class="u-flex u-gap-8 u-wrap u-mb-20">
+                <button type="button" class="btn-secondary btn-small" data-action="zeitraum" data-zeitraum="rest-jahr">
+                    <?= t_html('ui_templates.rest_of_year') ?>
+                </button>
+                <button type="button" class="btn-secondary btn-small" data-action="zeitraum" data-zeitraum="naechstes-jahr">
+                    <?= t_html('ui_templates.next_year') ?>
+                </button>
+                <button type="button" class="btn-secondary btn-small" data-action="zeitraum" data-zeitraum="naechste-12">
+                    <?= t_html('ui_templates.next_12_weeks') ?>
+                </button>
+            </div>
+            
+            <!-- Options -->
+            <div class="form-group">
+                <label class="check-label check-label--spaced">
+                    <input type="checkbox" id="gen-skip-existing" checked>
+                    <span><?= t_html('ui_templates.skip_existing') ?></span>
+                </label>
+                <label id="gen-save-vorlage-option" class="check-label" hidden>
+                    <input type="checkbox" id="gen-save-as-vorlage">
+                    <span><?= t_html('ui_templates.save_as_recurring') ?></span>
+                </label>
+            </div>
+            
+            <!-- Preview -->
+            <div id="gen-vorschau" class="gen-preview">
+                <div class="u-flex u-justify-between u-items-center">
+                    <div>
+                        <strong><?= t_html('ui_templates.preview') ?></strong>
+                        <div class="gen-preview-text" id="gen-vorschau-text">
+                            <?= t_html('ui_templates.generate_preview_count', ['count' => 0]) ?>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-secondary u-text-12" data-action="vorschau">
+                        <?= t_html('ui_templates.refresh') ?>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" data-action="schliessen"><?= t_html('ui_templates.cancel') ?></button>
+            <button type="button" class="btn-primary btn-generate" data-action="generieren">
+                <?= t_html('ui_templates.generate') ?>
+            </button>
+        </div>
+    </div>
+</div>

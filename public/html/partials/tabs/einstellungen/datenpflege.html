@@ -1,0 +1,122 @@
+<!-- Sub-tab: data cleanup -->
+<div id="settings-subtab-datenpflege" class="settings-subtab-content" hidden>
+    <div class="settings-page settings-page-full">
+        <h3 class="settings-title"><?= t_html('ui_settings.cleanup_title') ?></h3>
+        <p class="settings-intro">
+            <?= t_html('ui_settings.cleanup_intro') ?>
+        </p>
+
+        <!-- Statistics -->
+        <div id="cleanup-stats" class="settings-stats">
+            <div class="settings-stat">
+                <div class="settings-stat-value" id="cleanup-stat-db-size">-</div>
+                <div class="settings-stat-label"><?= t_html('ui_settings.cleanup_db_size') ?></div>
+            </div>
+            <div class="settings-stat">
+                <div class="settings-stat-value" id="cleanup-stat-oldest">-</div>
+                <div class="settings-stat-label"><?= t_html('ui_settings.cleanup_oldest') ?></div>
+            </div>
+            <div class="settings-stat">
+                <div class="settings-stat-value" id="cleanup-stat-last">-</div>
+                <div class="settings-stat-label"><?= t_html('ui_settings.cleanup_last') ?></div>
+            </div>
+        </div>
+
+        <!-- Database backup -->
+        <div class="cleanup-backup">
+            <div class="u-flex u-justify-between u-items-center u-wrap u-gap-15">
+                <div>
+                    <h4 class="cleanup-backup-title">
+                        <span class="settings-emoji">💾</span> <?= t_html('ui_settings.cleanup_backup_title') ?>
+                    </h4>
+                    <p class="u-text-13 u-muted">
+                        <?= t_html('ui_settings.cleanup_backup_text') ?>
+                    </p>
+                </div>
+                <button type="button" id="cleanup-backup-btn" class="btn btn-secondary cleanup-backup-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 12l-4-4h2.5V3h3v5H12L8 12z"/><path d="M14 13H2v1h12v-1z"/></svg>
+                    <?= t_html('ui_settings.cleanup_backup_download') ?>
+                </button>
+            </div>
+        </div>
+
+        <!-- Retention period -->
+        <div class="settings-card settings-section">
+            <h4 class="u-mb-10"><?= t_html('ui_settings.cleanup_retention_title') ?></h4>
+            <p class="u-text-13 u-muted u-mb-15">
+                <?= t_html('ui_settings.cleanup_retention_text') ?>
+            </p>
+            <div class="settings-filter-row u-gap-15">
+                <div>
+                    <label for="cleanup-retention-months" class="settings-filter-label"><?= t_html('ui_settings.cleanup_retention_label') ?></label>
+                    <select id="cleanup-retention-months" class="settings-filter-input">
+                        <option value="6"><?= t_html('ui_settings.cleanup_6_months') ?></option>
+                        <option value="12"><?= t_html('ui_settings.cleanup_12_months') ?></option>
+                        <option value="18"><?= t_html('ui_settings.cleanup_18_months') ?></option>
+                        <option value="24" selected><?= t_html('ui_settings.cleanup_24_months') ?></option>
+                        <option value="36"><?= t_html('ui_settings.cleanup_36_months') ?></option>
+                        <option value="48"><?= t_html('ui_settings.cleanup_48_months') ?></option>
+                        <option value="60"><?= t_html('ui_settings.cleanup_60_months') ?></option>
+                        <option value="120"><?= t_html('ui_settings.cleanup_120_months') ?></option>
+                    </select>
+                </div>
+                <button type="button" id="cleanup-save-retention" class="btn btn-secondary settings-btn">
+                    <?= t_html('ui_settings.cleanup_retention_save') ?>
+                </button>
+            </div>
+        </div>
+
+        <!-- Period for the preview -->
+        <div class="settings-filter-row u-gap-15 u-mb-20">
+            <div>
+                <label for="cleanup-months-select" class="settings-filter-label"><?= t_html('ui_settings.cleanup_older_than_label') ?></label>
+                <select id="cleanup-months-select" class="settings-filter-input">
+                    <option value="6"><?= t_html('ui_settings.cleanup_6_months') ?></option>
+                    <option value="12"><?= t_html('ui_settings.cleanup_12_months') ?></option>
+                    <option value="18"><?= t_html('ui_settings.cleanup_18_months') ?></option>
+                    <option value="24" selected><?= t_html('ui_settings.cleanup_24_months') ?></option>
+                    <option value="36"><?= t_html('ui_settings.cleanup_36_months') ?></option>
+                    <option value="48"><?= t_html('ui_settings.cleanup_48_months') ?></option>
+                    <option value="60"><?= t_html('ui_settings.cleanup_60_months') ?></option>
+                </select>
+            </div>
+            <button type="button" id="cleanup-preview-btn" class="btn btn-primary settings-btn">
+                <?= t_html('ui_settings.cleanup_preview') ?>
+            </button>
+        </div>
+
+        <!-- Preview result -->
+        <div id="cleanup-preview-result" hidden>
+            <div class="settings-card cleanup-result u-mb-15">
+                <div class="u-flex u-justify-between u-items-center u-mb-15">
+                    <div>
+                        <strong id="cleanup-total-count">0</strong> <span class="u-muted"><?= t_html('ui_settings.cleanup_records_affected') ?></span>
+                        <span class="cleanup-cutoff"><?= str_replace('{date}', '<span id="cleanup-cutoff-date">-</span>', t_html('ui_settings.cleanup_older_than')) ?></span>
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                <div id="cleanup-categories" class="u-grid u-gap-10">
+                    <!-- Filled dynamically -->
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="settings-actions u-wrap">
+                <button type="button" id="cleanup-export-btn" class="btn btn-secondary settings-btn" disabled>
+                    <?= t_html('ui_settings.cleanup_export') ?>
+                </button>
+                <button type="button" id="cleanup-execute-btn" class="btn settings-btn settings-btn-danger" disabled>
+                    <?= t_html('ui_settings.cleanup_execute') ?>
+                </button>
+            </div>
+        </div>
+
+        <!-- Info box -->
+        <div class="settings-info-box">
+            <p class="u-text-13 u-secondary u-m-0">
+                <strong><?= t_html('ui_settings.cleanup_note_title') ?></strong> <?= t_html('ui_settings.cleanup_note') ?>
+            </p>
+        </div>
+    </div>
+</div>

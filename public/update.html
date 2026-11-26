@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.php">
+    <title data-i18n="ui_update.title">System-Update - OwnShift</title>
+    <link rel="stylesheet" href="css/pages/update.css">
+    <link rel="stylesheet" href="css/components/dialoge.css">
+    <link rel="stylesheet" href="css/components/utilities.css">
+</head>
+<body>
+    <div class="update-container">
+        <div class="logo-section">
+            <div class="logo">🔄</div>
+            <h1 data-i18n="ui_update.heading">System-Update</h1>
+            <p class="subtitle" id="update-subtitle" data-i18n="ui_update.subtitle_required">Datenbank-Aktualisierung erforderlich</p>
+            <p class="version-info" id="version-info" hidden>
+                <span class="version-from" id="version-from"></span>
+                <span class="version-arrow">→</span>
+                <span class="version-to" id="version-to"></span>
+            </p>
+        </div>
+
+        <!-- Status: Checking -->
+        <div id="status-checking" class="status-section" role="status">
+            <div class="loading-spinner"></div>
+            <p data-i18n="ui_update.checking">Prüfe verfügbare Updates...</p>
+        </div>
+
+        <!-- Status: Pending Updates -->
+        <div id="status-pending" class="status-section" hidden>
+            <div class="update-info">
+                <p class="update-count">
+                    <strong><span id="pending-count">0</span> <span data-i18n="ui_update.updates_label">Update(s)</span></strong> <span data-i18n="ui_update.available">verfügbar</span>
+                </p>
+                <p class="update-description" data-i18n="ui_update.description">
+                    Neue Features und Verbesserungen wurden installiert.
+                    Um diese zu nutzen, muss die Datenbank aktualisiert werden.
+                </p>
+            </div>
+
+            <div class="migration-list" id="migration-list">
+                <!-- Filled at runtime -->
+            </div>
+
+            <!-- Backup step (required) -->
+            <div class="backup-step" id="backup-step">
+                <div class="backup-required">
+                    <div class="backup-icon">💾</div>
+                    <h3 data-i18n="ui_update.backup_step_title">Schritt 1: Backup herunterladen</h3>
+                    <p data-i18n="ui_update.backup_step_text">Bitte laden Sie vor dem Update ein Backup Ihrer Datenbank herunter.</p>
+                </div>
+                <div class="update-actions">
+                    <button id="btn-download-backup" class="btn-secondary">
+                        <span class="btn-icon">⬇</span>
+                        <span data-i18n="ui_update.backup_download">Backup herunterladen</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Update step (active only after the backup) -->
+            <div class="update-step" id="update-step">
+                <div class="update-ready" id="update-ready" hidden>
+                    <div class="backup-confirmed">
+                        <span class="confirmed-icon">✓</span>
+                        <span data-i18n="ui_update.backup_confirmed">Backup wurde heruntergeladen</span>
+                    </div>
+                </div>
+                <div class="update-actions">
+                    <button id="btn-run-update" class="btn-primary" disabled>
+                        <span class="btn-icon">▶</span>
+                        <span id="btn-update-text" data-i18n="ui_update.run_update">Schritt 2: System aktualisieren</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="update-warning">
+                <p><strong data-i18n="ui_update.note_label">Hinweis:</strong> <span data-i18n="ui_update.note">Das Update dauert in der Regel nur wenige Sekunden.
+                Schließen Sie das Fenster nicht während des Updates.</span></p>
+            </div>
+        </div>
+
+        <!-- Status: Running -->
+        <div id="status-running" class="status-section" role="status" hidden>
+            <div class="loading-spinner"></div>
+            <p class="status-message" data-i18n="ui_update.running">Update wird ausgeführt...</p>
+            <div class="progress-info">
+                <p id="current-migration" data-i18n="ui_update.preparing">Migration wird vorbereitet...</p>
+            </div>
+        </div>
+
+        <!-- Status: Success -->
+        <div id="status-success" class="status-section success" hidden>
+            <div class="status-icon success-icon">✓</div>
+            <h2 data-i18n="ui_update.success_title">Update erfolgreich!</h2>
+            <p class="status-message" data-i18n="ui_update.success_text">Alle Aktualisierungen wurden erfolgreich installiert.</p>
+            
+            <div class="migration-results" id="migration-results-success">
+                <!-- Filled at runtime -->
+            </div>
+
+            <p class="status-message" id="neu-anmelden-hinweis" hidden data-i18n="ui_update.login_again_hint">Nach diesem Update melden sich alle Benutzer einmal neu an.</p>
+
+            <div class="update-actions">
+                <button id="btn-continue" class="btn-primary">
+                    <span class="btn-icon">→</span>
+                    <span id="btn-continue-text" data-i18n="ui_update.continue">Weiter zur Anwendung</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Status: Error -->
+        <div id="status-error" class="status-section error" role="alert" hidden>
+            <div class="status-icon error-icon">✕</div>
+            <h2 data-i18n="ui_update.failed_title">Update fehlgeschlagen</h2>
+            <p class="status-message" id="error-message" data-i18n="ui_update.error_generic">Ein Fehler ist aufgetreten.</p>
+            
+            <div class="error-details" id="error-details">
+                <!-- Filled at runtime -->
+            </div>
+
+            <div class="update-actions">
+                <button id="btn-retry" class="btn-secondary">
+                    <span class="btn-icon">↻</span>
+                    <span data-i18n="ui_update.retry">Erneut versuchen</span>
+                </button>
+                <button id="btn-contact-support" class="btn-text" data-i18n="ui_update.restore_help">
+                    Hilfe zur Wiederherstellung
+                </button>
+            </div>
+        </div>
+
+        <!-- Status: update pending, the user may not run it -->
+        <div id="status-wartung" class="status-section" hidden>
+            <h2 data-i18n="ui_update.maintenance_title">Update wird vorbereitet</h2>
+            <p class="status-message" data-i18n="ui_update.maintenance_text">OwnShift wird gerade aktualisiert. Ein Administrator muss das Update abschließen. Bitte versuchen Sie es in einigen Minuten erneut.</p>
+
+            <div class="update-actions">
+                <button id="btn-wartung-erneut" class="btn-primary" data-i18n="ui_update.check_again">Erneut prüfen</button>
+            </div>
+        </div>
+
+        <!-- Status: Up to Date -->
+        <div id="status-uptodate" class="status-section success" hidden>
+            <div class="status-icon success-icon">✓</div>
+            <h2 data-i18n="ui_update.uptodate_title">System ist aktuell</h2>
+            <p class="status-message" data-i18n="ui_update.uptodate_text">Keine Updates verfügbar. Ihr System ist auf dem neuesten Stand.</p>
+            
+            <div class="update-actions">
+                <button id="btn-continue-uptodate" class="btn-primary">
+                    <span class="btn-icon">→</span>
+                    <span data-i18n="ui_update.continue">Weiter zur Anwendung</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p><strong>OwnShift</strong> <span id="footer-version" class="footer-version"></span> <span data-i18n="ui_app.footer_by">- by</span> <a href="https://kopffrei.it" target="_blank" rel="noopener">KOPFFREI.IT</a></p>
+        <p class="footer-tagline"><span data-i18n="ui_app.footer_tagline">Selbst gehostete Dienstplan-Software. Freie Software unter der</span> <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL 3.0</a><span data-i18n="ui_app.footer_license_after">, ohne Gewährleistung.</span> <a data-quelltext href="#" target="_blank" rel="noopener" hidden data-i18n="ui_app.footer_source">Quelltext</a></p>
+    </footer>
+
+    <script type="module" src="update.js"></script>
+</body>
+</html>
+

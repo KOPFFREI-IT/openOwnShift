@@ -1,0 +1,79 @@
+/*
+ * Small set of helper classes for one-off layout (instead of inline styles,
+ * which the Content-Security-Policy blocks). Recurring components get their own semantic class in the module's
+ * stylesheet instead. Loaded after the page and module stylesheets, so a
+ * helper wins over a single-class rule of the same element.
+ *
+ * Visibility: elements that JS shows and hides carry the hidden attribute and
+ * are toggled with element.hidden (the rule below makes it win over any
+ * display value of a component class). .u-hidden is for elements that only
+ * a class change reveals.
+ */
+
+[hidden] { display: none !important; }
+.u-hidden { display: none; }
+
+/* Visible focus for keyboard use (WCAG 2.4.7); fields with their own focus
+   style (border colour, shadow) set outline in their :focus rule */
+:focus-visible {
+    outline: 2px solid var(--primary-color, #2563eb);
+    outline-offset: 2px;
+}
+
+/* Text */
+.u-muted { color: var(--text-muted); }
+.u-secondary { color: var(--text-secondary); }
+.u-primary-text { color: var(--text-primary); }
+.u-danger { color: var(--error-text, #dc2626); }
+.u-text-11 { font-size: 11px; }
+.u-text-12 { font-size: 12px; }
+.u-text-13 { font-size: 13px; }
+.u-text-14 { font-size: 14px; }
+.u-medium { font-weight: 500; }
+.u-bold { font-weight: 600; }
+.u-text-left { text-align: left; }
+.u-text-center { text-align: center; }
+.u-text-right { text-align: right; }
+.u-nowrap { white-space: nowrap; }
+
+/* Layout */
+.u-block { display: block; }
+.u-flex { display: flex; }
+.u-inline-flex { display: inline-flex; }
+.u-grid { display: grid; }
+.u-items-center { align-items: center; }
+.u-justify-between { justify-content: space-between; }
+.u-wrap { flex-wrap: wrap; }
+.u-grow { flex: 1; }
+.u-gap-4 { gap: 4px; }
+.u-gap-6 { gap: 6px; }
+.u-gap-8 { gap: 8px; }
+.u-gap-10 { gap: 10px; }
+.u-gap-12 { gap: 12px; }
+.u-gap-15 { gap: 15px; }
+.u-gap-16 { gap: 16px; }
+.u-gap-20 { gap: 20px; }
+.u-w-full { width: 100%; }
+.u-pointer { cursor: pointer; }
+
+/* Spacing */
+.u-m-0 { margin: 0; }
+.u-mt-4 { margin-top: 4px; }
+.u-mt-8 { margin-top: 8px; }
+.u-mt-10 { margin-top: 10px; }
+.u-mt-12 { margin-top: 12px; }
+.u-mt-15 { margin-top: 15px; }
+.u-mt-16 { margin-top: 16px; }
+.u-mt-20 { margin-top: 20px; }
+.u-mb-0 { margin-bottom: 0; }
+.u-mb-4 { margin-bottom: 4px; }
+.u-mb-8 { margin-bottom: 8px; }
+.u-mb-10 { margin-bottom: 10px; }
+.u-mb-12 { margin-bottom: 12px; }
+.u-mb-15 { margin-bottom: 15px; }
+.u-mb-16 { margin-bottom: 16px; }
+.u-mb-20 { margin-bottom: 20px; }
+.u-p-8 { padding: 8px; }
+.u-p-12 { padding: 12px; }
+.u-p-15 { padding: 15px; }
+.u-p-20 { padding: 20px; }

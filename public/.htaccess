@@ -1,0 +1,110 @@
+# ===================================
+# OwnShift - Public Directory Configuration
+# ===================================
+# Web root configuration
+
+# ===================================
+# API Rewrite Rules
+# ===================================
+# Wrapped in IfModule so hosts without mod_rewrite do not answer with a 500 error.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Pass the Authorization header on to PHP: under PHP-FPM/FastCGI it does not
+    # arrive otherwise, and every request after sign-in ends with 401
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Old address index.html (relative, so it also works in a subdirectory)
+    RewriteRule ^index\.html$ index.php [L]
+
+    # Browsers request favicon.ico on their own: serve the own or the default favicon
+    RewriteRule ^favicon\.ico$ favicon.php [L]
+
+    # API rewrite: pass all api/* requests to api.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^api/(.*)$ api.php/$1 [L,QSA]
+</IfModule>
+
+# Second way for the Authorization header, in case mod_rewrite is missing
+<IfModule mod_setenvif.c>
+    SetEnvIf Authorization "(.+)" HTTP_AUTHORIZATION=$1
+</IfModule>
+
+# ===================================
+# PHP Configuration (Production)
+# ===================================
+# php_flag/php_value work only with mod_php. On PHP-FPM/FastCGI hosting (the
+# usual setup today) these directives would otherwise cause a 500 error.
+<IfModule mod_php.c>
+    # Do not display errors (security)
+    php_flag display_errors off
+    php_value error_reporting 0
+
+    # File upload limits (for PDFs/exports)
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+
+    # Memory Limit
+    php_value memory_limit 256M
+</IfModule>
+
+# ===================================
+# Security Headers
+# ===================================
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-Content-Type-Options "nosniff"
+    # Schedules belong in no search engine (see also robots.txt)
+    Header set X-Robots-Tag "noindex, nofollow"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    # HSTS: HTTPS only for one year, only for this host. includeSubDomains would
+    # cover all subdomains of an installation under the company domain.
+    Header set Strict-Transport-Security "max-age=31536000"
+    # CSP: scripts and styles only from own files (no inline scripts, no eval,
+    # no style attributes). index.php sets the same policy itself in case
+    # mod_headers is missing. The print views (api.php/export/…) send their own,
+    # stricter policy with a nonce for their style blocks.
+    # Uploaded files (uploads/, e.g. an SVG logo) get a sandbox: opened directly,
+    # they must not run a script in the application's origin. This has to be set
+    # here: an <If> of this file is applied after the Header lines of
+    # uploads/.htaccess and would replace them.
+    # The condition checks the file path, not the address: an installation
+    # below a folder named "uploads" (e.g. /wp-content/uploads/plan/) would
+    # otherwise get the sandbox for the whole application. The package always
+    # has public/uploads/, whether the domain points at the package or at public/.
+    <If "%{REQUEST_FILENAME} =~ m#/public/uploads/#">
+        Header set Content-Security-Policy "sandbox; default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'"
+    </If>
+    <ElseIf "%{REQUEST_URI} !~ m#/api\.php/export/#">
+        Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    </ElseIf>
+
+    # Have pages, scripts and styles revalidated with the server before every use
+    # (304 when unchanged). The ES modules load without a version parameter;
+    # after an update via FTP the browser would otherwise run a mix of old and
+    # new modules.
+    <FilesMatch "\.(html|js|css)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
+# ===================================
+# Block logs
+# ===================================
+# OwnShift writes to logs/. Some hosts additionally put PHP errors next to the
+# script as error_log; error messages must not be downloadable.
+<FilesMatch "(error_?log|\.log)$">
+    Require all denied
+</FilesMatch>
+
+# ===================================
+# Disable directory listings
+# ===================================
+Options -Indexes
+
+# ===================================
+# Index file
+# ===================================
+DirectoryIndex index.php index.html

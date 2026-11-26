@@ -1,0 +1,100 @@
+<section id="tab-abwesenheiten" class="tab-content">
+    <h2><?= t_html('ui_absences.heading') ?></h2>
+    <div class="action-bar">
+        <button id="add-abwesenheit" class="btn-primary"><?= t_html('ui_absences.add') ?></button>
+    </div>
+
+    <!-- Filter bar for absences -->
+    <div class="filter-bar">
+        <select id="filter-abwesenheit-mitarbeiter" aria-label="<?= t_html('ui_absences.filter_employee_label') ?>">
+            <option value="all"><?= t_html('ui_absences.filter_all_employees') ?></option>
+            <!-- Filled dynamically -->
+        </select>
+
+        <select id="filter-abwesenheit-typ" aria-label="<?= t_html('ui_absences.filter_type_label') ?>">
+            <option value="all"><?= t_html('ui_absences.filter_all_types') ?></option>
+            <!-- Filled dynamically -->
+        </select>
+
+        <select id="filter-abwesenheit-zeitraum" aria-label="<?= t_html('ui_absences.filter_period_label') ?>">
+            <option value="all"><?= t_html('ui_absences.filter_all_periods') ?></option>
+            <option value="current-week"><?= t_html('ui_absences.filter_current_week') ?></option>
+            <option value="current-month"><?= t_html('ui_absences.filter_current_month') ?></option>
+            <option value="future"><?= t_html('ui_absences.filter_future') ?></option>
+            <option value="past"><?= t_html('ui_absences.filter_past') ?></option>
+            <option value="custom"><?= t_html('ui_absences.filter_custom') ?></option>
+        </select>
+
+        <select id="filter-abwesenheit-status" aria-label="<?= t_html('ui_absences.filter_status_label') ?>">
+            <option value="all"><?= t_html('ui_absences.filter_all_time_states') ?></option>
+            <option value="laufend"><?= t_html('ui_absences.filter_running') ?></option>
+            <option value="geplant"><?= t_html('ui_absences.filter_planned') ?></option>
+            <option value="abgelaufen"><?= t_html('ui_absences.filter_expired') ?></option>
+        </select>
+
+        <select id="filter-abwesenheit-antragsstatus" aria-label="<?= t_html('ui_absences.filter_request_status_label') ?>">
+            <option value="active"><?= t_html('ui_absences.filter_active') ?></option>
+            <option value="approved"><?= t_html('ui_absences.status_approved') ?></option>
+            <option value="requested"><?= t_html('ui_absences.status_requested') ?></option>
+            <option value="cancel_requested"><?= t_html('ui_absences.status_cancel_requested') ?></option>
+            <option value="rejected"><?= t_html('ui_absences.status_rejected') ?></option>
+            <option value="cancelled"><?= t_html('ui_absences.status_cancelled') ?></option>
+            <option value="all"><?= t_html('ui_absences.filter_all') ?></option>
+        </select>
+
+        <select id="sort-abwesenheiten" aria-label="<?= t_html('ui_absences.sort_label') ?>">
+            <option value="date-asc"><?= t_html('ui_absences.sort_date_asc') ?></option>
+            <option value="date-desc"><?= t_html('ui_absences.sort_date_desc') ?></option>
+            <option value="mitarbeiter"><?= t_html('ui_absences.sort_employee') ?></option>
+            <option value="typ"><?= t_html('ui_absences.sort_type') ?></option>
+            <option value="dauer"><?= t_html('ui_absences.sort_duration') ?></option>
+        </select>
+
+        <button id="reset-abwesenheit-filter" class="btn-secondary"><?= t_html('ui_absences.reset') ?></button>
+
+        <span class="filter-count">
+            <span id="filter-count-text"><?= t_html('ui_absences.filter_count', ['shown' => 0, 'total' => 0]) ?></span> •
+            <span id="total-days-text"><?= t_html('ui_absences.total_days', ['days' => '0 ' . t('ui_absences.days')]) ?></span>
+        </span>
+    </div>
+
+    <!-- Custom date range (only visible when the range filter is 'custom') -->
+    <div id="custom-date-range" class="abw-zeitraum" hidden>
+        <label for="custom-von"><?= t_html('ui_absences.from') ?></label>
+        <input type="date" id="custom-von">
+        <label for="custom-bis"><?= t_html('ui_absences.to') ?></label>
+        <input type="date" id="custom-bis">
+    </div>
+
+    <!-- Stat cards -->
+    <div class="stat-cards-container u-mb-20" id="stat-cards-container">
+        <!-- Filled dynamically -->
+    </div>
+    <div class="table-container">
+        <table id="abwesenheiten-table">
+            <thead>
+                <tr>
+                    <th><?= t_html('ui_absences.column_employee') ?></th>
+                    <th><?= t_html('ui_absences.column_type') ?></th>
+                    <th><?= t_html('ui_absences.column_from') ?></th>
+                    <th><?= t_html('ui_absences.column_to') ?></th>
+                    <th><?= t_html('ui_absences.column_days') ?></th>
+                    <th><?= t_html('ui_absences.column_status') ?></th>
+                    <th><?= t_html('ui_absences.column_note') ?></th>
+                    <th><?= t_html('ui_absences.column_actions') ?></th>
+                </tr>
+            </thead>
+            <tbody id="abwesenheiten-list">
+                <!-- Filled dynamically -->
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
+
+
+
+
+
+

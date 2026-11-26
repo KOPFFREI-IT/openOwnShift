@@ -1,0 +1,1882 @@
+/* ===================================================================
+   Planner (SmartShifts): compact table view
+   =================================================================== */
+
+/* Header of the planner: week selection, release and export; wraps on
+   narrow screens instead of cutting off the buttons */
+.planung-kopf {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.planung-kopf-gruppe {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.planung-titel {
+    margin: 0;
+    font-size: 20px;
+}
+
+/* Year, week and today in the header */
+.planung-auswahl {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.planung-heute {
+    padding: 6px 12px;
+    transition: all 0.2s;
+}
+
+.planung-heute:hover {
+    border-color: var(--primary-color);
+    background: var(--bg-color);
+}
+
+/* Short feedback after jumping to today */
+.planung-heute.is-bestaetigt {
+    color: var(--success-text);
+}
+
+.planung-kw-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+/* Release and export */
+.planung-kopf-knopf {
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.planung-export {
+    position: relative;
+    z-index: 1001;
+}
+
+.planung-pfeil {
+    font-size: 10px;
+}
+
+.planung-pfeil-klein {
+    font-size: 8px;
+}
+
+.planung-pfeil-abstand {
+    margin-left: 6px;
+}
+
+/* Dropdown menus of the planner (export, templates, area filter), placed
+   below the button by JS */
+.planung-dropdown {
+    position: fixed;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 10000;
+}
+
+#export-dropdown-menu {
+    min-width: 220px;
+}
+
+#vorlagen-dropdown-menu {
+    min-width: 250px;
+}
+
+.planung-dropdown-inhalt {
+    padding: 4px 0;
+}
+
+.planung-dropdown-titel {
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.planung-dropdown-optionen {
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-color);
+}
+
+.planung-dropdown-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    user-select: none;
+}
+
+.planung-dropdown-option:not(:last-child) {
+    margin-bottom: 6px;
+}
+
+.planung-checkbox {
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+}
+
+.planung-dropdown-trenner {
+    height: 1px;
+    background: var(--border-color);
+    margin: 4px 0;
+}
+
+.planung-dropdown-zahl {
+    opacity: 0.6;
+}
+
+.planung-dropdown-liste {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* Action bar: toggles and buttons left, filters right */
+.smartshifts-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 4px 8px;
+    background: var(--bg-color);
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+
+.planung-aktionen-gruppe {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.view-toggle-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.planung-schalter-text {
+    font-weight: 500;
+    color: var(--text-color);
+    font-size: 11px;
+    line-height: 1;
+}
+
+.planung-trenner-senkrecht {
+    width: 1px;
+    height: 20px;
+    background: var(--border-color);
+}
+
+.planung-aktion-knopf {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    font-size: 11px;
+    line-height: 1;
+}
+
+.planung-vorlagen {
+    position: relative;
+    display: inline-flex;
+}
+
+.planung-filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 12px;
+}
+
+.planung-filter-checkbox {
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+}
+
+.smartshifts-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+/* Day section header (vertical week view) */
+.smartshifts-day-section {
+    margin-bottom: 6px;
+}
+
+.smartshifts-day-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    color: white;
+    padding: 6px 12px;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    box-shadow: 0 1px 4px rgba(37, 99, 235, 0.2);
+}
+
+/* Area cards (grid) */
+.bereich-cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 6px;
+}
+
+/* Area card */
+.bereich-card {
+    background: var(--surface-color);
+    border-radius: 3px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+    min-height: 40px;
+    padding: 5px;
+}
+
+.bereich-card:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+}
+
+.bereich-card.collapsed .card-body {
+    display: none;
+}
+
+/* Card header */
+.card-header {
+    padding: 4px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: #f8fafc;
+    min-width: 140px;
+    max-width: 160px;
+    flex-shrink: 0;
+    justify-content: center;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+}
+
+.card-header .status-badges {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+}
+
+.card-header .badge {
+    padding: 2px 5px;
+    border-radius: 8px;
+    font-size: 9px;
+    font-weight: 600;
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+.badge-green {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.badge-orange {
+    background: #fed7aa;
+    color: #9a3412;
+}
+
+.badge-red {
+    background: #fecaca;
+    color: #991b1b;
+}
+
+.card-body {
+    padding: 2px 4px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+}
+
+.shifts-row {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    align-items: stretch;
+}
+
+/* Shift cell */
+.shift-cell {
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 4px;
+    background: var(--surface-color);
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 160px;
+    max-width: 190px;
+    flex: 1;
+}
+
+.shift-cell:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+}
+
+/* Cell status colors */
+.shift-cell-green {
+    background: #ecfdf5;
+    border-color: #10b981;
+}
+
+.shift-cell-orange {
+    background: #fff7ed;
+    border-color: #f59e0b;
+}
+
+.shift-cell-red {
+    background: #fef2f2;
+    border-color: #ef4444;
+}
+
+.shift-cell-grey {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    opacity: 0.7;
+}
+
+/* Absence conflict: overrides green with a conspicuous marking */
+.shift-cell-konflikt {
+    background: #fef3c7 !important;
+    border-color: #dc2626 !important;
+    border-width: 2px !important;
+}
+
+.shift-cell-konflikt .badge-konflikt {
+    animation: pulse-konflikt 2s infinite;
+}
+
+@keyframes pulse-konflikt {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Cell header */
+.cell-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding-bottom: 3px;
+    margin-bottom: 3px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cell-header strong {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-color);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.cell-header-top,
+.group-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+}
+
+.cell-header-main,
+.group-header-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cell-header-actions,
+.group-header-actions {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.cell-time {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.3px;
+}
+
+.cell-pause {
+    display: inline-block;
+    font-size: 10px;
+    color: var(--text-muted);
+    background: var(--bg-secondary);
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-left: 4px;
+    cursor: help;
+    font-weight: 500;
+}
+
+.cell-besetzung-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.cell-besetzung {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--primary-color);
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.cell-badges {
+    display: flex;
+    gap: 2px;
+    margin-top: 2px;
+    font-size: 9px;
+}
+
+.cell-badges .badge {
+    padding: 1px 4px;
+    background: var(--bg-color);
+    border-radius: 3px;
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+    line-height: 1.2;
+}
+
+/* Cell content */
+.cell-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 2px;
+}
+
+/* Section dividers for lead and team */
+.cell-section-divider {
+    font-size: 8px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 2px 0;
+    margin-bottom: 3px;
+    text-align: center;
+    line-height: 1;
+}
+
+/* Divider between the lead and team parts */
+.cell-lead {
+    padding-bottom: 3px;
+    margin-bottom: 3px;
+}
+
+/* No top border on dividers, the label text is enough */
+.cell-lead .cell-section-divider,
+.cell-team .cell-section-divider {
+    border-top: none;
+    padding-top: 0;
+}
+
+.cell-team {
+    padding-top: 0;
+}
+
+
+.lead-select {
+    width: 100%;
+    padding: 3px 5px;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    font-size: 11px;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.lead-select:hover {
+    border-color: var(--primary-color);
+}
+
+.chip {
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 500;
+    display: inline-block;
+    transition: all 0.2s;
+    line-height: 1.3;
+}
+
+.chip:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+/* Team dropdowns */
+.team-dropdowns {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.team-select {
+    width: 100%;
+    padding: 2px 4px;
+    border: 1px solid var(--border-color);
+    border-radius: 2px;
+    font-size: 10px;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    line-height: 1.2;
+}
+
+.team-select:hover {
+    border-color: var(--primary-color);
+}
+
+.team-select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+/* Colors of dropdown options with warnings */
+.team-select option.option-ok {
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.team-select option.option-info {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.team-select option.option-warning {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.team-select option.option-blocked {
+    background: #fecaca;
+    color: #7f1d1d;
+    font-weight: 600;
+}
+
+.team-select option.option-disabled {
+    background: #e5e7eb;
+    color: #4b5563;
+    font-style: italic;
+}
+
+/* Lead select options */
+.lead-select option.option-ok {
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.lead-select option.option-info {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.lead-select option.option-warning {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.lead-select option.option-blocked {
+    background: #fecaca;
+    color: #7f1d1d;
+    font-weight: 600;
+}
+
+/* Dropdown wrapper for the remove button */
+.team-dropdown-wrapper,
+.lead-dropdown-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    margin-bottom: 4px;
+}
+
+/* The last dropdown needs no bottom margin */
+.team-dropdown-wrapper:last-child {
+    margin-bottom: 0;
+}
+
+/* Button to remove assignments */
+.btn-remove-assignment {
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    width: 18px;
+    height: 18px;
+    font-size: 14px;
+    line-height: 1;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background-color 0.2s, transform 0.1s;
+    flex-shrink: 0;
+}
+
+.btn-remove-assignment:hover {
+    background: #dc2626;
+    transform: scale(1.1);
+}
+
+.btn-remove-assignment:active {
+    transform: scale(0.95);
+}
+
+/* Ghost assignment: deactivated or anonymized employee in an assignment */
+.team-dropdown-wrapper.ghost-assignment {
+    position: relative;
+}
+
+.team-dropdown-wrapper.ghost-assignment .team-select {
+    border-color: var(--danger-color, #ef4444);
+    background-color: #fef2f2;
+    color: #991b1b;
+}
+
+.team-select.conflict-select,
+.lead-select.conflict-select {
+    border-color: var(--danger-color, #ef4444) !important;
+    background-color: #fef2f2 !important;
+    animation: conflict-pulse 2s ease-in-out 3;
+}
+
+.lead-dropdown-wrapper.ghost-assignment .lead-select {
+    border-color: var(--danger-color, #ef4444);
+    background-color: #fef2f2;
+    color: #991b1b;
+}
+
+@keyframes conflict-pulse {
+    0%, 100% { box-shadow: none; }
+    50% { box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.3); }
+}
+
+/* Team dropdown with remove button */
+.team-dropdown-wrapper .team-select {
+    flex: 1;
+}
+
+/* Lead dropdown with remove button */
+.lead-dropdown-wrapper .lead-select {
+    flex: 1;
+}
+
+/* Cell footer (hidden) */
+.cell-footer {
+    display: none !important;
+}
+
+/* Empty state */
+/* Base form of .empty-state in requests.css */
+.empty-state svg {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 8px;
+    opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .bereich-cards-container {
+    }
+
+    .shifts-row {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .bereich-cards-container {
+    }
+
+    .bereich-card {
+        flex-direction: column;
+    }
+    
+    .card-header {
+        max-width: 100%;
+        border-left: none;
+        border-top: 4px solid var(--primary-color);
+    }
+    
+    .shifts-row {
+        flex-direction: column;
+    }
+    
+    .shift-cell,
+    .shift-group {
+        max-width: 100%;
+    }
+
+    .shift-cell {
+        min-height: auto;
+    }
+
+    .card-header {
+        min-width: 150px;
+        max-width: 150px;
+    }
+}
+
+/* ============================================================================
+   Planner navigation (week bar and day bar)
+   ============================================================================ */
+
+/* Week bar */
+.smartshifts-kw-navigation {
+    margin-bottom: 8px;
+    position: relative;
+    background: var(--bg-color);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    padding: 4px;
+    overflow: hidden;
+}
+
+.kw-list {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 2px 0;
+    scrollbar-width: none;
+}
+
+/* No scrollbar, the scroll buttons are used instead */
+.kw-list::-webkit-scrollbar {
+    display: none;
+}
+
+/* Scroll buttons of the week bar */
+.kw-scroll-btn {
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    color: var(--text-color);
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+/* At the edge of the week bar, only visible when it can scroll in that direction */
+.kw-scroll-left,
+.kw-scroll-right {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.kw-scroll-left {
+    left: 4px;
+}
+
+.kw-scroll-right {
+    right: 4px;
+}
+
+.kw-scroll-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.kw-scroll-btn:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+/* Week item */
+.kw-item {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    user-select: none;
+    line-height: 1;
+}
+
+.kw-item:hover {
+    background: var(--bg-secondary);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.kw-item.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.kw-item.active:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* Year buttons in the week bar */
+.kw-year-nav {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    background: #f8f9fa;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.kw-year-nav:hover {
+    background: white;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Day bar */
+.smartshifts-day-navigation {
+    margin-bottom: 8px;
+    background: var(--bg-color);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    padding: 4px;
+}
+
+.day-list {
+    display: flex;
+    gap: 4px;
+    justify-content: space-between;
+}
+
+/* Day item */
+.day-item {
+    flex: 1;
+    padding: 6px 8px;
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    white-space: nowrap;
+    user-select: none;
+    min-width: 100px;
+    line-height: 1;
+}
+
+.day-item:hover {
+    background: var(--bg-secondary);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.day-item.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.day-item.active:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* Responsive: mobile */
+@media (max-width: 768px) {
+    .kw-item {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .day-item {
+        padding: 10px 6px;
+        font-size: 12px;
+        min-width: 60px;
+    }
+
+    .day-list {
+        gap: 6px;
+    }
+}
+
+/* Status classes for the colored indicator */
+.kw-item.status-neutral,
+.day-item.status-neutral {
+    border-left: 4px solid #94a3b8; /* grey: no shifts */
+}
+
+.kw-item.status-empty,
+.day-item.status-empty {
+    border-left: 4px solid #ef4444; /* red: 0 % staffed */
+}
+
+.kw-item.status-low,
+.day-item.status-low {
+    border-left: 4px solid #f59e0b; /* orange: < 50 % staffed */
+}
+
+.kw-item.status-medium,
+.day-item.status-medium {
+    border-left: 4px solid #eab308; /* yellow: < 100 % staffed */
+}
+
+.kw-item.status-complete,
+.day-item.status-complete {
+    border-left: 4px solid #10b981; /* green: 100 % staffed */
+}
+
+/* Active items keep their border color */
+.kw-item.active,
+.day-item.active {
+    border-left-color: white;
+}
+
+/* ============================================================================
+   Hours sidebar: controls and sections
+   ============================================================================ */
+
+/* Sidebar controls */
+.sidebar-controls {
+    padding: 12px 16px;
+    background: #f8f9fa;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-controls .control-group {
+    margin-bottom: 8px;
+}
+
+.sidebar-controls .control-group:last-child {
+    margin-bottom: 0;
+}
+
+.sidebar-controls label {
+    font-size: 11px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-color);
+}
+
+.sidebar-controls .control-group-inline label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    margin-bottom: 0;
+}
+
+.sidebar-controls .control-group-inline input[type="checkbox"] {
+    width: auto;
+}
+
+.sidebar-controls input,
+.sidebar-controls select {
+    width: 100%;
+    padding: 6px 8px;
+    font-size: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: white;
+}
+
+.sidebar-controls input:focus,
+.sidebar-controls select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+/* Sections */
+.sidebar-section {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-section:last-child {
+    border-bottom: none;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--bg-color);
+    transition: background 0.2s;
+    user-select: none;
+}
+
+/* Only the collapsible headers of the sidebar are clickable */
+.section-header[role="button"] {
+    cursor: pointer;
+}
+
+.section-header:hover {
+    background: #f8f9fa;
+}
+
+.section-toggle {
+    font-size: 10px;
+    color: var(--text-muted);
+    min-width: 12px;
+}
+
+.section-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.section-title strong {
+    color: var(--primary-color);
+}
+
+.section-content {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.section-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.section-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.section-content::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.section-content::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* While resizing */
+.hours-sidebar.resizing {
+    user-select: none;
+}
+
+.hours-sidebar.resizing * {
+    cursor: col-resize !important;
+}
+
+/* ============================================================================
+   Area filter dropdown
+   ============================================================================ */
+
+/* Quick actions in the dropdown */
+.bereich-filter-quick-actions {
+    display: flex;
+    gap: 6px;
+    padding: 8px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-color);
+}
+
+.btn-filter-action {
+    flex: 1;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-color);
+}
+
+.btn-filter-action:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-filter-action:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* Area filter: wrap long names instead of widening the menu */
+#smartshifts-bereich-filter-menu {
+    max-width: min(320px, calc(100vw - 16px));
+}
+
+#smartshifts-bereich-filter-container {
+    position: relative;
+    min-width: 180px;
+    max-width: 260px;
+}
+
+#smartshifts-bereich-filter-button {
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    background: white;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+#smartshifts-bereich-filter-menu {
+    max-height: 300px;
+    overflow-y: auto;
+    min-width: 200px;
+}
+
+#smartshifts-bereich-filter-options {
+    padding: 4px;
+}
+
+#smartshifts-bereich-filter-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.bereich-filter-option label > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding-right: 36px; /* room for the "only" button */
+}
+
+/* Area filter options */
+.bereich-filter-option {
+    position: relative;
+    transition: background 0.2s;
+    border-radius: 4px;
+    margin: 2px 4px;
+}
+
+.bereich-filter-option:hover {
+    background: var(--bg-color);
+}
+
+.bereich-filter-option label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: background 0.2s;
+    user-select: none;
+}
+
+.bereich-filter-option label:hover {
+    background: rgba(59, 130, 246, 0.05);
+}
+
+/* "Only" button for a single area */
+.btn-isolate-bereich {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.2s, background 0.2s, transform 0.1s;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.bereich-filter-option:hover .btn-isolate-bereich {
+    opacity: 1;
+}
+
+.btn-isolate-bereich:hover {
+    background: var(--primary-hover);
+    transform: translateY(-50%) scale(1.05);
+}
+
+.btn-isolate-bereich:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+/* Checkboxes in the filter */
+.smartshifts-bereich-option {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Color box with check mark (color of the area via data-style) */
+.bereich-filter-farbe {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .btn-isolate-bereich {
+        font-size: 9px;
+        padding: 3px 6px;
+    }
+}
+
+/* ============================================================================
+   Horizontal week view: areas as rows, days as columns
+   ============================================================================ */
+
+/* Container of the horizontal week view */
+.week-horizontal-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: visible;
+}
+
+/* Area row */
+.bereich-row-horizontal {
+    background: var(--surface-color);
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    overflow: visible;
+    display: flex;
+    align-items: stretch;
+    min-height: 60px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.bereich-row-horizontal:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Area header in the row */
+.bereich-row-header {
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #f8fafc;
+    min-width: 120px;
+    max-width: 140px;
+    flex-shrink: 0;
+    justify-content: center;
+    border-right: 1px solid var(--border-color);
+}
+
+.bereich-row-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+}
+
+/* Content with the day groups */
+.bereich-row-content {
+    flex: 1;
+    min-width: 0; /* keeps the flex item from growing beyond the container */
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    padding: 6px;
+    align-items: stretch; /* all day groups equally high */
+}
+
+/* Scrollbar for horizontal scrolling */
+.bereich-row-content::-webkit-scrollbar {
+    height: 6px;
+}
+
+.bereich-row-content::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+}
+
+.bereich-row-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.bereich-row-content::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Day group (header and cells) */
+.day-group {
+    display: flex;
+    align-items: stretch; /* header and cells equally high */
+    flex-shrink: 0;
+}
+
+/* The cells container stretches as well */
+.day-group .day-cells {
+    display: flex;
+    align-items: stretch;
+}
+
+/* Day header block (colored separator) */
+.day-header-block {
+    background: linear-gradient(180deg, var(--primary-color), var(--primary-hover));
+    color: white;
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    border-radius: 4px 0 0 4px;
+    box-shadow: 2px 0 4px rgba(37, 99, 235, 0.15);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Day header on a public holiday */
+.day-header-block.day-header-feiertag {
+    background: linear-gradient(180deg, #dc2626, #b91c1c);
+    box-shadow: 2px 0 4px rgba(220, 38, 38, 0.2);
+}
+
+/* Public holiday badge in the header */
+.feiertag-badge-inline,
+.betriebsferien-badge-inline {
+    font-size: 8px;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-top: 4px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+/* Day header during company holidays */
+.day-header-block.day-header-betriebsferien {
+    background: linear-gradient(180deg, #f97316, #ea580c);
+    box-shadow: 2px 0 4px rgba(249, 115, 22, 0.2);
+}
+
+/* Shift cells of a day */
+.day-cells {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 0 4px 4px 0;
+    align-items: stretch; /* all cells equally high */
+    flex-shrink: 0;
+}
+
+/* Shift cells in the horizontal layout */
+.week-horizontal-container .shift-cell {
+    min-width: 150px;
+    max-width: 180px;
+    height: auto;
+    align-self: stretch;
+}
+
+.week-horizontal-container .shift-group {
+    min-width: 200px;
+    max-width: 360px;
+    height: auto;
+    align-self: stretch;
+}
+
+/* Week layout toggle (only visible in the week view) */
+#week-layout-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+#week-layout-toggle:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* Responsive: smaller screens */
+@media (max-width: 1200px) {
+    .bereich-row-header {
+        min-width: 100px;
+        max-width: 120px;
+    }
+    
+    .bereich-row-header h3 {
+        font-size: 13px;
+    }
+    
+    .day-header-block {
+        min-width: 24px;
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+    
+    .week-horizontal-container .shift-cell {
+        min-width: 140px;
+        max-width: 160px;
+    }
+}
+
+@media (max-width: 768px) {
+    .bereich-row-horizontal {
+        flex-direction: column;
+    }
+    
+    .bereich-row-header {
+        max-width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    
+    .day-header-block {
+        writing-mode: horizontal-tb;
+        text-orientation: initial;
+        min-width: auto;
+        padding: 6px 10px;
+        border-radius: 4px 4px 0 0;
+    }
+    
+    .day-group {
+        flex-direction: column;
+    }
+    
+    .day-cells {
+        border-radius: 0 0 4px 4px;
+        flex-direction: column;
+    }
+    
+    .week-horizontal-container .shift-cell,
+    .week-horizontal-container .shift-group {
+        max-width: 100%;
+        min-width: 100%;
+    }
+}
+
+/* ====================================== */
+/* Shift groups (time variants) */
+/* ====================================== */
+
+.shift-group {
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0;
+    background: var(--surface-color);
+    transition: all 0.2s;
+    min-width: 190px;
+    max-width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    flex: 1;
+    border-left-width: 3px;
+    border-left-style: double;
+}
+
+.shift-group:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+}
+
+.shift-group.shift-cell-green {
+    background: #ecfdf5;
+    border-color: #10b981;
+}
+
+.shift-group.shift-cell-orange {
+    background: #fff7ed;
+    border-color: #f59e0b;
+}
+
+.shift-group.shift-cell-red {
+    background: #fef2f2;
+    border-color: #ef4444;
+}
+
+.shift-group.shift-cell-grey {
+    background: var(--surface-color);
+    border-color: var(--border-color);
+}
+
+.shift-group-konflikt .badge-konflikt {
+    animation: pulse-konflikt 2s infinite;
+}
+
+.group-header {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 4px 4px 0 0;
+}
+
+/* Group header built like .cell-header-top/-main/-actions */
+
+.group-label {
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+}
+
+.group-time {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: var(--font-mono, monospace);
+}
+
+.group-variants-interactive {
+    display: flex;
+    flex-direction: column;
+}
+
+.group-variant-cell {
+    padding: 6px 8px;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.group-variant-cell:last-child {
+    border-bottom: none;
+}
+
+.group-variant-cell.variant-status-green {
+    background: rgba(16, 185, 129, 0.04);
+}
+
+.group-variant-cell.variant-status-orange {
+    background: rgba(245, 158, 11, 0.04);
+}
+
+.group-variant-cell.variant-status-red {
+    background: rgba(239, 68, 68, 0.04);
+}
+
+.variant-cell-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.variant-cell-time {
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-mono, monospace);
+    color: var(--text-color);
+}
+
+.variant-cell-name {
+    font-family: var(--font-sans, -apple-system, sans-serif);
+    font-weight: 600;
+    font-size: 10px;
+    color: var(--text-color);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-bottom: 1px;
+}
+
+.variant-cell-besetzung {
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+.group-variant-edit {
+    padding: 8px 0;
+}
+
+.btn-remove-variant {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--danger-color, #dc2626);
+    cursor: pointer;
+    font-size: 16px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: all 0.2s;
+}
+
+.btn-remove-variant:hover {
+    background: var(--danger-color, #dc2626);
+    color: white;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+    .shift-group.shift-cell-green {
+        background: rgba(16, 185, 129, 0.1);
+    }
+    .shift-group.shift-cell-orange {
+        background: rgba(245, 158, 11, 0.1);
+    }
+    .shift-group.shift-cell-red {
+        background: rgba(239, 68, 68, 0.1);
+    }
+    .group-header {
+        background: rgba(255, 255, 255, 0.03);
+    }
+    .group-variant-cell.variant-status-green {
+        background: rgba(16, 185, 129, 0.06);
+    }
+    .group-variant-cell.variant-status-orange {
+        background: rgba(245, 158, 11, 0.06);
+    }
+    .group-variant-cell.variant-status-red {
+        background: rgba(239, 68, 68, 0.06);
+    }
+}
+
+/* Own color of a shift (different from the area) */
+.schicht-farbpunkt {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+/* Weekdays of the quick creation: the hidden checkbox gets the keyboard
+   focus, visible on the label */
+.quick-wochentag-label:has(.quick-wochentag:focus-visible) {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 1px;
+}
+
+/* Color of the area as the left border of the card or row (color via data-style) */
+.bereich-card.bereich-farbrand,
+.bereich-row-horizontal.bereich-farbrand {
+    border-left-width: 4px;
+    border-left-style: solid;
+}
+
+/* Day notes above the area cards */
+.day-notes-container {
+    padding: 0 8px;
+}
+
+/* Conflict badge (absences) in cards and cells */
+#smartshifts-container .badge-konflikt {
+    background: #dc2626;
+    color: white;
+}
+
+/* Shift without required staff */
+.zelle-kein-bedarf {
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+/* Notes and events of the week or the day */
+.smartshifts-wochennotizen {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 1px solid #f59e0b;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.wochennotizen-symbol {
+    font-size: 18px;
+}
+
+.wochennotizen-liste {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.wochennotiz {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.wochennotiz-titel,
+.tagesnotiz-text {
+    color: #92400e;
+}
+
+.wochennotiz-text,
+.tagesnotiz-titel {
+    color: #78350f;
+}
+
+/* Color of the day note via data-style (background with transparency, border) */
+.smartshifts-tagesnotiz {
+    border-left: 3px solid;
+    padding: 8px 10px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.smartshifts-event {
+    background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+    border-left: 3px solid #8b5cf6;
+    padding: 8px 10px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.event-kopf {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.event-titel {
+    color: #5b21b6;
+}
+
+.event-zeit {
+    font-size: 11px;
+    color: #6d28d9;
+}
+
+.event-text {
+    color: #7c3aed;
+}

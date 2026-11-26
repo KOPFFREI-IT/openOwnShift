@@ -1,0 +1,67 @@
+            <!-- TAB: Settings -->
+            <section id="tab-email" class="tab-content">
+                <h2><?= t_html('ui_settings.title') ?></h2>
+
+                <!-- Setup wizard: visible only until it has run once -->
+                <div class="einrichtung-start" data-rollen="admin" hidden>
+                    <div class="einrichtung-start-text">
+                        <strong><?= t_html('ui_settings.setup_widget_title') ?></strong>
+                        <small><?= t_html('ui_settings.setup_widget_text') ?></small>
+                    </div>
+                    <button type="button" id="einrichtung-starten" class="btn-primary"><?= t_html('ui_settings.setup_widget_start') ?></button>
+                </div>
+
+                <!-- Sub-tab navigation -->
+                <div class="settings-subtabs">
+                    <button type="button" class="settings-subtab active" data-subtab="rollen">
+                        <?= t_html('ui_settings.subtab_roles') ?>
+                    </button>
+                    <button type="button" class="settings-subtab" data-subtab="schichten">
+                        <?= t_html('ui_settings.subtab_shifts') ?>
+                    </button>
+                    <button type="button" class="settings-subtab" data-subtab="feiertage">
+                        <?= t_html('ui_settings.subtab_holidays') ?>
+                    </button>
+                    <button type="button" class="settings-subtab" data-subtab="kalender">
+                        <?= t_html('ui_settings.subtab_calendar') ?>
+                    </button>
+                    <button type="button" class="settings-subtab" data-subtab="display">
+                        <?= t_html('ui_settings.subtab_display') ?>
+                    </button>
+                    <button type="button" class="settings-subtab" data-subtab="arbeitszeit">
+                        <?= t_html('ui_settings.subtab_working_time') ?>
+                    </button>
+                    <button type="button" class="settings-subtab" data-subtab="email">
+                        <?= t_html('ui_settings.subtab_email') ?>
+                    </button>
+                    <button type="button" class="settings-subtab" data-subtab="branding">
+                        <?= t_html('ui_settings.subtab_branding') ?>
+                    </button>
+                    <button type="button" class="settings-subtab" data-subtab="backup">
+                        <?= t_html('ui_settings.subtab_backup') ?>
+                    </button>
+                    <button type="button" class="settings-subtab" data-subtab="sicherheit">
+                        <?= t_html('ui_settings.subtab_security') ?>
+                    </button>
+                    <button type="button" class="settings-subtab" data-subtab="datenpflege">
+                        <?= t_html('ui_settings.subtab_cleanup') ?>
+                    </button>
+                    <button type="button" class="settings-subtab" data-subtab="protokoll">
+                        <?= t_html('ui_settings.subtab_audit') ?>
+                    </button>
+                </div>
+
+                <?php include __DIR__ . '/einstellungen/rollen.html'; ?>
+                <?php include __DIR__ . '/einstellungen/schichten.html'; ?>
+                <?php include __DIR__ . '/einstellungen/feiertage.html'; ?>
+                <?php include __DIR__ . '/einstellungen/kalender.html'; ?>
+                <?php include __DIR__ . '/einstellungen/display.html'; ?>
+                <?php include __DIR__ . '/einstellungen/arbeitszeit.html'; ?>
+                <?php include __DIR__ . '/einstellungen/email.html'; ?>
+                <?php include __DIR__ . '/einstellungen/branding.html'; ?>
+                <?php include __DIR__ . '/einstellungen/backup.html'; ?>
+                <?php include __DIR__ . '/einstellungen/sicherheit.html'; ?>
+                <?php include __DIR__ . '/einstellungen/datenpflege.html'; ?>
+                <?php include __DIR__ . '/einstellungen/protokoll.html'; ?>
+
+            </section>

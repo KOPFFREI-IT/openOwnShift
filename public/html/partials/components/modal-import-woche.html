@@ -1,0 +1,115 @@
+<!-- Dialog: import from another week -->
+<div id="modal-import-week" class="modal">
+    <div class="modal-content modal-w-700">
+        <div class="modal-header">
+            <h3><?= t_html('ui_templates.import_title') ?></h3>
+            <button type="button" class="modal-close" data-action="schliessen" aria-label="<?= t_html('ui_app.close') ?>">&times;</button>
+        </div>
+        
+        <div class="modal-body">
+            <form id="form-import-week">
+                <!-- Target -->
+                <div class="vorlagen-info-box">
+                    <strong><?= t_html('ui_templates.target_label') ?></strong> <span id="import-target-display"><?= t_html('ui_templates.week_empty') ?></span>
+                </div>
+                
+                <!-- Source -->
+                <div class="form-section">
+                    <h4><?= t_html('ui_templates.import_choose_source') ?></h4>
+                    
+                    <div class="radio-group">
+                        <label class="import-source">
+                            <input type="radio" name="quelle-typ" value="last_week" checked>
+                            <div>
+                                <div class="u-bold"><?= t_html('ui_templates.import_last_week') ?></div>
+                                <div class="vorlagen-info-meta" id="letzte-woche-info"><?= t_html('ui_templates.week_empty') ?></div>
+                            </div>
+                        </label>
+                        
+                        <label class="import-source">
+                            <input type="radio" name="quelle-typ" value="week">
+                            <div class="u-grow">
+                                <div class="u-bold"><?= t_html('ui_templates.import_specific_week') ?></div>
+                                <div class="u-flex u-gap-12 u-mt-8">
+                                    <div>
+                                        <label for="quelle-kw" class="u-text-12 u-muted"><?= t_html('ui_templates.week_short') ?></label>
+                                        <input type="number" id="quelle-kw" class="import-kw" min="1" max="53" placeholder="48">
+                                    </div>
+                                    <div>
+                                        <label for="quelle-jahr" class="u-text-12 u-muted"><?= t_html('ui_templates.year') ?></label>
+                                        <input type="number" id="quelle-jahr" class="import-jahr" min="2020" placeholder="2025">
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+                        
+                        <label class="import-source">
+                            <input type="radio" name="quelle-typ" value="day">
+                            <div class="u-grow">
+                                <div class="u-bold"><?= t_html('ui_templates.import_specific_day') ?></div>
+                                <div class="u-mt-8">
+                                    <input type="date" id="quelle-datum" class="u-w-full">
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Target day (visible only for source_type "day") -->
+                <div id="ziel-tag-section" class="form-section" hidden>
+                    <h4><?= t_html('ui_templates.import_target_day') ?></h4>
+                    <div class="import-target-day">
+                        <div class="u-mb-8">
+                            <input type="date" id="ziel-datum" class="u-w-full">
+                        </div>
+                        <div class="vorlagen-info-meta">
+                            <?= t_html('ui_templates.import_target_day_hint') ?>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Options -->
+                <div class="form-section">
+                    <h4><?= t_html('ui_templates.import_options') ?></h4>
+                    
+                    <div class="import-options">
+                        <label class="import-option">
+                            <input type="checkbox" id="import-nur-struktur" checked>
+                            <div>
+                                <div class="u-medium"><?= t_html('ui_templates.import_structure_only') ?></div>
+                                <div class="vorlagen-info-meta"><?= t_html('ui_templates.import_structure_only_hint') ?></div>
+                            </div>
+                        </label>
+                        
+                        <label class="import-option">
+                            <input type="checkbox" id="import-mit-mitarbeitern">
+                            <div>
+                                <div class="u-medium"><?= t_html('ui_templates.import_with_employees') ?></div>
+                                <div class="vorlagen-info-meta"><?= t_html('ui_templates.import_with_employees_hint') ?></div>
+                            </div>
+                        </label>
+                        
+                        <label class="import-option">
+                            <input type="checkbox" id="import-vorhandene-loeschen">
+                            <div>
+                                <div class="u-medium"><?= t_html('ui_templates.import_delete_existing') ?></div>
+                                <div class="vorlagen-warning u-text-13"><?= t_html('ui_templates.import_delete_warning') ?></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Preview -->
+                <div id="import-preview" class="vorlagen-summary" hidden>
+                    <div class="vorlagen-summary-title"><?= t_html('ui_templates.preview_heading') ?></div>
+                    <div id="import-preview-content" class="vorlagen-summary-text"></div>
+                </div>
+            </form>
+        </div>
+        
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" data-action="schliessen"><?= t_html('ui_templates.cancel') ?></button>
+            <button type="submit" form="form-import-week" class="btn-primary"><?= t_html('ui_templates.import_button') ?></button>
+        </div>
+    </div>
+</div>

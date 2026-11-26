@@ -1,0 +1,159 @@
+<!-- Dialog: add/edit public holiday -->
+<div id="modal-feiertag" class="modal">
+    <div class="modal-content modal-w-500">
+        <div class="feiertag-dialog-kopf">
+            <h3 class="feiertag-dialog-titel"><?= t_html('ui_holidays.add') ?></h3>
+            <button type="button" id="close-feiertag-modal" class="btn-icon" title="<?= t_html('ui_holidays.close') ?>">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+
+        <form id="form-feiertag">
+            <div class="form-group">
+                <label for="feiertag-datum"><?= t_html('ui_holidays.date_label') ?></label>
+                <input type="date" id="feiertag-datum" required>
+            </div>
+
+            <div class="form-group">
+                <label for="feiertag-name"><?= t_html('ui_holidays.name_label') ?></label>
+                <input type="text" id="feiertag-name" placeholder="<?= t_html('ui_holidays.name_placeholder') ?>" required>
+            </div>
+
+            <div class="form-group">
+                <label for="feiertag-bundesland"><?= t_html('ui_holidays.state_label') ?></label>
+                <select id="feiertag-bundesland">
+                    <option value=""><?= t_html('ui_holidays.nationwide_all') ?></option>
+                    <option value="BW"><?= t_html('ui_holidays.state_bw') ?></option>
+                    <option value="BY"><?= t_html('ui_holidays.state_by') ?></option>
+                    <option value="BE"><?= t_html('ui_holidays.state_be') ?></option>
+                    <option value="BB"><?= t_html('ui_holidays.state_bb') ?></option>
+                    <option value="HB"><?= t_html('ui_holidays.state_hb') ?></option>
+                    <option value="HH"><?= t_html('ui_holidays.state_hh') ?></option>
+                    <option value="HE"><?= t_html('ui_holidays.state_he') ?></option>
+                    <option value="MV"><?= t_html('ui_holidays.state_mv') ?></option>
+                    <option value="NI"><?= t_html('ui_holidays.state_ni') ?></option>
+                    <option value="NW"><?= t_html('ui_holidays.state_nw') ?></option>
+                    <option value="RP"><?= t_html('ui_holidays.state_rp') ?></option>
+                    <option value="SL"><?= t_html('ui_holidays.state_sl') ?></option>
+                    <option value="SN"><?= t_html('ui_holidays.state_sn') ?></option>
+                    <option value="ST"><?= t_html('ui_holidays.state_st') ?></option>
+                    <option value="SH"><?= t_html('ui_holidays.state_sh') ?></option>
+                    <option value="TH"><?= t_html('ui_holidays.state_th') ?></option>
+                </select>
+                <small class="u-muted u-text-12">
+                    <?= t_html('ui_holidays.state_label_hint') ?>
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label class="check-inline u-pointer">
+                    <input type="checkbox" id="feiertag-wiederkehrend">
+                    <span><?= t_html('ui_holidays.recurring_label') ?></span>
+                </label>
+                <small class="u-muted u-text-12">
+                    <?= t_html('ui_holidays.recurring_hint') ?>
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label class="check-inline u-pointer">
+                    <input type="checkbox" id="feiertag-halber-tag">
+                    <span><?= t_html('ui_holidays.half_day_label') ?></span>
+                </label>
+                <small class="u-muted u-text-12">
+                    <?= t_html('ui_holidays.half_day_hint') ?>
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label class="check-inline u-pointer">
+                    <input type="checkbox" id="feiertag-aktiv" checked>
+                    <span><?= t_html('ui_holidays.active_label') ?></span>
+                </label>
+            </div>
+
+            <div class="modal-actions">
+                <button type="submit" class="btn-primary"><?= t_html('ui_holidays.save') ?></button>
+                <button type="button" class="btn-secondary" id="cancel-feiertag"><?= t_html('ui_holidays.cancel') ?></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Dialog: import public holidays -->
+<div id="modal-feiertage-import" class="modal">
+    <div class="modal-content modal-w-600">
+        <div class="feiertag-dialog-kopf">
+            <h3 class="feiertag-dialog-titel"><?= t_html('ui_holidays.import') ?></h3>
+            <button type="button" id="close-import-modal" class="btn-icon" title="<?= t_html('ui_holidays.close') ?>">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="feiertag-import-quelle">
+            <p class="u-muted u-mb-10">
+                <?= str_replace('{link}', '<a href="https://feiertage-api.de" target="_blank" rel="noopener">feiertage-api.de</a>', t_html('ui_holidays.import_source')) ?>
+            </p>
+            <p class="u-muted u-text-13">
+                <span class="feiertag-import-klein"><?= t_html('ui_holidays.import_disclaimer') ?></span><br>
+                <span class="feiertag-import-klein"><?= str_replace('{link}', '<a href="https://feiertage-api.de" target="_blank" rel="noopener">' . t_html('ui_holidays.import_donate_link') . '</a>', t_html('ui_holidays.import_donate')) ?></span>
+            </p>
+        </div>
+
+        <div class="feiertag-import-auswahl">
+            <div class="form-group">
+                <label for="import-jahr"><?= t_html('ui_holidays.year_label') ?></label>
+                <select id="import-jahr"></select>
+            </div>
+
+            <div class="form-group">
+                <label for="import-bundesland"><?= t_html('ui_holidays.state_label') ?></label>
+                <select id="import-bundesland">
+                    <option value=""><?= t_html('ui_holidays.all_states') ?></option>
+                    <option value="BW"><?= t_html('ui_holidays.state_bw') ?></option>
+                    <option value="BY"><?= t_html('ui_holidays.state_by') ?></option>
+                    <option value="BE"><?= t_html('ui_holidays.state_be') ?></option>
+                    <option value="BB"><?= t_html('ui_holidays.state_bb') ?></option>
+                    <option value="HB"><?= t_html('ui_holidays.state_hb') ?></option>
+                    <option value="HH"><?= t_html('ui_holidays.state_hh') ?></option>
+                    <option value="HE"><?= t_html('ui_holidays.state_he') ?></option>
+                    <option value="MV"><?= t_html('ui_holidays.state_mv') ?></option>
+                    <option value="NI"><?= t_html('ui_holidays.state_ni') ?></option>
+                    <option value="NW"><?= t_html('ui_holidays.state_nw') ?></option>
+                    <option value="RP"><?= t_html('ui_holidays.state_rp') ?></option>
+                    <option value="SL"><?= t_html('ui_holidays.state_sl') ?></option>
+                    <option value="SN"><?= t_html('ui_holidays.state_sn') ?></option>
+                    <option value="ST"><?= t_html('ui_holidays.state_st') ?></option>
+                    <option value="SH"><?= t_html('ui_holidays.state_sh') ?></option>
+                    <option value="TH"><?= t_html('ui_holidays.state_th') ?></option>
+                </select>
+            </div>
+        </div>
+
+        <button type="button" id="btn-import-preview" class="btn-secondary u-mb-20">
+            <?= t_html('ui_holidays.load_preview') ?>
+        </button>
+
+        <div id="import-preview-container" hidden>
+            <p id="import-count-info" class="u-text-13 u-muted u-mb-10"></p>
+            
+            <div id="import-preview-list" class="feiertag-import-liste">
+                <!-- Filled dynamically -->
+            </div>
+        </div>
+
+        <div class="modal-actions u-mt-20">
+            <button type="button" id="btn-import-execute" class="btn-primary" hidden>
+                <?= t_html('ui_holidays.import_selected') ?>
+            </button>
+            <button type="button" class="btn-secondary" id="cancel-import"><?= t_html('ui_holidays.cancel') ?></button>
+        </div>
+    </div>
+</div>
+

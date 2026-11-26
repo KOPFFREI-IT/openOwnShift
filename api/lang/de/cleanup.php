@@ -1,0 +1,27 @@
+<?php
+/** Texts for data cleanup and retention (DataCleanupController); CSV headers separated by semicolons */
+return [
+    'schedule_label' => 'Dienstpläne & Zuweisungen',
+    'schedule_description' => 'Wochenschichten, Zuweisungen und Schichtleitungen vergangener Wochen',
+    'schedule_csv_header' => 'ID;Jahr;KW;Mitarbeiter-ID;Mitarbeiter;Schicht-ID;Schicht;Datum;Schichtleitung',
+    'absences_label' => 'Abwesenheiten & Urlaube',
+    'absences_description' => 'Vergangene Abwesenheiten und Urlaubsanträge',
+    'absences_csv_header' => 'ID;Mitarbeiter-ID;Mitarbeiter;Typ;Von;Bis;Status;Notiz',
+    'allowances_label' => 'Urlaubskontingente',
+    'allowances_description' => 'Jährliche Urlaubskontingente vergangener Jahre',
+    'allowances_csv_header' => 'ID;Mitarbeiter-ID;Mitarbeiter;Typ-ID;Jahr;Jahresanspruch;Übertrag;Genommen;Geplant',
+    'messages_label' => 'Nachrichten & Benachrichtigungen',
+    'messages_description' => 'Alte Nachrichten; angeheftete, noch gültige und unbefristete aktive Ankündigungen bleiben',
+    'messages_csv_header' => 'ID;Typ;Titel;Erstellt von;Erstellt am',
+    'release_changes_label' => 'Änderungsprotokoll der Freigaben',
+    'release_changes_description' => 'Änderungen an freigegebenen Wochen, die bereits gemeldet wurden oder alt sind',
+    'release_changes_csv_header' => 'ID;Jahr;KW;Änderung;Geändert am',
+    'months_too_few' => 'Mindestens 6 Monate müssen beibehalten werden',
+    'categories_required' => 'Mindestens eine Kategorie muss ausgewählt werden (Liste der Kategorien)',
+    'category_unknown' => 'Unbekannte Kategorie: {categories}',
+    'confirm_required' => 'Bestätigung erforderlich (confirm: true)',
+    'category_invalid' => 'Ungültige Kategorie',
+    'size_unknown' => 'Unbekannt',
+    'retention_too_short' => 'Mindestens 6 Monate Aufbewahrungsfrist erforderlich',
+    'retention_too_long' => 'Maximal 120 Monate (10 Jahre) Aufbewahrungsfrist',
+];

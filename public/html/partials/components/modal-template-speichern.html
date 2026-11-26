@@ -1,0 +1,60 @@
+<!-- Dialog: save the week as a template -->
+<div id="modal-save-template" class="modal">
+    <div class="modal-content modal-w-600">
+        <div class="modal-header">
+            <h3><?= t_html('ui_templates.save_title') ?></h3>
+            <button type="button" class="modal-close" data-action="schliessen" aria-label="<?= t_html('ui_app.close') ?>">&times;</button>
+        </div>
+        
+        <div class="modal-body">
+            <form id="form-save-template">
+                <div class="form-group">
+                    <label for="template-name"><?= t_html('ui_templates.name_required') ?></label>
+                    <input 
+                        type="text" 
+                        id="template-name" 
+                        required 
+                        placeholder="<?= t_html('ui_templates.name_placeholder') ?>"
+                        autocomplete="off"
+                    >
+                    <small class="u-muted"><?= t_html('ui_templates.name_hint') ?></small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="template-description"><?= t_html('ui_templates.description') ?></label>
+                    <textarea 
+                        id="template-description" 
+                        rows="3" 
+                        placeholder="<?= t_html('ui_templates.description_placeholder') ?>"
+                    ></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="check-label">
+                        <input type="checkbox" id="template-favorit">
+                        <span><?= t_html('ui_templates.mark_favorite') ?></span>
+                    </label>
+                    <small class="u-muted"><?= t_html('ui_templates.favorite_hint') ?></small>
+                </div>
+                
+                <div class="vorlagen-summary u-mt-20">
+                    <div class="vorlagen-summary-title"><?= t_html('ui_templates.preview_heading') ?></div>
+                    <div class="vorlagen-summary-text">
+                        <div><?= t_html('ui_templates.source_label') ?> <strong id="save-template-source"><?= t_html('ui_templates.week_empty') ?></strong></div>
+                        <div><?= t_html('ui_templates.shifts_label') ?> <strong id="save-template-count">0</strong></div>
+                        <div><?= t_html('ui_templates.hours_total_label') ?> <strong id="save-template-hours">0h</strong></div>
+                    </div>
+                    <div class="vorlagen-summary-hint" id="save-template-hint">
+                        <?= t_html('ui_templates.save_hint') ?>
+                    </div>
+                </div>
+            </form>
+        </div>
+        
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" data-action="schliessen"><?= t_html('ui_templates.cancel') ?></button>
+            <button type="submit" form="form-save-template" class="btn-primary"><?= t_html('ui_templates.save_button') ?></button>
+        </div>
+    </div>
+</div>
+

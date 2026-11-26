@@ -1,0 +1,25 @@
+parameters:
+    level: 5
+    phpVersion: 80300
+    paths:
+        - api/controllers
+        - api/services
+        - api/core
+        - api/middleware
+        - api/helpers
+        - api/config
+        - api/bootstrap.php
+        - api/index.php
+        - migrations
+        - public/api.php
+        - public/favicon.php
+        - public/index.php
+        - tools
+        - exports
+    # Bundled libraries only for symbol resolution
+    scanDirectories:
+        - lib
+    excludePaths:
+        - vendor
+        - 99-tests
+    treatPhpDocTypesAsCertain: false

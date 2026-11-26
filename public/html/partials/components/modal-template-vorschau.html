@@ -1,0 +1,47 @@
+<!-- Dialog: template preview -->
+<div id="modal-template-vorschau" class="modal">
+    <div class="modal-content modal-w-700 vorschau-dialog">
+        <div class="modal-header">
+            <h3 id="vorschau-template-name"><?= t_html('ui_templates.preview_title') ?></h3>
+            <button type="button" class="modal-close" data-action="schliessen" aria-label="<?= t_html('ui_app.close') ?>">&times;</button>
+        </div>
+        
+        <div class="modal-body">
+            <!-- Template info -->
+            <div id="vorschau-info">
+                <div>
+                    <div class="vorschau-kennzahl-label"><?= t_html('ui_templates.shifts_word') ?></div>
+                    <div class="vorschau-kennzahl" id="vorschau-schichten-count">0</div>
+                </div>
+                <div>
+                    <div class="vorschau-kennzahl-label"><?= t_html('ui_templates.hours') ?></div>
+                    <div class="vorschau-kennzahl" id="vorschau-stunden">0h</div>
+                </div>
+                <div>
+                    <div class="vorschau-kennzahl-label"><?= t_html('ui_templates.staff_needed') ?></div>
+                    <div class="vorschau-kennzahl" id="vorschau-ma-count">0</div>
+                </div>
+                <div>
+                    <div class="vorschau-kennzahl-label"><?= t_html('ui_templates.leads') ?></div>
+                    <div class="vorschau-kennzahl vorschau-kennzahl--leads" id="vorschau-leads-count">0</div>
+                </div>
+                <div class="vorschau-beschreibung">
+                    <div class="vorschau-kennzahl-label"><?= t_html('ui_templates.description') ?></div>
+                    <div class="u-text-14" id="vorschau-beschreibung">-</div>
+                </div>
+            </div>
+            
+            <!-- Shifts by area and weekday -->
+            <div id="vorschau-schichten-container">
+                <!-- Filled by script -->
+            </div>
+        </div>
+        
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" data-action="schliessen"><?= t_html('ui_templates.close') ?></button>
+            <button type="button" class="btn-primary" data-action="anwenden">
+                <?= t_html('ui_templates.apply_template') ?>
+            </button>
+        </div>
+    </div>
+</div>

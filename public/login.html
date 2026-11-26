@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.php">
+    <title data-i18n="login.title">Login - OwnShift</title>
+    <link rel="stylesheet" href="css/pages/login.css">
+    <link rel="stylesheet" href="css/components/utilities.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo-section">
+            <div class="logo logo-plain" id="app-logo">
+                <img src="favicon.svg" alt="Logo" data-i18n-alt="common.logo_alt">
+            </div>
+            <h1 id="app-name">OwnShift</h1>
+        </div>
+
+        <div id="alert" class="alert" role="alert" hidden></div>
+
+        <form id="login-form" novalidate>
+            <div class="form-group">
+                <label for="username" data-i18n="login.username">Benutzername oder E-Mail</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    required 
+                    autocomplete="username"
+                    autofocus
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password" data-i18n="login.password">Passwort</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    required 
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="remember" name="remember">
+                <label for="remember" data-i18n="login.remember">Angemeldet bleiben</label>
+            </div>
+
+            <button type="submit" class="btn-primary" id="submit-btn" data-i18n="login.submit">Anmelden</button>
+        </form>
+
+        <div class="loading" id="loading" role="status">
+            <div class="spinner"></div>
+        </div>
+
+        <div class="footer-links">
+            <a href="#" id="forgot-password" data-i18n="login.forgot_password">Passwort vergessen?</a>
+        </div>
+        <p class="lizenzhinweis"><span data-i18n="login.license_hint">Freie Software unter der</span> <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL 3.0</a><span data-i18n="login.license_hint_after">, ohne Gewährleistung.</span> <a data-quelltext href="#" target="_blank" rel="noopener" hidden data-i18n="login.source">Quelltext</a></p>
+    </div>
+
+    <script src="auth.js"></script>
+    <script type="module" src="js/seiten/login.js"></script>
+</body>
+</html>

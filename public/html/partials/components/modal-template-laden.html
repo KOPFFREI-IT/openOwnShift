@@ -1,0 +1,62 @@
+<!-- Dialog: apply a template to a week -->
+<div id="modal-template-laden" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><?= t_html('ui_templates.load_title') ?></h3>
+            <button type="button" class="modal-close" data-action="schliessen" aria-label="<?= t_html('ui_app.close') ?>">&times;</button>
+        </div>
+        
+        <div class="modal-body">
+            <form id="form-template-laden">
+                <!-- Template info -->
+                <div class="vorlagen-info-box">
+                    <div class="vorlagen-info-title" id="load-template-name">-</div>
+                    <div class="vorlagen-info-meta">
+                        <span id="load-template-count">0</span> <?= t_html('ui_templates.shifts_word') ?>, 
+                        <span id="load-template-hours">0h</span>
+                    </div>
+                </div>
+                
+                <!-- Target week -->
+                <div class="form-group">
+                    <label><?= t_html('ui_templates.target_week') ?></label>
+                    <div class="u-flex u-gap-12 u-items-center">
+                        <div class="u-grow">
+                            <label for="load-target-kw" class="field-label"><?= t_html('ui_templates.week_short') ?></label>
+                            <input type="number" id="load-target-kw" min="1" max="53" required>
+                        </div>
+                        <div class="u-grow">
+                            <label for="load-target-jahr" class="field-label"><?= t_html('ui_templates.year') ?></label>
+                            <input type="number" id="load-target-jahr" min="2020" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Options -->
+                <div class="form-group">
+                    <label class="check-label">
+                        <input type="checkbox" id="load-ueberschreiben">
+                        <span><?= t_html('ui_templates.load_delete_existing') ?></span>
+                    </label>
+                    <small class="vorlagen-warning"><?= t_html('ui_templates.load_delete_warning') ?></small>
+                </div>
+                
+                <!-- Hint depending on the target week -->
+                <div class="load-hint" id="load-hint">
+                    <div class="load-hint-title" id="load-hint-title">
+                        <?= t_html('ui_templates.load_hint_add_title') ?>
+                    </div>
+                    <div class="load-hint-text" id="load-hint-text">
+                        <?= t_html('ui_templates.load_hint_add_text') ?>
+                    </div>
+                </div>
+            </form>
+        </div>
+        
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" data-action="schliessen"><?= t_html('ui_templates.cancel') ?></button>
+            <button type="submit" form="form-template-laden" class="btn-primary"><?= t_html('ui_templates.load_title') ?></button>
+        </div>
+    </div>
+</div>
+

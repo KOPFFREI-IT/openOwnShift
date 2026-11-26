@@ -1,0 +1,140 @@
+<!-- Sub-tab: calendar -->
+<div id="settings-subtab-kalender" class="settings-subtab-content" hidden>
+    <div class="settings-page settings-page-wide">
+
+        <!-- Section 1: calendar settings -->
+        <div class="settings-block-lg">
+            <h3 class="settings-title"><?= t_html('ui_settings.calendar_title') ?></h3>
+            <p class="settings-intro">
+                <?= t_html('ui_settings.calendar_intro') ?>
+            </p>
+
+            <form id="form-kalender-config">
+                <div class="settings-card u-grid u-gap-15">
+                    <label class="settings-check settings-check-lg">
+                        <input type="checkbox" id="kalender-abwesenheiten">
+                        <span><?= t_html('ui_settings.calendar_own_absences') ?></span>
+                    </label>
+
+                    <label class="settings-check settings-check-lg">
+                        <input type="checkbox" id="kalender-kollegen">
+                        <span><?= t_html('ui_settings.calendar_colleagues') ?></span>
+                    </label>
+
+                    <label class="settings-check settings-check-lg">
+                        <input type="checkbox" id="kalender-lead">
+                        <span id="label-kalender-lead"><?= t_html('ui_settings.calendar_lead') ?></span>
+                    </label>
+
+                    <div class="u-flex u-items-center u-gap-10">
+                        <label for="kalender-vergangene-wochen" class="u-nowrap"><?= t_html('ui_settings.calendar_past_weeks') ?></label>
+                        <select id="kalender-vergangene-wochen" class="settings-select-120">
+                            <option value="1"><?= t_html('ui_settings.calendar_1_week') ?></option>
+                            <option value="2"><?= t_html('ui_settings.calendar_2_weeks') ?></option>
+                            <option value="3"><?= t_html('ui_settings.calendar_3_weeks') ?></option>
+                            <option value="6"><?= t_html('ui_settings.calendar_6_weeks') ?></option>
+                            <option value="12"><?= t_html('ui_settings.calendar_12_weeks') ?></option>
+                        </select>
+                    </div>
+
+                    <div class="u-flex u-items-center u-gap-10 u-wrap">
+                        <label for="kalender-plan-sichtbarkeit" class="u-nowrap"><?= t_html('ui_settings.calendar_plan_visibility') ?></label>
+                        <select id="kalender-plan-sichtbarkeit">
+                            <option value="all"><?= t_html('ui_settings.calendar_plan_all') ?></option>
+                            <option value="own_areas"><?= t_html('ui_settings.calendar_plan_own_areas') ?></option>
+                        </select>
+                    </div>
+
+                    <div class="u-flex u-items-center u-gap-10 u-wrap">
+                        <label for="kalender-archiv-monate" class="u-nowrap"><?= t_html('ui_settings.calendar_archive_months') ?></label>
+                        <select id="kalender-archiv-monate" class="settings-select-160">
+                            <option value="1"><?= t_html('ui_settings.calendar_last_month') ?></option>
+                            <option value="3"><?= t_html('ui_settings.calendar_last_3_months') ?></option>
+                            <option value="6"><?= t_html('ui_settings.calendar_last_6_months') ?></option>
+                            <option value="12"><?= t_html('ui_settings.calendar_last_12_months') ?></option>
+                            <option value="24"><?= t_html('ui_settings.calendar_last_24_months') ?></option>
+                        </select>
+                    </div>
+
+                    <label class="settings-check settings-check-lg">
+                        <input type="checkbox" id="kalender-email-default">
+                        <span><?= t_html('ui_settings.calendar_email_default') ?></span>
+                    </label>
+
+                    <div class="u-mt-10">
+                        <button type="submit" class="btn-primary"><?= t_html('ui_settings.calendar_save') ?></button>
+                    </div>
+                </div>
+            </form>
+            <div id="kalender-config-status" role="status" class="settings-status settings-status-compact" hidden></div>
+        </div>
+
+        <!-- Section 2: week releases -->
+        <div class="settings-block-lg">
+            <h3 class="settings-title"><?= t_html('ui_settings.calendar_releases_title') ?></h3>
+            <p class="settings-intro">
+                <?= t_html('ui_settings.calendar_releases_intro') ?>
+            </p>
+
+            <div class="u-flex u-gap-15 u-items-center u-mb-20">
+                <div class="form-group u-mb-0">
+                    <label for="freigaben-jahr-filter" class="settings-label-small"><?= t_html('ui_settings.calendar_year') ?></label>
+                    <select id="freigaben-jahr-filter" class="settings-select-120">
+                        <!-- Filled dynamically -->
+                    </select>
+                </div>
+            </div>
+
+            <div class="settings-table-frame">
+                <table id="freigaben-table" class="settings-table">
+                    <thead>
+                        <tr>
+                            <th><?= t_html('ui_settings.calendar_column_week') ?></th>
+                            <th><?= t_html('ui_settings.calendar_column_period') ?></th>
+                            <th><?= t_html('ui_settings.calendar_column_released_at') ?></th>
+                            <th><?= t_html('ui_settings.calendar_column_released_by') ?></th>
+                            <th class="u-text-right"><?= t_html('ui_settings.calendar_column_actions') ?></th>
+                        </tr>
+                    </thead>
+                    <tbody id="freigaben-tbody">
+                        <tr>
+                            <td colspan="5" class="settings-table-empty">
+                                <?= t_html('ui_settings.calendar_loading_releases') ?>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p id="freigaben-count" class="settings-count"></p>
+        </div>
+
+        <!-- Section 3: employee calendar tokens -->
+        <div>
+            <h3 class="settings-title"><?= t_html('ui_settings.calendar_subscriptions_title') ?></h3>
+            <p class="settings-intro">
+                <?= t_html('ui_settings.calendar_subscriptions_intro') ?>
+            </p>
+
+            <div class="settings-table-frame">
+                <table id="tokens-table" class="settings-table">
+                    <thead>
+                        <tr>
+                            <th><?= t_html('ui_settings.calendar_column_employee') ?></th>
+                            <th class="u-text-center"><?= t_html('ui_settings.calendar_column_status') ?></th>
+                            <th><?= t_html('ui_settings.calendar_column_last_used') ?></th>
+                            <th class="u-text-right"><?= t_html('ui_settings.calendar_column_actions') ?></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tokens-tbody">
+                        <tr>
+                            <td colspan="4" class="settings-table-empty">
+                                <?= t_html('ui_settings.calendar_loading_employees') ?>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p id="tokens-count" class="settings-count"></p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,192 @@
+<!-- Sub-tab: display -->
+<div id="settings-subtab-display" class="settings-subtab-content" hidden>
+    <div class="settings-page settings-page-wide">
+        <h3 class="settings-title"><?= t_html('ui_settings.display_title') ?></h3>
+        <p class="settings-intro">
+            <?= t_html('ui_settings.display_intro') ?>
+        </p>
+
+        <!-- Display URL -->
+        <div class="settings-card settings-block">
+            <h4 class="settings-card-title u-mb-12"><?= t_html('ui_settings.display_url_title') ?></h4>
+            <div class="u-flex u-gap-10 u-items-center">
+                <input type="text" id="display-url" aria-label="<?= t_html('ui_settings.display_url_title') ?>" class="display-url-input" readonly>
+                <button type="button" id="btn-copy-display-url" class="btn-secondary"><?= t_html('ui_settings.display_copy') ?></button>
+            </div>
+            <p class="settings-note u-mt-8">
+                <?= t_html('ui_settings.display_url_hint') ?>
+            </p>
+        </div>
+
+        <!-- Section 1: access -->
+        <div class="settings-block">
+            <h4 class="settings-card-title"><?= t_html('ui_settings.display_access_title') ?></h4>
+            <form id="form-display-access">
+                <div class="settings-card">
+                    <!-- IP restriction (first, the PIN depends on it) -->
+                    <div class="form-group u-mb-15">
+                        <label for="display-allowed-ips"><?= t_html('ui_settings.display_allowed_ips') ?></label>
+                        <input type="text" id="display-allowed-ips" class="display-ip-input" placeholder="<?= t_html('ui_settings.display_allowed_ips_placeholder') ?>">
+                        <small class="settings-hint settings-hint-block">
+                            <?= t_html('ui_settings.display_allowed_ips_hint') ?><br>
+                            <strong><?= t_html('ui_settings.display_allowed_ips_empty') ?></strong>
+                        </small>
+                    </div>
+
+                    <!-- PIN (only enabled with an IP restriction) -->
+                    <div class="form-group u-mb-20 display-pin-group">
+                        <label for="display-pin"><?= t_html('ui_settings.display_pin') ?></label>
+                        <input type="text" id="display-pin" class="display-pin-input" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]{6,8}" placeholder="<?= t_html('ui_settings.display_pin_placeholder') ?>">
+                        <small class="settings-hint settings-hint-block">
+                            <?= t_html('ui_settings.display_pin_hint') ?>
+                        </small>
+                    </div>
+
+                    <div class="settings-explain u-mb-15">
+                        <p>
+                            <strong class="u-primary-text"><?= t_html('ui_settings.display_access_how') ?></strong><br>
+                            • <strong><?= t_html('ui_settings.display_access_with_ip') ?></strong> <?= t_html('ui_settings.display_access_with_ip_text') ?><br>
+                            • <strong><?= t_html('ui_settings.display_access_without_ip') ?></strong> <?= t_html('ui_settings.display_access_without_ip_text') ?>
+                        </p>
+                    </div>
+
+                    <div class="u-mt-15">
+                        <button type="submit" class="btn-primary"><?= t_html('ui_settings.display_access_save') ?></button>
+                    </div>
+                </div>
+            </form>
+            <div id="display-access-status" role="status" class="settings-status settings-status-compact" hidden></div>
+        </div>
+
+        <!-- Section 2: display settings -->
+        <div class="settings-block">
+            <h4 class="settings-card-title"><?= t_html('ui_settings.display_config_title') ?></h4>
+            <form id="form-display-config">
+                <div class="settings-card u-grid u-gap-15">
+                    <div class="settings-two-columns">
+                        <div class="form-group u-mb-0">
+                            <label for="display-default-modus"><?= t_html('ui_settings.display_default_mode') ?></label>
+                            <select id="display-default-modus">
+                                <option value="in_house"><?= t_html('ui_settings.display_mode_in_house') ?></option>
+                                <option value="today"><?= t_html('ui_settings.display_mode_today_overview') ?></option>
+                                <option value="week"><?= t_html('ui_settings.display_mode_week_overview') ?></option>
+                            </select>
+                        </div>
+                        <div class="form-group u-mb-0">
+                            <label for="display-theme"><?= t_html('ui_settings.display_theme') ?></label>
+                            <select id="display-theme">
+                                <option value="auto"><?= t_html('ui_settings.display_theme_auto') ?></option>
+                                <option value="light"><?= t_html('ui_settings.display_theme_light') ?></option>
+                                <option value="dark"><?= t_html('ui_settings.display_theme_dark') ?></option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-two-columns">
+                        <div class="form-group u-mb-0">
+                            <label for="display-refresh"><?= t_html('ui_settings.display_refresh') ?></label>
+                            <input type="number" id="display-refresh" value="300" min="60" max="3600">
+                            <small class="settings-hint u-text-11"><?= t_html('ui_settings.display_refresh_hint') ?></small>
+                        </div>
+                        <div class="form-group u-mb-0">
+                            <label for="display-auto-scroll"><?= t_html('ui_settings.display_auto_scroll') ?></label>
+                            <select id="display-auto-scroll">
+                                <option value="1"><?= t_html('ui_settings.display_enabled') ?></option>
+                                <option value="0"><?= t_html('ui_settings.display_disabled') ?></option>
+                            </select>
+                            <small class="settings-hint u-text-11"><?= t_html('ui_settings.display_auto_scroll_hint') ?></small>
+                        </div>
+                    </div>
+
+                    <div class="form-group u-mb-0">
+                        <label for="display-rotation"><?= t_html('ui_settings.display_rotation') ?></label>
+                        <input type="number" id="display-rotation" value="0" min="0" max="3600">
+                        <small class="settings-hint u-text-11"><?= strtr(t_html('ui_settings.display_rotation_hint'), ['{parameter}' => '<code>&amp;modus=…</code>']) ?></small>
+                    </div>
+
+                    <div id="scroll-details" class="settings-two-columns">
+                        <div class="form-group u-mb-0">
+                            <label for="display-scroll-speed"><?= t_html('ui_settings.display_scroll_speed') ?></label>
+                            <input type="number" id="display-scroll-speed" value="50" min="10" max="200">
+                            <small class="settings-hint u-text-11"><?= t_html('ui_settings.display_scroll_speed_hint') ?></small>
+                        </div>
+                        <div class="form-group u-mb-0">
+                            <label for="display-scroll-pause"><?= t_html('ui_settings.display_scroll_pause') ?></label>
+                            <input type="number" id="display-scroll-pause" value="3" min="1" max="30">
+                            <small class="settings-hint u-text-11"><?= t_html('ui_settings.display_scroll_pause_hint') ?></small>
+                        </div>
+                    </div>
+
+                    <h5 class="display-widgets-title"><?= t_html('ui_settings.display_widgets') ?></h5>
+                    <div class="settings-two-columns u-gap-10">
+                        <label class="settings-check">
+                            <input type="checkbox" id="display-widget-uhr" checked>
+                            <span><?= t_html('ui_settings.display_widget_clock') ?></span>
+                        </label>
+                        <label class="settings-check">
+                            <input type="checkbox" id="display-widget-datum" checked>
+                            <span><?= t_html('ui_settings.display_widget_date') ?></span>
+                        </label>
+                        <label class="settings-check">
+                            <input type="checkbox" id="display-widget-geburtstage" checked>
+                            <span><?= t_html('ui_settings.display_widget_birthdays') ?></span>
+                        </label>
+                        <label class="settings-check">
+                            <input type="checkbox" id="display-widget-feiertag" checked>
+                            <span><?= t_html('ui_settings.display_widget_holiday') ?></span>
+                        </label>
+                    </div>
+
+                    <div class="u-flex u-items-center u-gap-15 display-absences-row">
+                        <label class="settings-check">
+                            <input type="checkbox" id="display-widget-abwesende" checked>
+                            <span><?= t_html('ui_settings.display_widget_absences') ?></span>
+                        </label>
+                        <select id="display-abwesende-modus" aria-label="<?= t_html('ui_settings.display_absences_mode_label') ?>" class="display-absences-mode">
+                            <option value="names_only"><?= t_html('ui_settings.display_absences_names_only') ?></option>
+                            <option value="with_type"><?= t_html('ui_settings.display_absences_with_type') ?></option>
+                            <option value="off"><?= t_html('ui_settings.display_absences_off') ?></option>
+                        </select>
+                    </div>
+
+                    <div class="u-mt-10">
+                        <button type="submit" class="btn-primary"><?= t_html('ui_settings.display_save') ?></button>
+                    </div>
+                </div>
+            </form>
+            <div id="display-config-status" role="status" class="settings-status settings-status-compact" hidden></div>
+        </div>
+
+        <!-- Section 3: access tokens -->
+        <div>
+            <h4 class="settings-card-title"><?= t_html('ui_settings.display_tokens_title') ?></h4>
+            <p class="u-muted u-mb-15 u-text-13">
+                <?= t_html('ui_settings.display_tokens_intro') ?>
+            </p>
+
+            <button type="button" id="btn-display-token-add" class="btn-primary u-mb-20"><?= t_html('ui_settings.display_token_add') ?></button>
+
+            <div class="settings-table-frame">
+                <table id="display-tokens-table" class="settings-table">
+                    <thead>
+                        <tr>
+                            <th><?= t_html('ui_settings.display_column_name') ?></th>
+                            <th><?= t_html('ui_settings.display_column_mode') ?></th>
+                            <th><?= t_html('ui_settings.display_column_created') ?></th>
+                            <th><?= t_html('ui_settings.display_column_last_used') ?></th>
+                            <th class="u-text-center"><?= t_html('ui_settings.display_column_status') ?></th>
+                            <th class="u-text-right"><?= t_html('ui_settings.display_column_actions') ?></th>
+                        </tr>
+                    </thead>
+                    <tbody id="display-tokens-tbody">
+                        <tr>
+                            <td colspan="6" class="settings-table-empty">
+                                <?= t_html('ui_settings.display_no_tokens') ?>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

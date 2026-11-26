@@ -1,0 +1,578 @@
+/* ===================================
+   App dialogs (ui/dialogs.js): alert, confirm, prompt, warning, error
+   Loaded by the planner and the employee portal; colours have fallbacks
+   because the portal does not define all of the planner's variables
+   =================================== */
+
+.custom-dialog {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 10500; /* Above all modals */
+    align-items: center;
+    justify-content: center;
+    animation: dialog-einblenden 0.2s ease-out;
+}
+
+.custom-dialog.active {
+    display: flex;
+}
+
+/* Modal widths (.modal-content) for planner, portal and update */
+.modal-content.modal-w-400 { max-width: 400px; }
+.modal-content.modal-w-450 { max-width: 450px; }
+.modal-content.modal-w-500 { max-width: 500px; }
+.modal-content.modal-w-520 { max-width: 520px; }
+.modal-content.modal-w-560 { max-width: 560px; }
+.modal-content.modal-w-600 { max-width: 600px; }
+.modal-content.modal-w-700 { max-width: 700px; }
+
+@keyframes dialog-einblenden {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes dialog-hereingleiten {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.custom-dialog-content {
+    background: var(--surface-color, #ffffff);
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 450px;
+    width: 90%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    animation: dialog-hereingleiten 0.25s ease-out;
+    text-align: center;
+}
+
+.custom-dialog-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    line-height: 1;
+}
+
+.custom-dialog-message {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color, #1e293b);
+    margin-bottom: 25px;
+    white-space: pre-wrap; /* Preserve line breaks from \n */
+}
+
+.custom-dialog-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.custom-dialog-actions button {
+    min-width: 100px;
+    padding: 10px 20px;
+    font-size: 15px;
+}
+
+/* Custom warning dialog (structured) */
+.custom-warning-content {
+    text-align: left;
+    max-width: 500px;
+}
+
+.custom-warning-header,
+.custom-info-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+
+.custom-warning-icon,
+.custom-error-icon,
+.custom-info-icon {
+    font-size: 32px;
+    line-height: 1;
+}
+
+.custom-warning-title,
+.custom-info-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-color, #1e293b);
+    margin: 0;
+}
+
+.custom-warning-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+.custom-warning-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: var(--bg-secondary, #f1f5f9);
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text-color, #1e293b);
+}
+
+.custom-warning-list li::before {
+    content: "•";
+    color: var(--warning-color, #f59e0b);
+    font-weight: bold;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.warning-type .custom-warning-list li::before {
+    color: var(--warning-color, #f59e0b);
+}
+
+.error-type .custom-warning-list li::before {
+    color: var(--danger-color, #ef4444);
+}
+
+.custom-warning-question {
+    font-size: 15px;
+    color: var(--text-muted, #64748b);
+    margin: 0 0 20px 0;
+    text-align: center;
+}
+
+.custom-warning-content .custom-dialog-actions,
+.custom-error-content .custom-dialog-actions {
+    justify-content: center;
+}
+
+/* Custom error dialog (blocking) */
+.custom-error-content {
+    text-align: left;
+    max-width: 500px;
+}
+
+.custom-error-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--danger-color, #ef4444);
+}
+
+.custom-error-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--error-text, #b91c1c);
+    margin: 0;
+}
+
+.custom-warning-list.error-list li::before {
+    color: var(--danger-color, #ef4444);
+}
+
+.custom-error-footer {
+    font-size: 14px;
+    color: var(--text-muted, #64748b);
+    margin: 0 0 20px 0;
+    text-align: center;
+    font-style: italic;
+}
+
+/* Custom Info Confirm Dialog */
+.custom-info-content {
+    max-width: 450px;
+}
+
+.custom-info-message {
+    font-size: 15px;
+    color: var(--text-color, #1e293b);
+    margin: 0 0 15px 0;
+    line-height: 1.5;
+}
+
+.custom-info-details {
+    font-size: 13px;
+    color: var(--text-muted, #64748b);
+    background: var(--bg-secondary, #f1f5f9);
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.custom-info-details:empty {
+    display: none;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .custom-dialog {
+        background: rgba(0, 0, 0, 0.8);
+    }
+}
+
+/* Prompt (showPrompt) */
+.custom-prompt-input {
+    width: 100%;
+    margin-top: 12px;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+
+/* Short toast (showNotification) */
+.dialog-einblendung {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10600;
+    max-width: 400px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #ffffff;
+    background: var(--primary-color, #3b82f6);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    animation: dialog-einblenden 0.3s ease;
+    transition: opacity 0.3s;
+}
+
+.dialog-einblendung-success {
+    background: var(--success-color, #10b981);
+}
+
+.dialog-einblendung.ausblenden {
+    opacity: 0;
+}
+
+/* QR code of the 2FA setup (ui/zwei-faktor.js) */
+#zf-qr-code img,
+#zf-qr-code canvas,
+#zf-qr-code table {
+    margin: 0 !important;
+}
+
+/* Icon colour in warning and blocking dialogs (showWarningConfirm) */
+.warning-type .custom-warning-icon {
+    color: var(--warning-color, #f59e0b);
+}
+
+.error-type .custom-warning-icon {
+    color: var(--danger-color, #ef4444);
+}
+
+/* Choice (showChoiceDialog) */
+.dialog-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.dialog-box {
+    background: var(--surface-color, #ffffff);
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.dialog-box-header {
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.dialog-box-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.dialog-box-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.dialog-box-message {
+    margin: 0 0 24px 0;
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.dialog-box-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dialog-box-choice,
+.dialog-box-cancel {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.dialog-box-choice {
+    transition: all 0.2s;
+}
+
+.dialog-box-choice-primary {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+}
+
+.dialog-box-choice-danger {
+    background: #dc2626;
+    color: white;
+    border: none;
+}
+
+.dialog-box-choice-secondary {
+    background: var(--bg-secondary, var(--bg-color));
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.dialog-box-cancel {
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    margin-top: 8px;
+}
+
+/* Dialogs of the own account (my account, ui/zwei-faktor.js, ui/sitzungen.js),
+   shown and hidden via the hidden attribute in planner and portal */
+.konto-modal {
+    display: flex;
+}
+
+.konto-kopf {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.konto-kopf h3,
+h3.konto-titel {
+    margin: 0;
+}
+
+.konto-schliessen {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-muted);
+    line-height: 1;
+}
+
+.konto-status {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.konto-status-ok {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.konto-status-fehler {
+    background: #fee2e2;
+    color: var(--error-text, #b91c1c);
+}
+
+.zf-dialog {
+    max-width: 500px;
+}
+
+.zf-dialog-einrichten {
+    width: 90%;
+}
+
+.zf-dialog-schmal {
+    max-width: 400px;
+}
+
+.zf-hinweis {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.zf-fehler {
+    color: var(--error-text, #b91c1c);
+}
+
+.zf-status {
+    background: #f1f5f9;
+    color: var(--text-muted, #606f85);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.zf-status-an {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.zf-qr-rahmen {
+    text-align: center;
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+}
+
+#zf-qr-code {
+    display: inline-block;
+    width: 256px;
+    height: 256px;
+}
+
+#zf-qr-code svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.zf-schluessel-kasten {
+    background: var(--bg-secondary, #f1f5f9);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 20px;
+}
+
+#zf-schluessel {
+    font-size: 14px;
+    word-break: break-all;
+    user-select: all;
+}
+
+.form-group input.zf-code-eingabe {
+    font-size: 18px;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+.zf-warnung {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.zf-warnung p {
+    margin: 0;
+    color: #92400e;
+    font-size: 13px;
+}
+
+.zf-warnung-gefahr {
+    background: #fee2e2;
+    border-color: #fecaca;
+}
+
+.zf-warnung-gefahr p {
+    color: var(--error-text, #b91c1c);
+}
+
+.zf-codes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-family: monospace;
+    font-size: 14px;
+}
+
+.zf-code {
+    background: var(--bg-secondary, #f1f5f9);
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.zf-abschalten-start {
+    font-size: 13px;
+    padding: 8px 16px;
+    background: #fee2e2;
+    color: var(--error-text, #b91c1c);
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.zf-abschalten-knopf {
+    width: 100%;
+    padding: 10px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.sitzungen {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+}
+
+.sitzung {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+
+.sitzung-info {
+    font-size: 12px;
+    color: var(--text-muted, #64748b);
+}
+
+.sitzung-dieses-geraet {
+    font-size: 12px;
+    color: #15803d;
+    white-space: nowrap;
+}

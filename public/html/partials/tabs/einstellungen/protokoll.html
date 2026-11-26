@@ -1,0 +1,129 @@
+<!-- Sub-tab: audit log -->
+<div id="settings-subtab-protokoll" class="settings-subtab-content" hidden>
+    <div class="settings-page settings-page-full">
+        <h3 class="settings-title"><?= t_html('ui_settings.audit_title') ?></h3>
+        <p class="settings-intro">
+            <?= t_html('ui_settings.audit_intro') ?>
+        </p>
+
+        <!-- Statistics -->
+        <div id="audit-stats" class="settings-stats settings-stats-narrow">
+            <div class="settings-stat">
+                <div class="settings-stat-value settings-stat-value-lg" id="audit-stat-total">-</div>
+                <div class="settings-stat-label"><?= t_html('ui_settings.audit_stat_total') ?></div>
+            </div>
+            <div class="settings-stat">
+                <div class="settings-stat-value settings-stat-value-lg" id="audit-stat-today">-</div>
+                <div class="settings-stat-label"><?= t_html('ui_settings.audit_today') ?></div>
+            </div>
+            <div class="settings-stat">
+                <div class="settings-stat-value settings-stat-value-lg" id="audit-stat-week">-</div>
+                <div class="settings-stat-label"><?= t_html('ui_settings.audit_last_7_days') ?></div>
+            </div>
+            <div class="settings-stat">
+                <div class="settings-stat-value settings-stat-value-lg" id="audit-stat-month">-</div>
+                <div class="settings-stat-label"><?= t_html('ui_settings.audit_last_30_days') ?></div>
+            </div>
+        </div>
+
+        <!-- Filter -->
+        <div class="settings-filter-row u-mb-15">
+            <div>
+                <label for="audit-filter-period" class="settings-filter-label"><?= t_html('ui_settings.audit_period') ?></label>
+                <select id="audit-filter-period" class="settings-filter-input">
+                    <option value=""><?= t_html('ui_settings.audit_all') ?></option>
+                    <option value="today"><?= t_html('ui_settings.audit_today') ?></option>
+                    <option value="7days" selected><?= t_html('ui_settings.audit_last_7_days') ?></option>
+                    <option value="30days"><?= t_html('ui_settings.audit_last_30_days') ?></option>
+                    <option value="90days"><?= t_html('ui_settings.audit_last_90_days') ?></option>
+                    <option value="custom"><?= t_html('ui_settings.audit_custom') ?></option>
+                </select>
+            </div>
+            <div id="audit-custom-dates" class="u-flex u-gap-10" hidden>
+                <div>
+                    <label for="audit-filter-from" class="settings-filter-label"><?= t_html('ui_settings.audit_from') ?></label>
+                    <input type="date" id="audit-filter-from" class="settings-filter-input">
+                </div>
+                <div>
+                    <label for="audit-filter-to" class="settings-filter-label"><?= t_html('ui_settings.audit_to') ?></label>
+                    <input type="date" id="audit-filter-to" class="settings-filter-input">
+                </div>
+            </div>
+            <div>
+                <label for="audit-filter-action" class="settings-filter-label"><?= t_html('ui_settings.audit_action') ?></label>
+                <select id="audit-filter-action" class="settings-filter-input">
+                    <option value=""><?= t_html('ui_settings.audit_all_actions') ?></option>
+                </select>
+            </div>
+            <div>
+                <label for="audit-filter-search" class="settings-filter-label"><?= t_html('ui_settings.audit_search') ?></label>
+                <input type="text" id="audit-filter-search" class="settings-filter-input audit-search" placeholder="<?= t_html('ui_settings.audit_search_placeholder') ?>">
+            </div>
+            <button type="button" id="audit-filter-apply" class="btn btn-primary settings-btn">
+                <?= t_html('ui_settings.audit_filter') ?>
+            </button>
+            <button type="button" id="audit-export-csv" class="btn btn-secondary settings-btn">
+                <?= t_html('ui_settings.audit_csv_export') ?>
+            </button>
+        </div>
+
+        <!-- Table -->
+        <div class="audit-table-frame">
+            <table id="audit-log-table" class="audit-table">
+                <thead>
+                    <tr>
+                        <th class="u-nowrap"><?= t_html('ui_settings.audit_column_time') ?></th>
+                        <th><?= t_html('ui_settings.audit_column_user') ?></th>
+                        <th><?= t_html('ui_settings.audit_action') ?></th>
+                        <th><?= t_html('ui_settings.audit_column_object') ?></th>
+                        <th><?= t_html('ui_settings.audit_column_details') ?></th>
+                        <th><?= t_html('ui_settings.audit_column_ip') ?></th>
+                    </tr>
+                </thead>
+                <tbody id="audit-log-tbody">
+                    <tr><td colspan="6" class="settings-table-empty"><?= t_html('ui_settings.audit_loading_log') ?></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div id="audit-pagination" class="audit-pagination">
+            <span id="audit-pagination-info" class="u-text-13 u-muted"></span>
+            <div class="u-flex audit-pagination-buttons">
+                <button type="button" id="audit-page-prev" class="btn btn-secondary settings-btn-small" disabled><?= t_html('ui_settings.audit_previous') ?></button>
+                <button type="button" id="audit-page-next" class="btn btn-secondary settings-btn-small" disabled><?= t_html('ui_settings.audit_next') ?></button>
+            </div>
+        </div>
+
+        <!-- Retention and purge -->
+        <div class="settings-card audit-retention">
+            <h4 class="u-mb-10"><?= t_html('ui_settings.audit_retention_title') ?></h4>
+            <p class="u-text-13 u-muted u-mb-15">
+                <?= t_html('ui_settings.audit_retention_text') ?>
+            </p>
+            <label class="settings-check u-mb-15">
+                <input type="checkbox" id="audit-aktiv" checked>
+                <span><?= t_html('ui_settings.audit_active') ?></span>
+            </label>
+            <div class="settings-filter-row u-gap-15">
+                <div>
+                    <label for="audit-retention-months" class="settings-filter-label"><?= t_html('ui_settings.audit_retention_label') ?></label>
+                    <select id="audit-retention-months" class="settings-filter-input">
+                        <option value="6"><?= t_html('ui_settings.audit_6_months') ?></option>
+                        <option value="12"><?= t_html('ui_settings.audit_12_months') ?></option>
+                        <option value="24"><?= t_html('ui_settings.audit_24_months') ?></option>
+                        <option value="36" selected><?= t_html('ui_settings.audit_36_months') ?></option>
+                        <option value="60"><?= t_html('ui_settings.audit_60_months') ?></option>
+                        <option value="120"><?= t_html('ui_settings.audit_120_months') ?></option>
+                    </select>
+                </div>
+                <button type="button" id="audit-save-retention" class="btn btn-secondary settings-btn">
+                    <?= t_html('ui_settings.audit_save') ?>
+                </button>
+                <button type="button" id="audit-purge-btn" class="btn settings-btn settings-btn-danger">
+                    <?= t_html('ui_settings.audit_purge') ?>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

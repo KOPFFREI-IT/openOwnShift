@@ -1,0 +1,26 @@
+<?php
+/** Texts for public holidays and company holidays (PublicHolidaysController, CompanyHolidaysController, CompanyHolidayService) */
+return [
+    'state_unknown' => 'Unbekanntes Bundesland',
+    'not_found' => 'Feiertag nicht gefunden',
+    'day_taken' => 'An diesem Tag ist bereits der Feiertag "{name}" eingetragen',
+    'fields_required' => 'Datum und Name sind erforderlich',
+    'name_too_long' => 'Der Name ist zu lang (höchstens 100 Zeichen)',
+    'date_taken' => 'Feiertag für dieses Datum existiert bereits',
+    'range_invalid' => 'from und to erforderlich (YYYY-MM-DD, from <= to)',
+    'api_failed' => 'Fehler beim Abrufen der Feiertage von der externen API. Bitte später erneut versuchen oder manuell erfassen.',
+    'dates_only_invalid' => 'dates_only: Liste von Daten (YYYY-MM-DD) erwartet',
+    'company_holiday_not_found' => 'Betriebsferien nicht gefunden',
+    'company_holiday_range_invalid' => 'Von- und Bis-Datum erforderlich (YYYY-MM-DD, von <= bis)',
+    'company_holiday_fields_required' => 'Von-Datum, Bis-Datum und Bezeichnung sind erforderlich',
+    'company_holiday_end_before_start' => 'Bis-Datum muss nach oder gleich Von-Datum sein',
+    'company_holiday_too_long' => 'Betriebsferien dürfen höchstens {days} Tage lang sein',
+    'company_holiday_preview_busy' => 'Die Vorschau ist gerade nicht möglich, weil gleichzeitig gespeichert wird. Bitte gleich noch einmal versuchen.',
+    'company_holiday_employee_required' => 'Mindestens ein Mitarbeiter muss ausgewählt werden',
+    'company_holiday_employee_missing' => 'Mindestens einer der gewählten Mitarbeiter existiert nicht (mehr)',
+    'company_holiday_created_event' => 'Betriebsferien „{label}“ eingetragen',
+    'company_holiday_updated_event' => 'Betriebsferien „{label}“ geändert',
+    'company_holiday_note' => 'Betriebsferien (automatisch)',
+    'allowance_overdrawn' => "Die Betriebsferien werden vom Urlaub abgezogen. Damit geraten diese Urlaubskonten ins Minus (auch über den geringeren Übertrag in Folgejahre):\n{accounts}",
+    'allowance_overdrawn_line' => '{name}: Urlaubskonto {year} um {days} Tag(e) überzogen',
+];

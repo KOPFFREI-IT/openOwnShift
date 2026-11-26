@@ -1,0 +1,63 @@
+<!-- Modal: my account -->
+<div id="modal-mein-konto" class="modal konto-modal" hidden>
+    <div class="modal-content konto-dialog">
+        <div class="modal-header konto-kopf">
+            <h3><?= t_html('ui_app.account_title') ?></h3>
+            <button type="button" class="modal-close konto-schliessen" data-action="mein-konto-schliessen" aria-label="<?= t_html('ui_app.close') ?>">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <!-- User info -->
+            <div class="mein-konto-person">
+                <div class="u-flex u-items-center u-gap-12">
+                    <div class="mein-konto-avatar">
+                        <span id="mein-konto-avatar"></span>
+                    </div>
+                    <div>
+                        <div id="mein-konto-name" class="mein-konto-name"></div>
+                        <div id="mein-konto-role" class="u-muted u-text-13"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Change password -->
+            <div class="konto-abschnitt u-mb-20">
+                <h4 class="konto-abschnitt-titel u-mb-16"><?= t_html('ui_app.change_password') ?></h4>
+
+                <form id="form-change-password-modal">
+                    <div class="form-group u-mb-12">
+                        <label for="mk-current-password"><?= t_html('ui_app.current_password') ?></label>
+                        <input type="password" id="mk-current-password" required autocomplete="current-password">
+                    </div>
+
+                    <div class="form-group u-mb-12">
+                        <label for="mk-new-password"><?= t_html('ui_app.new_password') ?></label>
+                        <input type="password" id="mk-new-password" required autocomplete="new-password" data-passwort-neu>
+                        <small data-passwortregeln class="u-muted u-text-11"><?= t_html('ui_app.password_rules') ?></small>
+                    </div>
+
+                    <div class="form-group u-mb-16">
+                        <label for="mk-confirm-password"><?= t_html('ui_app.confirm_password') ?></label>
+                        <input type="password" id="mk-confirm-password" required autocomplete="new-password">
+                    </div>
+
+                    <button type="submit" class="btn-primary"><?= t_html('ui_app.change_password') ?></button>
+                </form>
+
+                <div id="mk-password-status" role="status" class="konto-status" hidden></div>
+            </div>
+
+            <!-- Two-factor authentication -->
+            <div class="konto-abschnitt">
+                <h4 class="konto-abschnitt-titel"><?= t_html('ui_app.two_factor_title') ?></h4>
+                <div id="mk-2fa"></div>
+            </div>
+
+            <!-- Signed-in devices -->
+            <div class="konto-abschnitt u-mt-20">
+                <h4 class="konto-abschnitt-titel"><?= t_html('ui_app.devices_title') ?></h4>
+                <div id="mk-sitzungen"></div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+<div id="modal-qualifikation" class="modal">
+    <div class="modal-content">
+        <h3 id="modal-qualifikation-titel" class="qualification-dialog-title"><?= t_html('ui_employees.qualification_add') ?></h3>
+        <form id="form-qualifikation">
+            <input type="hidden" id="qualifikation-id">
+            <div class="form-group">
+                <label for="qualifikation-name"><?= t_html('ui_employees.qualification_name') ?></label>
+                <input type="text" id="qualifikation-name" maxlength="60" required placeholder="<?= t_html('ui_employees.qualification_name_placeholder') ?>">
+            </div>
+            <div class="form-group">
+                <label for="qualifikation-beschreibung"><?= t_html('ui_employees.qualification_description') ?></label>
+                <input type="text" id="qualifikation-beschreibung" maxlength="500">
+            </div>
+            <label class="ma-check u-mb-10">
+                <input type="checkbox" id="qualifikation-zwingend">
+                <span><?= t_html('ui_employees.qualification_required_label') ?></span>
+            </label>
+            <label class="ma-check">
+                <input type="checkbox" id="qualifikation-aktiv" checked>
+                <span><?= t_html('ui_employees.qualification_active_label') ?></span>
+            </label>
+            <div class="modal-buttons u-mt-20">
+                <button type="submit" class="btn-primary"><?= t_html('ui_employees.save') ?></button>
+                <button type="button" class="btn-secondary" data-action="qualifikation-schliessen"><?= t_html('ui_employees.cancel') ?></button>
+            </div>
+        </form>
+    </div>
+</div>

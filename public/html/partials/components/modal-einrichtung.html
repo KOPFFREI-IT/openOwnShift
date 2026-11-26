@@ -1,0 +1,90 @@
+<!-- Modal: setup wizard (business, areas, employees) -->
+<div id="modal-einrichtung" class="modal" role="dialog" aria-labelledby="einrichtung-titel">
+    <div class="modal-content einrichtung">
+        <div class="modal-header">
+            <h3 id="einrichtung-titel"><?= t_html('ui_settings.setup_title') ?></h3>
+            <button type="button" class="modal-close" data-action="schliessen" title="<?= t_html('ui_settings.setup_close') ?>" aria-label="<?= t_html('ui_settings.setup_close') ?>">&times;</button>
+        </div>
+
+        <ol class="einrichtung-schritte" aria-label="<?= t_html('ui_settings.setup_steps') ?>">
+            <li data-schritt="1"><?= t_html('ui_settings.setup_step_business') ?></li>
+            <li data-schritt="2"><?= t_html('ui_settings.setup_step_areas') ?></li>
+            <li data-schritt="3"><?= t_html('ui_settings.setup_step_employees') ?></li>
+            <li data-schritt="4"><?= t_html('ui_settings.setup_step_done') ?></li>
+        </ol>
+
+        <div class="modal-body">
+            <!-- Step 1: business -->
+            <section class="einrichtung-seite" data-schritt="1">
+                <p class="einrichtung-hinweis"><?= t_html('ui_settings.setup_intro') ?></p>
+                <div class="form-group">
+                    <label for="einrichtung-name"><?= t_html('ui_settings.setup_name_label') ?></label>
+                    <input type="text" id="einrichtung-name" maxlength="50" placeholder="<?= t_html('ui_settings.setup_name_placeholder') ?>">
+                </div>
+                <div class="form-group">
+                    <label for="einrichtung-bundesland"><?= t_html('ui_settings.setup_state_label') ?></label>
+                    <select id="einrichtung-bundesland">
+                        <option value=""><?= t_html('ui_settings.setup_state_choose') ?></option>
+                        <option value="BW"><?= t_html('ui_settings.state_bw') ?></option>
+                        <option value="BY"><?= t_html('ui_settings.state_by') ?></option>
+                        <option value="BE"><?= t_html('ui_settings.state_be') ?></option>
+                        <option value="BB"><?= t_html('ui_settings.state_bb') ?></option>
+                        <option value="HB"><?= t_html('ui_settings.state_hb') ?></option>
+                        <option value="HH"><?= t_html('ui_settings.state_hh') ?></option>
+                        <option value="HE"><?= t_html('ui_settings.state_he') ?></option>
+                        <option value="MV"><?= t_html('ui_settings.state_mv') ?></option>
+                        <option value="NI"><?= t_html('ui_settings.state_ni') ?></option>
+                        <option value="NW"><?= t_html('ui_settings.state_nw') ?></option>
+                        <option value="RP"><?= t_html('ui_settings.state_rp') ?></option>
+                        <option value="SL"><?= t_html('ui_settings.state_sl') ?></option>
+                        <option value="SN"><?= t_html('ui_settings.state_sn') ?></option>
+                        <option value="ST"><?= t_html('ui_settings.state_st') ?></option>
+                        <option value="SH"><?= t_html('ui_settings.state_sh') ?></option>
+                        <option value="TH"><?= t_html('ui_settings.state_th') ?></option>
+                    </select>
+                </div>
+                <label class="einrichtung-option">
+                    <input type="checkbox" id="einrichtung-feiertage-import" checked>
+                    <span><?= str_replace('{years}', '<span id="einrichtung-jahre"></span>', t_html('ui_settings.setup_import_holidays')) ?></span>
+                </label>
+                <fieldset class="einrichtung-frage">
+                    <legend><?= t_html('ui_settings.setup_work_on_holidays') ?></legend>
+                    <label class="einrichtung-option"><input type="radio" name="einrichtung-feiertage-arbeit" value="0" checked> <span><?= t_html('ui_settings.setup_holidays_closed') ?></span></label>
+                    <label class="einrichtung-option"><input type="radio" name="einrichtung-feiertage-arbeit" value="1"> <span><?= t_html('ui_settings.setup_holidays_work') ?></span></label>
+                </fieldset>
+            </section>
+
+            <!-- Step 2: areas -->
+            <section class="einrichtung-seite" data-schritt="2" hidden>
+                <p class="einrichtung-hinweis"><?= t_html('ui_settings.setup_areas_intro') ?></p>
+                <div id="einrichtung-bereiche" class="einrichtung-liste-eingabe"></div>
+                <button type="button" id="einrichtung-bereich-neu" class="btn-secondary btn-small"><?= t_html('ui_settings.setup_add_area') ?></button>
+            </section>
+
+            <!-- Step 3: employees -->
+            <section class="einrichtung-seite" data-schritt="3" hidden>
+                <p class="einrichtung-hinweis"><?= t_html('ui_settings.setup_employees_intro') ?></p>
+                <div class="einrichtung-kopfzeile" aria-hidden="true">
+                    <span><?= t_html('ui_settings.setup_column_name') ?></span><span><?= t_html('ui_settings.setup_column_hours') ?></span><span><?= t_html('ui_settings.setup_column_email') ?></span><span id="einrichtung-kopf-bereiche"><?= t_html('ui_settings.setup_column_area') ?></span><span></span>
+                </div>
+                <div id="einrichtung-mitarbeiter" class="einrichtung-liste-eingabe"></div>
+                <button type="button" id="einrichtung-mitarbeiter-neu" class="btn-secondary btn-small"><?= t_html('ui_settings.setup_add_employee') ?></button>
+            </section>
+
+            <!-- Step 4: summary and result -->
+            <section class="einrichtung-seite" data-schritt="4" hidden>
+                <div id="einrichtung-zusammenfassung"></div>
+                <div id="einrichtung-ergebnis" class="einrichtung-ergebnis" hidden></div>
+            </section>
+
+            <div id="einrichtung-fehler" class="einrichtung-fehler" role="alert" hidden></div>
+        </div>
+
+        <div class="modal-footer einrichtung-fuss">
+            <button type="button" id="einrichtung-zurueck" class="btn-secondary"><?= t_html('ui_settings.setup_back') ?></button>
+            <button type="button" id="einrichtung-weiter" class="btn-primary"><?= t_html('ui_settings.setup_next') ?></button>
+            <button type="button" id="einrichtung-anlegen" class="btn-primary" hidden><?= t_html('ui_settings.setup_create') ?></button>
+            <button type="button" id="einrichtung-fertig" class="btn-primary" hidden><?= t_html('ui_settings.setup_to_planning') ?></button>
+        </div>
+    </div>
+</div>
